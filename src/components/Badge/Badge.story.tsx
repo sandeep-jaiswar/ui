@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Badge } from "@/components/Badge/Badge"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Badge }
 type ComponentStory = {

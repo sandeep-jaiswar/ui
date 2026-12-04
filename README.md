@@ -2,7 +2,7 @@
 
 ## Tailwind Usage and Packaging (Tailwind v4)
 
-This component library uses Tailwind CSS for styling during development and Storybook preview. We do not bundle Tailwind utility classes with the package; consumers should install and configure Tailwind in their application build.
+This component library uses Tailwind CSS for styling during development and Histoire preview. We do not bundle Tailwind utility classes with the package; consumers should install and configure Tailwind in their application build.
 
 Key points for consumers:
 
@@ -35,4 +35,4 @@ module.exports = {
 
 4. Use components from `@sandeep-jaiswar/ui` as usual. The library exports JS code and optional component-level CSS (which we include in `dist`). We do not ship compiled Tailwind utilities.
 
-For development and Storybook, we include `src/styles/global.css` which contains Tailwind directives — this file is only used locally for preview. Consumers must include Tailwind in their apps to generate the utility CSS tailored to their project's needs.
+For development and Histoire, we include `src/styles/global.css` which contains Tailwind directives — this file is only used locally for preview. Consumers must include Tailwind in their apps to generate the utility CSS tailored to their project's needs.

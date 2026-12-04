@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { LineChart, PieChart, ScatterChart, BubbleChart, ChartContainer } from "@/components/Charts/index"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: ChartContainer }
 type ComponentStory = {

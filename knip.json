@@ -4,7 +4,6 @@
     "src/index.ts",
     "src/cli/index.ts",
     "src/**/*.story.{ts,tsx}",
-    "src/**/*.stories.{ts,tsx}",
     "src/histoire.setup.tsx",
     "src/histoire/render-story.tsx",
     "histoire.config.ts",

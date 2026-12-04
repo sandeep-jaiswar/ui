@@ -1,9 +1,16 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/NavigationMenu/NavigationMenu"
+import { renderStory } from "@/histoire/render-story"
 import { cn } from "@/utils/cn"
 
 const storyMeta = { component: NavigationMenu }

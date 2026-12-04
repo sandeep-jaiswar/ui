@@ -1,10 +1,10 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { BarChart } from "@/components/Charts/BarChart"
 import { ChartContainer } from "@/components/Charts/ChartContainer"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: BarChart }
 type ComponentStory = {

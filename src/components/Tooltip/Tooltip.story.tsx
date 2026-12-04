@@ -1,10 +1,10 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Button } from "@/components/Button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/Tooltip/Tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/Tooltip/Tooltip"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Tooltip }
 type ComponentStory = {

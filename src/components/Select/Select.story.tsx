@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/Select/Select"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Select }
 type ComponentStory = {

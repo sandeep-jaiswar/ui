@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs/Tabs"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Tabs }
 type ComponentStory = {

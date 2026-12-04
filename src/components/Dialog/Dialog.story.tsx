@@ -1,10 +1,10 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Button } from "@/components/Button"
 import { Dialog, DialogTrigger, DialogContent, DialogOverlay, DialogPortal } from "@/components/Dialog/Dialog"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Dialog }
 type ComponentStory = {

@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Switch } from "@/components/Switch/Switch"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Switch }
 type ComponentStory = {

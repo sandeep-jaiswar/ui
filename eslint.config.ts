@@ -13,7 +13,6 @@ const eslintIgnore = [
   ".git/",
   ".next/",
   "node_modules/",
-  ".storybook/",
   "dist/",
   "build/",
   "coverage/",

@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage } from "@/components/Breadcrumb/Breadcrumb"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Breadcrumb }
 type ComponentStory = {

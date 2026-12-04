@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Checkbox } from "@/components/Checkbox/Checkbox"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Checkbox }
 type ComponentStory = {

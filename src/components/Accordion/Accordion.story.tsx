@@ -1,9 +1,9 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
 
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/Accordion/Accordion"
+import { renderStory } from "@/histoire/render-story"
 
 const storyMeta = { component: Accordion }
 type ComponentStory = {
