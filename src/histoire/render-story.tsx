@@ -4,13 +4,13 @@ type StoryMeta = {
   component?: React.ElementType
 }
 
-type StoryDefinition = {
-  args?: Record<string, unknown>
-  render?: (args: Record<string, unknown>) => React.ReactNode
+type StoryDefinition<TArgs extends object = Record<string, unknown>> = {
+  args?: Partial<TArgs>
+  render?: (args: TArgs) => React.ReactNode
 }
 
-export function renderStory(meta: StoryMeta, story: StoryDefinition) {
+export function renderStory<TArgs extends object>(meta: StoryMeta, story: StoryDefinition<TArgs>) {
   const args = story.args ?? {}
-  return story.render ? story.render(args) : meta.component ? React.createElement(meta.component, args) : null
+  return story.render ? story.render(args as TArgs) : meta.component ? React.createElement(meta.component, args) : null
 }
 

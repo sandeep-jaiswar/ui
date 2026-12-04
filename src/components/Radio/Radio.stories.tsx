@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "../../histoire/story-types"
 import { Radio, RadioGroup } from "./Radio"
 
 const meta = {
