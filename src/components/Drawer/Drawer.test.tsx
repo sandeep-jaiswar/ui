@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent, waitFor } from "@testing-library/react"
+import { Button } from "../Button"
 import { describe, it, expect } from "vitest"
 import {
   Drawer,
@@ -55,5 +56,25 @@ describe("Drawer", () => {
     // Implementation: sideClasses.left includes "left-0"
     const content = screen.getByTestId("drawer-content")
     expect(content).toHaveAttribute("data-side", "left")
+  })
+
+  it("supports composing the trigger with asChild", () => {
+    render(
+      <Drawer>
+        <DrawerTrigger asChild>
+          <Button data-testid="trigger">Open Drawer</Button>
+        </DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>My Drawer</DrawerTitle>
+        </DrawerContent>
+      </Drawer>
+    )
+
+    const trigger = screen.getByTestId("trigger")
+    expect(trigger.tagName).toBe("BUTTON")
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog")
+
+    fireEvent.click(trigger)
+    expect(screen.getByRole("dialog")).toHaveAttribute("aria-labelledby")
   })
 })

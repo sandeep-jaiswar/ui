@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, type ReactNode } from "react"
+import React, { createContext, useContext, useId, useState, type ReactNode } from "react"
 import { useEscapeKey } from "../../hooks/use-escape-key"
 import { mergeRefs } from "../../hooks/use-merge-refs"
 import { useFocusTrap } from "../../primitives/FocusTrap"
@@ -10,6 +10,8 @@ import "./drawer.css"
 interface DrawerContextType {
   open: boolean
   setOpen: (open: boolean) => void
+  titleId: string
+  descriptionId: string
 }
 
 const DrawerContext = createContext<DrawerContextType | undefined>(undefined)
@@ -42,24 +44,50 @@ export const Drawer = ({ children, open: controlledOpen, onOpenChange }: DrawerP
   const isControlled = controlledOpen !== undefined
   const open = isControlled ? controlledOpen! : uncontrolledOpen
   const setOpen = onOpenChange ?? setUncontrolledOpen
+  const uniqueId = useId()
 
-  return <DrawerContext.Provider value={{ open, setOpen }}>{children}</DrawerContext.Provider>
+  return (
+    <DrawerContext.Provider
+      value={{
+        open,
+        setOpen,
+        titleId: `drawer-title-${uniqueId}`,
+        descriptionId: `drawer-description-${uniqueId}`,
+      }}
+    >
+      {children}
+    </DrawerContext.Provider>
+  )
 }
 
 interface DrawerTriggerProps {
   children: ReactNode
   className?: string
+  asChild?: boolean
 }
 
-export const DrawerTrigger = ({ children, className }: DrawerTriggerProps) => {
+export const DrawerTrigger = ({ children, className, asChild = false }: DrawerTriggerProps) => {
   const { open, setOpen } = useDrawer()
+  const triggerProps = {
+    type: "button" as const,
+    onClick: (event: React.MouseEvent<HTMLElement>) => {
+      setOpen(true)
+      if (React.isValidElement<{ onClick?: React.MouseEventHandler }>(children)) {
+        children.props.onClick?.(event)
+      }
+    },
+    "aria-expanded": open,
+    "aria-haspopup": "dialog" as const,
+    className: cn("drawer-trigger", className, React.isValidElement<{ className?: string }>(children) && children.props.className),
+  }
+
+  if (asChild && React.isValidElement(children)) {
+    return React.cloneElement(children as React.ReactElement<typeof triggerProps>, triggerProps)
+  }
+
   return (
     <button
-      type="button"
-      onClick={() => setOpen(true)}
-      aria-expanded={open}
-      aria-haspopup="dialog"
-      className={cn("drawer-trigger", className)}
+      {...triggerProps}
     >
       {children}
     </button>
@@ -72,26 +100,33 @@ interface DrawerContentProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
   ({ children, className, side = "right", ...props }, ref) => {
-    const { open, setOpen } = useDrawer()
+    const { open, setOpen, titleId, descriptionId } = useDrawer()
     const trapRef = useFocusTrap(open)
     useEscapeKey(() => setOpen(false), open)
 
     return (
       <Presence present={open}>
-        <Portal>
-          <div className="drawer-overlay" onClick={() => setOpen(false)} aria-hidden="true" />
-          <div
-            ref={mergeRefs(ref, trapRef as React.Ref<HTMLDivElement>)}
-            role="dialog"
-            aria-modal="true"
-            tabIndex={-1}
-            data-side={side}
-            className={cn("drawer-content", className)}
-            {...props}
-          >
-            {children}
-          </div>
-        </Portal>
+        {({ present, ref: presenceRef }) => (
+          <Portal>
+            <div ref={presenceRef} className="drawer-presence" data-state={present ? "open" : "closed"}>
+              <div className="drawer-overlay" onClick={() => setOpen(false)} aria-hidden="true" />
+              <div
+                ref={mergeRefs(ref, trapRef as React.Ref<HTMLDivElement>)}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                aria-describedby={descriptionId}
+                tabIndex={-1}
+                data-side={side}
+                data-state={present ? "open" : "closed"}
+                className={cn("drawer-content", className)}
+                {...props}
+              >
+                {children}
+              </div>
+            </div>
+          </Portal>
+        )}
       </Presence>
     )
   }
@@ -109,15 +144,21 @@ export const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLD
 DrawerFooter.displayName = "DrawerFooter"
 
 export const DrawerTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, children, ...props }, ref) => (
-    <h2 ref={ref} className={cn("drawer-title", className)} {...props}>
-      {children}
-    </h2>
-  )
+  ({ className, children, ...props }, ref) => {
+    const { titleId } = useDrawer()
+    return (
+      <h2 ref={ref} id={titleId} className={cn("drawer-title", className)} {...props}>
+        {children}
+      </h2>
+    )
+  }
 )
 DrawerTitle.displayName = "DrawerTitle"
 
 export const DrawerDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => <p ref={ref} className={cn("drawer-description", className)} {...props} />
+  ({ className, ...props }, ref) => {
+    const { descriptionId } = useDrawer()
+    return <p ref={ref} id={descriptionId} className={cn("drawer-description", className)} {...props} />
+  }
 )
 DrawerDescription.displayName = "DrawerDescription"

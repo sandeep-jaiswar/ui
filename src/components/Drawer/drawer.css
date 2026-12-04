@@ -1,5 +1,13 @@
 /* Drawer styles */
 
+.drawer-presence {
+  animation: ui-fade-in var(--ui-duration-normal) var(--ui-ease);
+}
+
+.drawer-presence[data-state="closed"] {
+  animation: ui-fade-out var(--ui-duration-normal) var(--ui-ease) forwards;
+}
+
 .drawer-overlay {
   position: fixed;
   inset: 0;

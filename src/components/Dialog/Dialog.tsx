@@ -91,7 +91,13 @@ const DialogPortal = ({ children }: { children: ReactNode }) => {
   const { open } = useDialog()
   return (
     <Presence present={open}>
-      <Portal>{children}</Portal>
+      {({ present, ref }) => (
+        <Portal>
+          <div ref={ref} className="dialog-presence" data-state={present ? "open" : "closed"}>
+            {children}
+          </div>
+        </Portal>
+      )}
     </Presence>
   )
 }

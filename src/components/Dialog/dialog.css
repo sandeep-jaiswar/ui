@@ -1,5 +1,13 @@
 /* Dialog component styles */
 
+.dialog-presence {
+  animation: ui-fade-in var(--ui-duration-normal) var(--ui-ease);
+}
+
+.dialog-presence[data-state="closed"] {
+  animation: ui-fade-out var(--ui-duration-normal) var(--ui-ease) forwards;
+}
+
 /* Overlay */
 .dialog-overlay {
   position: fixed;

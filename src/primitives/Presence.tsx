@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, type ReactNode } from "react"
 
 interface PresenceProps {
   present: boolean
-  children: ReactNode | ((props: { present: boolean }) => ReactNode)
+  children: ReactNode | ((props: { present: boolean; ref: React.RefCallback<Element> }) => ReactNode)
 }
 
 /**
@@ -70,10 +70,9 @@ export function Presence({ present, children }: PresenceProps) {
     el.addEventListener("transitionend", onEnd, { once: true })
 
     // Fallback timeout in case events don't fire
-    const maxDuration = Math.max(
-      parseFloat(styles.animationDuration) * 1000,
-      parseFloat(styles.transitionDuration) * 1000
-    )
+    const animationDuration = parseFloat(styles.animationDuration) || 0
+    const transitionDuration = parseFloat(styles.transitionDuration) || 0
+    const maxDuration = Math.max(animationDuration, transitionDuration) * 1000
     const timeout = setTimeout(onEnd, maxDuration + 50)
 
     return () => {
@@ -86,7 +85,16 @@ export function Presence({ present, children }: PresenceProps) {
   if (!mounted) return null
 
   if (typeof children === "function") {
-    return <>{children({ present })}</>
+    return (
+      <>
+        {children({
+          present,
+          ref: (node) => {
+            elementRef.current = node
+          },
+        })}
+      </>
+    )
   }
 
   // Clone the child to attach our ref for animation detection

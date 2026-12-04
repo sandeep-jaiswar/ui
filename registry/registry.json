@@ -236,7 +236,16 @@
       "name": "charts",
       "description": "Data visualization components",
       "category": "display",
-      "files": ["src/components/Charts/Charts.tsx"],
+      "files": [
+        "src/components/Charts/index.ts",
+        "src/components/Charts/ChartContainer.tsx",
+        "src/components/Charts/BarChart.tsx",
+        "src/components/Charts/LineChart.tsx",
+        "src/components/Charts/AreaChart.tsx",
+        "src/components/Charts/PieChart.tsx",
+        "src/components/Charts/ScatterChart.tsx",
+        "src/components/Charts/BubbleChart.tsx"
+      ],
       "registryDependencies": ["cn"],
       "cssVariables": []
     }
