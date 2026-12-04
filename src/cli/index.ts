@@ -14,6 +14,7 @@
 import { add } from "@/cli/commands/add"
 import { init } from "@/cli/commands/init"
 import { list } from "@/cli/commands/list"
+import { write, writeError } from "@/cli/utils/logger"
 
 const [, , command, ...args] = process.argv
 
@@ -25,7 +26,7 @@ async function main() {
 
     case "add":
       if (args.length === 0) {
-        console.error("❌  Please specify at least one component. Example: npx @sandeep-jaiswar/ui add button")
+        writeError("❌  Please specify at least one component. Example: npx @sandeep-jaiswar/ui add button")
         process.exit(1)
       }
       await add(args)
@@ -42,14 +43,14 @@ async function main() {
       break
 
     default:
-      console.error(`❌  Unknown command: "${command}"`)
+      writeError(`❌  Unknown command: "${command}"`)
       printHelp()
       process.exit(1)
   }
 }
 
 function printHelp() {
-  console.log(`
+  write(`
   @sandeep-jaiswar/ui — Zero-dependency, copy-paste component library
 
   Usage:
@@ -69,6 +70,6 @@ function printHelp() {
 }
 
 main().catch((err) => {
-  console.error("❌ ", err.message)
+  writeError(`❌  ${err.message}`)
   process.exit(1)
 })

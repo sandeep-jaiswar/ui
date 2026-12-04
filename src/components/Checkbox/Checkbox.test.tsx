@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { Checkbox } from "@/components/Checkbox/Checkbox"
@@ -36,11 +35,6 @@ describe("Checkbox", () => {
     )
     const checkbox = screen.getByLabelText("Disabled")
     expect(checkbox).toBeDisabled()
-
-    // In JSDOM/React testing library, clicking a disabled input might not fire events,
-    // or we check if the handler is called.
-    // fireEvent.click(checkbox); // This might throw or do nothing depending on version
-    // expect(handleChange).not.toHaveBeenCalled();
   })
 
   it("renders different sizes", () => {
@@ -49,8 +43,6 @@ describe("Checkbox", () => {
         <Checkbox size="lg" />
       </CoreProvider>
     )
-    // Check for size class in label (text-base) or input (h-6 w-6)
-    // Implementation: sizeClasses[size] applied to input
     const input = container.querySelector("input")
     expect(input).toHaveAttribute("data-size", "lg")
   })

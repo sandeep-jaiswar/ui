@@ -1,4 +1,4 @@
-/* Progress styles */
+
 
 .progress {
   position: relative;
@@ -18,7 +18,7 @@
   border-radius: inherit;
 }
 
-/* Indeterminate state */
+
 .progress[data-indeterminate="true"] .progress__fill {
   animation: progress-indeterminate 1.5s ease-in-out infinite;
   width: 40%;

@@ -22,7 +22,6 @@ export default defineConfig(({ watch }) => ({
     "react-dom",
     "react/jsx-runtime",
     "react/jsx-dev-runtime",
-    // Node.js built-ins (used by CLI)
     "fs",
     "path",
     "readline",

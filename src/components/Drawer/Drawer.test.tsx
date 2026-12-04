@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent, waitFor } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
 import { Button } from "@/components/Button"
@@ -37,12 +36,6 @@ describe("Drawer", () => {
       expect(screen.getByText("Body Content")).toBeInTheDocument()
       expect(screen.getByText("Footer")).toBeInTheDocument()
     })
-
-    // Test closing logic if possible via overlay click mock or just verify it renders
-    // Overlay is rendered when open.
-    // We can find the overlay by class or if we added a testid.
-    // Current implementation: fixed inset-0 z-50 bg-black/80 ...
-    // Let's assume testing open state is sufficient for this scope as closing depends on layout/interaction hard to sim perfectly without user-event.
   })
 
   it("renders with different sides", async () => {
@@ -53,7 +46,6 @@ describe("Drawer", () => {
         </DrawerContent>
       </Drawer>
     )
-    // Implementation: sideClasses.left includes "left-0"
     const content = screen.getByTestId("drawer-content")
     expect(content).toHaveAttribute("data-side", "left")
   })

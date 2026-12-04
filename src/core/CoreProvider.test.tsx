@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { CoreProvider, useCore } from "@/core/CoreProvider"
@@ -35,7 +34,6 @@ describe("CoreProvider", () => {
   })
 
   it("throws if useCore is used outside provider", () => {
-    // Suppress console.error for this test as React logs the error
     const spy = vi.spyOn(console, "error")
     spy.mockImplementation(() => {})
 
@@ -45,7 +43,7 @@ describe("CoreProvider", () => {
   })
   it("applies dark mode by default", () => {
     const root = document.documentElement
-    root.className = "" // reset
+    root.className = ""
     render(
       <CoreProvider>
         <div />
@@ -56,7 +54,7 @@ describe("CoreProvider", () => {
 
   it("applies light mode when configured", () => {
     const root = document.documentElement
-    root.className = "" // reset
+    root.className = ""
     render(
       <CoreProvider config={{ theme: { mode: "light" } }}>
         <div />
@@ -67,16 +65,15 @@ describe("CoreProvider", () => {
 
   it("applies system preference (dark)", () => {
     const root = document.documentElement
-    root.className = "" // reset
-    // Mock matchMedia
+    root.className = ""
     Object.defineProperty(window, "matchMedia", {
       writable: true,
       value: vi.fn().mockImplementation((query) => ({
-        matches: query === "(prefers-color-scheme: dark)", // Simulate dark mode preference
+        matches: query === "(prefers-color-scheme: dark)",
         media: query,
         onchange: null,
-        addListener: vi.fn(), // Deprecated
-        removeListener: vi.fn(), // Deprecated
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
         addEventListener: vi.fn(),
         removeEventListener: vi.fn(),
         dispatchEvent: vi.fn(),

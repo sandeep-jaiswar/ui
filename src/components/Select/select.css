@@ -1,4 +1,4 @@
-/* Select styles */
+
 
 .select-trigger {
   display: flex;
@@ -49,7 +49,7 @@
   transform: rotate(180deg);
 }
 
-/* Dropdown */
+
 .select-content {
   position: absolute;
   z-index: var(--ui-z-popover);

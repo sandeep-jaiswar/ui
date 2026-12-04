@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
 import { Badge } from "@/components/Badge/Badge"
@@ -8,7 +7,7 @@ describe("Badge", () => {
     render(<Badge>Default</Badge>)
     const badge = screen.getByText("Default")
     expect(badge).toBeInTheDocument()
-    expect(badge).toHaveAttribute("data-intent", "neutral") // Neutral default
+    expect(badge).toHaveAttribute("data-intent", "neutral")
   })
 
   it("applies intent classes", () => {

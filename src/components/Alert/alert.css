@@ -1,4 +1,4 @@
-/* Alert styles */
+
 
 .alert {
   position: relative;
@@ -10,7 +10,7 @@
   box-sizing: border-box;
 }
 
-/* Icon slot — any SVG/icon placed as direct child */
+
 .alert > svg {
   position: absolute;
   top: var(--ui-space-4);
@@ -33,7 +33,7 @@
   opacity: 0.9;
 }
 
-/* Variants */
+
 .alert[data-variant="default"] {
   background: hsl(var(--ui-muted));
   color: hsl(var(--ui-foreground));

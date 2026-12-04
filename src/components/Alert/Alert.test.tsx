@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
 import { Alert, AlertTitle, AlertDescription } from "@/components/Alert/Alert"
@@ -25,7 +24,6 @@ describe("Alert", () => {
       )
       const alert = screen.getByTestId(`alert-${variant}`)
       expect(alert).toBeInTheDocument()
-      // Check specific class exist for that variant
 
       unmount()
     })

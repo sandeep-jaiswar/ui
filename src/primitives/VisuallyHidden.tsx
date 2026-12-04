@@ -20,7 +20,6 @@ const hiddenStyle: CSSProperties = {
 
 const focusableStyle: CSSProperties = {
   ...hiddenStyle,
-  // When focused (e.g. skip links), reveal the element
 }
 
 /**

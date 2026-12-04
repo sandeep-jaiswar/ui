@@ -1,4 +1,4 @@
-/* Card styles */
+
 
 .card {
   background: hsl(var(--ui-card));
@@ -10,7 +10,7 @@
   box-sizing: border-box;
 }
 
-/* Variants */
+
 .card[data-variant="ghost"] {
   background: transparent;
   border-color: transparent;
@@ -28,7 +28,7 @@
   border-color: hsl(var(--ui-border) / 0.5);
 }
 
-/* Hover effects */
+
 .card[data-hover="lift"] {
   transition:
     transform var(--ui-duration-normal) var(--ui-ease),
@@ -48,7 +48,7 @@
   box-shadow: 0 0 20px hsl(var(--ui-primary) / 0.4);
 }
 
-/* Sub-components */
+
 .card__header {
   display: flex;
   flex-direction: column;

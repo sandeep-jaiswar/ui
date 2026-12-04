@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { Switch } from "@/components/Switch/Switch"
@@ -43,22 +42,16 @@ describe("Switch", () => {
         <Switch size="lg" />
       </CoreProvider>
     )
-    // Implementation: sizeClasses.lg.track = "w-14 h-8"
-    // We need to find the track div which is a sibling of input or parent?
-    // Structure: label > input, div(track) > div(thumb)
-    // We can query selector by class
     const track = container.querySelector(".switch-track[data-size='lg']")
     expect(track).toBeInTheDocument()
   })
 
   it("renders different intents", () => {
-    // Init with checked to see intent color (peer-checked:bg-...)
     const { container } = render(
       <CoreProvider>
         <Switch intent="success" defaultChecked />
       </CoreProvider>
     )
-    // intentClasses.success = "peer-checked:bg-green-600 ..."
     const track = container.querySelector(".switch-input[data-intent='success']")
     expect(track).toBeInTheDocument()
   })

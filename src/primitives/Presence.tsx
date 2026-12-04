@@ -39,14 +39,10 @@ export function Presence({ present, children }: PresenceProps) {
       setMounted(true)
       return
     }
-
-    // If there's no element or no animation/transition, unmount immediately
     if (!el) {
       setMounted(false)
       return
     }
-
-    // Check for active CSS animations or transitions
     const styles = window.getComputedStyle(el)
     const hasAnimation =
       styles.animationName !== "none" && styles.animationDuration !== "0s" && styles.animationDuration !== "0ms"
@@ -56,8 +52,6 @@ export function Presence({ present, children }: PresenceProps) {
       setMounted(false)
       return
     }
-
-    // Wait for animation/transition to finish before unmounting
     let done = false
     const onEnd = () => {
       if (!done) {
@@ -68,8 +62,6 @@ export function Presence({ present, children }: PresenceProps) {
 
     el.addEventListener("animationend", onEnd, { once: true })
     el.addEventListener("transitionend", onEnd, { once: true })
-
-    // Fallback timeout in case events don't fire
     const animationDuration = parseFloat(styles.animationDuration) || 0
     const transitionDuration = parseFloat(styles.transitionDuration) || 0
     const maxDuration = Math.max(animationDuration, transitionDuration) * 1000
@@ -96,15 +88,12 @@ export function Presence({ present, children }: PresenceProps) {
       </>
     )
   }
-
-  // Clone the child to attach our ref for animation detection
   const child = React.Children.only(children) as React.ReactElement<
     React.HTMLAttributes<Element> & { ref?: React.Ref<Element> }
   >
   return React.cloneElement(child, {
     ref: (node: Element | null) => {
       elementRef.current = node
-      // Forward existing ref if any
       const existingRef = (child as { ref?: React.Ref<Element> }).ref
       if (typeof existingRef === "function") existingRef(node)
       else if (existingRef && typeof existingRef === "object") {

@@ -56,7 +56,7 @@ export const ChartContainer = ({
   const config: ChartConfig = {
     width: dimensions.width,
     height: dimensions.height,
-    margin: { top: 20, right: 20, bottom: 30, left: 40, ...margin }, // Merge defaults
+    margin: { top: 20, right: 20, bottom: 30, left: 40, ...margin },
   }
 
   return (

@@ -1,4 +1,4 @@
-/* Badge styles */
+
 
 .badge {
   display: inline-flex;
@@ -14,17 +14,17 @@
   transition: background-color var(--ui-duration-fast) var(--ui-ease);
 }
 
-/* Size */
+
 .badge[data-size="md"] {
   font-size: var(--ui-text-sm);
 }
 
-/* Shape */
+
 .badge[data-shape="rounded"] {
   border-radius: var(--ui-radius-md);
 }
 
-/* Intent */
+
 .badge[data-intent="primary"] {
   background: hsl(var(--ui-primary));
   color: hsl(var(--ui-primary-fg));

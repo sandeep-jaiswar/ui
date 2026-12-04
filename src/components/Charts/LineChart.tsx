@@ -46,7 +46,7 @@ export const LineChart = ({ data, color, showDots = true, strokeWidth = 2 }: Lin
   return (
     <svg width={width} height={height} className="overflow-visible">
       <g transform={`translate(${margin.left},${margin.top})`}>
-        {/* Axis Lines */}
+
         <line
           x1={0}
           y1={chartHeight}
@@ -57,16 +57,16 @@ export const LineChart = ({ data, color, showDots = true, strokeWidth = 2 }: Lin
         />
         <line x1={0} y1={0} x2={0} y2={chartHeight} stroke="currentColor" className="text-gray-300" />
 
-        {/* Line Path */}
+
         <polyline
           fill="none"
           stroke={lineColor}
           strokeWidth={strokeWidth}
           points={points}
-          className="animate-draw-line" // Need keyframes for drawing effect
+          className="animate-draw-line"
         />
 
-        {/* Dots */}
+
         {showDots &&
           data.map((d, i) => {
             const x = i * stepX
@@ -86,7 +86,7 @@ export const LineChart = ({ data, color, showDots = true, strokeWidth = 2 }: Lin
               </circle>
             )
           })}
-        {/* X Axis Labels */}
+
         {data.map((d, i) => {
           const x = i * stepX
           return (

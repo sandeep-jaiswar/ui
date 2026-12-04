@@ -2,6 +2,7 @@ import fs from "fs"
 import path from "path"
 import readline from "readline"
 import { fileURLToPath } from "url"
+import { write, writeWarning } from "@/cli/utils/logger"
 
 const CONFIG_FILE = "ui.config.json"
 
@@ -34,14 +35,14 @@ function prompt(question: string, fallback: string): Promise<string> {
 }
 
 export async function init() {
-  console.log("\n  🎨  @sandeep-jaiswar/ui — Initialize\n")
+  write("\n  🎨  @sandeep-jaiswar/ui — Initialize\n")
 
   if (fs.existsSync(CONFIG_FILE)) {
-    console.log(`  ✅  ${CONFIG_FILE} already exists. Skipping init.\n`)
+    write(`  ✅  ${CONFIG_FILE} already exists. Skipping init.\n`)
     return
   }
 
-  console.log("  Configure your project (press Enter to accept defaults):\n")
+  write("  Configure your project (press Enter to accept defaults):\n")
 
   const componentsDir = await prompt("  Components directory", defaults.componentsDir)
   const hooksDir = await prompt("  Hooks directory", defaults.hooksDir)
@@ -57,31 +58,25 @@ export async function init() {
     tokensPath,
     typescript: true,
   }
-
-  // Write config
   fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2) + "\n")
-  console.log(`\n  ✅  Created ${CONFIG_FILE}`)
-
-  // Copy tokens.css
+  write(`\n  ✅  Created ${CONFIG_FILE}`)
   const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
   const tokensSrc = path.join(packageRoot, "src/tokens/tokens.css")
   if (fs.existsSync(tokensSrc)) {
     fs.mkdirSync(path.dirname(tokensPath), { recursive: true })
     fs.copyFileSync(tokensSrc, tokensPath)
-    console.log(`  ✅  Copied tokens.css → ${tokensPath}`)
+    write(`  ✅  Copied tokens.css → ${tokensPath}`)
   } else {
-    console.warn(`  ⚠️   Could not find tokens.css at ${tokensSrc}. Copy it manually.`)
+    writeWarning(`  ⚠️   Could not find tokens.css at ${tokensSrc}. Copy it manually.`)
   }
-
-  // Copy cn.ts utility
   const cnSrc = path.join(packageRoot, "src/utils/cn.ts")
   if (fs.existsSync(cnSrc)) {
     fs.mkdirSync(utilsDir, { recursive: true })
     fs.copyFileSync(cnSrc, path.join(utilsDir, "cn.ts"))
-    console.log(`  ✅  Copied cn.ts → ${utilsDir}/cn.ts`)
+    write(`  ✅  Copied cn.ts → ${utilsDir}/cn.ts`)
   }
 
-  console.log(`
+  write(`
   Next steps:
     1. Import tokens in your root CSS:
        @import "${tokensPath}";

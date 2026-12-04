@@ -3,31 +3,30 @@ import path from "path"
 import { fileURLToPath } from "url"
 import { type UIConfig } from "@/cli/commands/init"
 import { copyFiles } from "@/cli/utils/files"
+import { write, writeError } from "@/cli/utils/logger"
 import { loadRegistry, resolveComponentDeps } from "@/cli/utils/registry"
 
 const CONFIG_FILE = "ui.config.json"
 
 function loadConfig(): UIConfig {
   if (!fs.existsSync(CONFIG_FILE)) {
-    console.error(`\n  ❌  ${CONFIG_FILE} not found. Run \`npx @sandeep-jaiswar/ui init\` first.\n`)
+    writeError(`\n  ❌  ${CONFIG_FILE} not found. Run \`npx @sandeep-jaiswar/ui init\` first.\n`)
     process.exit(1)
   }
   return JSON.parse(fs.readFileSync(CONFIG_FILE, "utf-8")) as UIConfig
 }
 
 export async function add(componentNames: string[]) {
-  console.log("\n  📦  @sandeep-jaiswar/ui — Add components\n")
+  write("\n  📦  @sandeep-jaiswar/ui — Add components\n")
 
   const config = loadConfig()
   const registry = await loadRegistry()
-
-  // Resolve all requested components + their transitive deps
   const allItems = new Map<string, { files: string[]; type: string }>()
 
   for (const name of componentNames) {
     const resolved = resolveComponentDeps(name, registry)
     if (!resolved) {
-      console.error(
+      writeError(
         `  ❌  Component "${name}" not found. Run \`npx @sandeep-jaiswar/ui list\` to see available components.`
       )
       process.exit(1)
@@ -36,8 +35,6 @@ export async function add(componentNames: string[]) {
       allItems.set(key, val)
     }
   }
-
-  // Copy all files
   const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
   const srcRoot = packageRoot
   let copied = 0
@@ -50,7 +47,7 @@ export async function add(componentNames: string[]) {
       const destPath = path.join(destDir, path.basename(file))
 
       if (!fs.existsSync(srcPath)) {
-        console.error(`  ❌  Source file not found: ${srcPath}`)
+        writeError(`  ❌  Source file not found: ${srcPath}`)
         process.exit(1)
       }
 
@@ -58,11 +55,11 @@ export async function add(componentNames: string[]) {
       copied++
     }
 
-    console.log(`  ✅  ${type}/${name}`)
+    write(`  ✅  ${type}/${name}`)
   }
 
-  console.log(`\n  🎉  Added ${allItems.size} item(s), ${copied} file(s) copied.\n`)
-  console.log(
+  write(`\n  🎉  Added ${allItems.size} item(s), ${copied} file(s) copied.\n`)
+  write(
     "  Remember to import the component's CSS in your stylesheet, or use a CSS bundler that handles CSS imports.\n"
   )
 }

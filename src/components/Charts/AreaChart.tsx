@@ -40,8 +40,6 @@ export const AreaChart = ({ data, color, showDots = true, strokeWidth = 2 }: Are
       return `${x},${y}`
     })
     .join(" ")
-
-  // Close the path for area fill
   const areaPoints = `${points} ${chartWidth},${chartHeight} 0,${chartHeight}`
 
   const areaColor = color || theme?.primaryColor || "#3b82f6"
@@ -55,7 +53,7 @@ export const AreaChart = ({ data, color, showDots = true, strokeWidth = 2 }: Are
         </linearGradient>
       </defs>
       <g transform={`translate(${margin.left},${margin.top})`}>
-        {/* Axis Lines */}
+
         <line
           x1={0}
           y1={chartHeight}
@@ -66,13 +64,13 @@ export const AreaChart = ({ data, color, showDots = true, strokeWidth = 2 }: Are
         />
         <line x1={0} y1={0} x2={0} y2={chartHeight} stroke="currentColor" className="text-gray-300" />
 
-        {/* Area Fill */}
+
         <polyline fill={`url(#gradient-${areaColor})`} points={areaPoints} />
 
-        {/* Line Path */}
+
         <polyline fill="none" stroke={areaColor} strokeWidth={strokeWidth} points={points} />
 
-        {/* Dots */}
+
         {showDots &&
           data.map((d, i) => {
             const x = i * stepX
@@ -92,7 +90,7 @@ export const AreaChart = ({ data, color, showDots = true, strokeWidth = 2 }: Are
               </circle>
             )
           })}
-        {/* X Axis Labels */}
+
         {data.map((d, i) => {
           const x = i * stepX
           return (

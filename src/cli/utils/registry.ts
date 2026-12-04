@@ -37,8 +37,6 @@ function getRegistryEntries(registry: Registry): RegistryEntry[] {
 
 export async function loadRegistry(): Promise<Registry> {
   if (_registry) return _registry
-
-  // Try local registry.json first (dev mode or after publish)
   const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
   const localPath = path.join(packageRoot, "registry/registry.json")
   if (fs.existsSync(localPath)) {
@@ -71,8 +69,6 @@ export function resolveComponentDeps(
   if (!found) return null
 
   result.set(name, { files: found.item.files, type: found.type })
-
-  // Recursively resolve dependencies
   for (const dep of found.item.registryDependencies ?? []) {
     const depResolved = resolveComponentDeps(dep, registry, visited, entries)
     if (!depResolved) {

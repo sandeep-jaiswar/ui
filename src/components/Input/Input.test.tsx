@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import React from "react"
 import { describe, it, expect, vi } from "vitest"
@@ -27,9 +26,6 @@ describe("Input", () => {
 
     fireEvent.change(input, { target: { value: "Changed" } })
     expect(handleChange).toHaveBeenCalled()
-
-    // Value shouldn't change without prop update in controlled mode (React behavior)
-    // But testing library fires the event. We check the mock.
   })
 
   it("supports different types", () => {

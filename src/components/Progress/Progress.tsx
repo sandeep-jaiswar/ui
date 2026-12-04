@@ -15,7 +15,7 @@ interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
  * <Progress value={60} max={100} />
  *
  * @example
- * <Progress /> {/* indeterminate *\/}
+ * <Progress />
  */
 export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
   ({ className, value, max = 100, ...props }, ref) => {

@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import { AreaChart } from "@/components/Charts/AreaChart"
@@ -6,8 +5,6 @@ import { BarChart } from "@/components/Charts/BarChart"
 import { LineChart } from "@/components/Charts/LineChart"
 import { PieChart } from "@/components/Charts/PieChart"
 import { CoreProvider } from "@/core"
-
-// Mock useChart to provide fixed dimensions
 const mockUseChart = vi.fn()
 
 vi.mock("@/components/Charts/ChartContainer", () => ({
@@ -17,7 +14,6 @@ vi.mock("@/components/Charts/ChartContainer", () => ({
 
 describe("Chart Components", () => {
   beforeEach(() => {
-    // Default mock implementation
     mockUseChart.mockReturnValue({
       width: 500,
       height: 300,
@@ -30,19 +26,13 @@ describe("Chart Components", () => {
       { label: "A", value: 10 },
       { label: "B", value: 20 },
     ]
-    // Must wrap in CoreProvider if it uses useCore (theme)
     const { container } = render(
       <CoreProvider>
         <BarChart data={data} animate={false} />
       </CoreProvider>
     )
-
-    // Check for rects
-    // 2 bars
     const rects = container.querySelectorAll("rect")
     expect(rects.length).toBe(2)
-
-    // labels
     expect(screen.getByText("A")).toBeInTheDocument()
     expect(screen.getByText("B")).toBeInTheDocument()
   })
@@ -57,12 +47,8 @@ describe("Chart Components", () => {
         <LineChart data={data} showDots={true} />
       </CoreProvider>
     )
-
-    // Check for circles (dots)
     const dots = container.querySelectorAll("circle")
     expect(dots.length).toBe(2)
-
-    // Check for polyline
     const polyline = container.querySelector("polyline")
     expect(polyline).toBeInTheDocument()
   })
@@ -74,7 +60,6 @@ describe("Chart Components", () => {
         <AreaChart data={data} />
       </CoreProvider>
     )
-    // Expect 2 polylines (one for fill, one for stroke)
     const polylines = container.querySelectorAll("polyline")
     expect(polylines.length).toBe(2)
   })
@@ -89,8 +74,6 @@ describe("Chart Components", () => {
         <PieChart data={data} />
       </CoreProvider>
     )
-
-    // Should have 2 paths
     const paths = container.querySelectorAll("path")
     expect(paths.length).toBe(2)
   })
@@ -104,6 +87,5 @@ describe("Chart Components", () => {
     )
     const path = container.querySelector("path")
     expect(path).toBeInTheDocument()
-    // Just verify it renders without error logic
   })
 })

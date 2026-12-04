@@ -1,11 +1,10 @@
+import { write } from "@/cli/utils/logger"
 import { loadRegistry } from "@/cli/utils/registry"
 
 export async function list() {
   const registry = await loadRegistry()
 
-  console.log("\n  📋  @sandeep-jaiswar/ui — Available components\n")
-
-  // Group by category
+  write("\n  📋  @sandeep-jaiswar/ui — Available components\n")
   const byCategory = new Map<string, typeof registry.components>()
   for (const comp of registry.components) {
     const cat = comp.category ?? "other"
@@ -14,23 +13,23 @@ export async function list() {
   }
 
   for (const [category, components] of byCategory.entries()) {
-    console.log(`  ${capitalize(category)}`)
+    write(`  ${capitalize(category)}`)
     for (const comp of components) {
       const deps = comp.registryDependencies?.length ? ` (deps: ${comp.registryDependencies.join(", ")})` : ""
-      console.log(`    • ${comp.name.padEnd(22)} ${comp.description}${deps}`)
+      write(`    • ${comp.name.padEnd(22)} ${comp.description}${deps}`)
     }
-    console.log()
+    write()
   }
 
-  console.log("  Hooks")
+  write("  Hooks")
   for (const hook of registry.hooks ?? []) {
-    console.log(`    • ${hook.name.padEnd(22)} ${hook.description}`)
+    write(`    • ${hook.name.padEnd(22)} ${hook.description}`)
   }
 
-  console.log()
-  console.log("  Usage:")
-  console.log("    npx @sandeep-jaiswar/ui add <component>")
-  console.log("    npx @sandeep-jaiswar/ui add button dialog card\n")
+  write()
+  write("  Usage:")
+  write("    npx @sandeep-jaiswar/ui add <component>")
+  write("    npx @sandeep-jaiswar/ui add button dialog card\n")
 }
 
 function capitalize(str: string) {

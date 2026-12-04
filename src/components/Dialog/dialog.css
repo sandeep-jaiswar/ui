@@ -1,4 +1,4 @@
-/* Dialog component styles */
+
 
 .dialog-presence {
   animation: ui-fade-in var(--ui-duration-normal) var(--ui-ease);
@@ -8,7 +8,7 @@
   animation: ui-fade-out var(--ui-duration-normal) var(--ui-ease) forwards;
 }
 
-/* Overlay */
+
 .dialog-overlay {
   position: fixed;
   inset: 0;
@@ -22,7 +22,7 @@
   animation: ui-fade-out var(--ui-duration-normal) var(--ui-ease);
 }
 
-/* Content */
+
 .dialog-content {
   position: fixed;
   top: 50%;
@@ -53,14 +53,14 @@
   }
 }
 
-/* Header */
+
 .dialog-header {
   display: flex;
   flex-direction: column;
   gap: var(--ui-space-1-5);
 }
 
-/* Title */
+
 .dialog-title {
   font-size: var(--ui-text-lg);
   font-weight: var(--ui-font-semibold);
@@ -70,14 +70,14 @@
   margin: 0;
 }
 
-/* Description */
+
 .dialog-description {
   font-size: var(--ui-text-sm);
   color: hsl(var(--ui-muted-fg));
   margin: 0;
 }
 
-/* Footer */
+
 .dialog-footer {
   display: flex;
   flex-direction: column-reverse;

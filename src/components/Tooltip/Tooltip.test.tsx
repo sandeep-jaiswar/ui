@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 import { describe, it, expect, vi, afterEach } from "vitest"
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/Tooltip/Tooltip"
@@ -25,8 +24,6 @@ describe("Tooltip", () => {
     expect(screen.queryByText("Tooltip text")).not.toBeInTheDocument()
 
     fireEvent.mouseEnter(screen.getByText("Hover me"))
-
-    // Fast forward time
     await act(async () => {
       vi.advanceTimersByTime(300)
     })
@@ -34,8 +31,6 @@ describe("Tooltip", () => {
     expect(screen.getByText("Tooltip text")).toBeInTheDocument()
 
     fireEvent.mouseLeave(screen.getByText("Hover me"))
-
-    // Advance time for close
     await act(async () => {
       vi.runAllTimers()
     })

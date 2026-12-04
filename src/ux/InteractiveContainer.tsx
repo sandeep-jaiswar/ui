@@ -1,18 +1,14 @@
 import React, { ReactNode, forwardRef } from "react"
-// import { useCore } from "@/core"
 import { cn } from "@/utils/cn"
 
 interface InteractiveContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   children: ReactNode
-  variant?: "surface" | "ghost" | "glass" // Glassmorphism support
+  variant?: "surface" | "ghost" | "glass"
   hoverEffect?: "lift" | "glow" | "none"
 }
 
 export const InteractiveContainer = forwardRef<HTMLDivElement, InteractiveContainerProps>(
   ({ children, variant = "surface", hoverEffect = "lift", className = "", style, ...props }, ref) => {
-    // const { theme } = useCore()
-
-    // Basic styles based on variant (mapped to classes where possible, or inline if specific)
     const getVariantClasses = () => {
       switch (variant) {
         case "glass":
@@ -45,12 +41,7 @@ export const InteractiveContainer = forwardRef<HTMLDivElement, InteractiveContai
           } as React.CSSProperties
         }
       >
-        {/* We can inject a style tag for the hover effects if we want to be purely self-contained, 
-            but that's messy. Let's rely on standard CSS/Tailwind being present or users adding global styles.
-            For now, let's add a simple inline style for the 'lift' effect that works via simple CSS in a real app.
-            
-            Actually, to ensure "WOW" factor without external CSS, let's add a style block.
-        */}
+
         <style>
           {`
             .interactive-container:hover[data-hover-effect="lift"] {

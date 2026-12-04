@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
 import { Avatar } from "@/components/Avatar/Avatar"
@@ -24,7 +23,7 @@ describe("Avatar", () => {
     )
 
     const img = screen.getByRole("img")
-    fireEvent.error(img) // Simulate error
+    fireEvent.error(img)
 
     expect(screen.getByText("US")).toBeInTheDocument()
     expect(screen.queryByRole("img")).not.toBeInTheDocument()
@@ -45,7 +44,6 @@ describe("Avatar", () => {
         <Avatar alt="John Doe" />
       </CoreProvider>
     )
-    // Should take first 2 chars upper case -> JO
     expect(screen.getByText("JO")).toBeInTheDocument()
   })
 
@@ -64,7 +62,6 @@ describe("Avatar", () => {
         <Avatar size="lg" fallback="LG" />
       </CoreProvider>
     )
-    // implementation: sizeClasses.lg -> h-14 w-14
     const root = container.firstChild
     expect(root).toHaveAttribute("data-size", "lg")
   })

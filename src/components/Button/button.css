@@ -1,10 +1,6 @@
-/**
- * Button component styles
- * Customize via CSS Custom Properties — override in your own stylesheet:
- *   .my-button { --ui-btn-radius: 9999px; }
- */
 
-/* ── Base ─────────────────────────────────────────────────── */
+
+
 .btn {
   position: relative;
   display: inline-flex;
@@ -23,7 +19,7 @@
   outline: none;
   box-sizing: border-box;
 
-  /* Size defaults (md) */
+
   height: var(--_btn-h, var(--ui-space-10));
   padding-inline: var(--_btn-px, var(--ui-space-4));
 }
@@ -44,7 +40,7 @@
   cursor: wait;
 }
 
-/* ── Content wrapper ──────────────────────────────────────── */
+
 .btn__content {
   display: inline-flex;
   align-items: center;
@@ -61,7 +57,7 @@
   flex-shrink: 0;
 }
 
-/* ── Spinner ──────────────────────────────────────────────── */
+
 .btn__spinner {
   position: absolute;
   inset: 0;
@@ -74,7 +70,7 @@
   animation: ui-spin 0.75s linear infinite;
 }
 
-/* ── Sizes ────────────────────────────────────────────────── */
+
 .btn[data-size="xs"] {
   --_btn-h: var(--ui-space-6);
   --_btn-px: var(--ui-space-2);
@@ -104,7 +100,7 @@
   font-size: var(--ui-text-base);
 }
 
-/* ── Shape modifiers ──────────────────────────────────────── */
+
 .btn[data-shape="pill"] {
   border-radius: var(--ui-radius-full);
 }
@@ -113,7 +109,7 @@
   width: var(--_btn-h);
 }
 
-/* ── Variant × Intent — Solid (default) ──────────────────── */
+
 .btn[data-variant="solid"][data-intent="primary"] {
   background: hsl(var(--ui-primary));
   color: hsl(var(--ui-primary-fg));
@@ -167,7 +163,7 @@
   background: hsl(var(--ui-warning) / 0.9);
 }
 
-/* ── Variant × Intent — Outline ──────────────────────────── */
+
 .btn[data-variant="outline"] {
   background: transparent;
   border-color: hsl(var(--ui-border));
@@ -203,7 +199,7 @@
   background: hsl(var(--ui-warning) / 0.1);
 }
 
-/* ── Variant × Intent — Ghost ────────────────────────────── */
+
 .btn[data-variant="ghost"] {
   background: transparent;
   color: hsl(var(--ui-foreground));
@@ -234,7 +230,7 @@
   background: hsl(var(--ui-warning) / 0.1);
 }
 
-/* ── Variant — Link ───────────────────────────────────────── */
+
 .btn[data-variant="link"] {
   height: auto;
   padding-inline: 0;

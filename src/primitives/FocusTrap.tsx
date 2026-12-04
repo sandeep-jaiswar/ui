@@ -19,8 +19,6 @@ export function useFocusTrap(active: boolean) {
 
   useEffect(() => {
     if (!active) return
-
-    // Save the currently focused element to restore later
     previousFocusRef.current = document.activeElement
 
     const container = ref.current
@@ -43,8 +41,6 @@ export function useFocusTrap(active: boolean) {
       Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)).filter(
         (el) => !el.closest("[hidden]") && !el.closest("[aria-hidden='true']")
       )
-
-    // Move focus into the container
     const firstFocusable = getFocusable()[0]
     firstFocusable?.focus()
 
@@ -61,13 +57,11 @@ export function useFocusTrap(active: boolean) {
       const last = focusable[focusable.length - 1]
 
       if (e.shiftKey) {
-        // Shift+Tab: going backward
         if (document.activeElement === first || !container.contains(document.activeElement)) {
           e.preventDefault()
           last.focus()
         }
       } else {
-        // Tab: going forward
         if (document.activeElement === last || !container.contains(document.activeElement)) {
           e.preventDefault()
           first.focus()
@@ -79,7 +73,6 @@ export function useFocusTrap(active: boolean) {
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown)
-      // Restore focus to the previously focused element
       if (previousFocusRef.current instanceof HTMLElement) {
         previousFocusRef.current.focus()
       }

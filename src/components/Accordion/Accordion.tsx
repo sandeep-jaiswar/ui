@@ -1,8 +1,6 @@
 import React, { createContext, useContext, useState, type ReactNode, useRef } from "react"
 import { cn } from "@/utils/cn"
 import "@/components/Accordion/accordion.css"
-
-// --- Context ---
 interface AccordionContextType {
   activeItems: string[]
   toggleItem: (value: string) => void
@@ -26,8 +24,6 @@ const useAccordionItem = () => {
   if (!context) throw new Error("useAccordionItem must be used within an AccordionItem")
   return context
 }
-
-// --- Root ---
 interface AccordionProps {
   children: ReactNode
   type?: "single" | "multiple"
@@ -82,8 +78,6 @@ export const Accordion = ({
     </AccordionContext.Provider>
   )
 }
-
-// --- Item ---
 interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string
 }
@@ -93,8 +87,6 @@ export const AccordionItem = ({ children, className, value, ...props }: Accordio
     <AccordionItemContext.Provider value={{ value }}>{children}</AccordionItemContext.Provider>
   </div>
 )
-
-// --- Trigger ---
 export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
   ({ children, className, ...props }, ref) => {
     const { toggleItem, activeItems, rootRef } = useAccordion()
@@ -158,8 +150,6 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.Button
   }
 )
 AccordionTrigger.displayName = "AccordionTrigger"
-
-// --- Content ---
 export const AccordionContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ children, className, ...props }, ref) => {
     const { activeItems } = useAccordion()

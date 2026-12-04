@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/Accordion/Accordion"
@@ -23,12 +22,8 @@ describe("Accordion", () => {
 
     fireEvent.click(screen.getByText("Trigger 1"))
     expect(screen.getByText("Content 1")).toBeInTheDocument()
-
-    // Open second item, first should close in single mode
     fireEvent.click(screen.getByText("Trigger 2"))
     expect(screen.getByText("Content 2")).toBeInTheDocument()
-
-    // Close second item (collapsible=true)
     fireEvent.click(screen.getByText("Trigger 2"))
   })
 
@@ -53,8 +48,6 @@ describe("Accordion", () => {
 
     expect(screen.getByText("Content 1")).toBeInTheDocument()
     expect(screen.getByText("Content 2")).toBeInTheDocument()
-
-    // Close one
     fireEvent.click(screen.getByText("Trigger 1"))
 
     expect(screen.getByText("Content 2")).toBeInTheDocument()
@@ -93,24 +86,14 @@ describe("Accordion", () => {
     const triggers = screen.getAllByRole("button")
     triggers[0].focus()
     expect(document.activeElement).toBe(triggers[0])
-
-    // Arrow Down -> next
     fireEvent.keyDown(triggers[0], { key: "ArrowDown" })
     expect(document.activeElement).toBe(triggers[1])
-
-    // Arrow Down -> next
     fireEvent.keyDown(triggers[1], { key: "ArrowDown" })
     expect(document.activeElement).toBe(triggers[2])
-
-    // Arrow Down -> loop to start
     fireEvent.keyDown(triggers[2], { key: "ArrowDown" })
     expect(document.activeElement).toBe(triggers[0])
-
-    // End -> last
     fireEvent.keyDown(triggers[0], { key: "End" })
     expect(document.activeElement).toBe(triggers[2])
-
-    // Home -> first
     fireEvent.keyDown(triggers[2], { key: "Home" })
     expect(document.activeElement).toBe(triggers[0])
   })

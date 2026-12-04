@@ -6,12 +6,12 @@ import { cn } from "@/utils/cn"
 interface DataPoint {
   label: string
   value: number
-  color?: string // Allow override
+  color?: string
 }
 
 interface BarChartProps {
   data: DataPoint[]
-  barColor?: string // Default color
+  barColor?: string
   animate?: boolean
 }
 
@@ -31,16 +31,14 @@ export const BarChart = ({ data, barColor, animate = true }: BarChartProps) => {
 
   const maxValue = Math.max(1, Math.max(...data.map((d) => d.value)))
   const barWidth = chartWidth / data.length
-  const padding = barWidth * 0.2 // 20% padding
+  const padding = barWidth * 0.2
   const activeBarWidth = barWidth - padding
-
-  // JavaFX-like default palette if no specific color
   const defaultColor = barColor || theme?.primaryColor || "#3b82f6"
 
   return (
     <svg width={width} height={height} className="overflow-visible">
       <g transform={`translate(${margin.left},${margin.top})`}>
-        {/* Axis Lines */}
+
         <line
           x1={0}
           y1={chartHeight}
@@ -51,7 +49,7 @@ export const BarChart = ({ data, barColor, animate = true }: BarChartProps) => {
         />
         <line x1={0} y1={0} x2={0} y2={chartHeight} stroke="currentColor" className="text-gray-300" />
 
-        {/* Bars */}
+
         {data.map((d, i) => {
           const barHeight = (d.value / maxValue) * chartHeight
           const x = i * barWidth + padding / 2
@@ -59,7 +57,7 @@ export const BarChart = ({ data, barColor, animate = true }: BarChartProps) => {
 
           return (
             <g key={i} className="group">
-              {/* Bar with simple enter animation via CSS for now */}
+
               <rect
                 x={x}
                 y={y}
@@ -68,16 +66,15 @@ export const BarChart = ({ data, barColor, animate = true }: BarChartProps) => {
                 fill={d.color || defaultColor}
                 className={cn(
                   "cursor-pointer transition-all duration-500 hover:opacity-80",
-                  animate && "animate-enter-bar" // We need to define this keyframe or use standard CSS transition
+                  animate && "animate-enter-bar"
                 )}
                 style={{
                   transformOrigin: "bottom",
-                  // Hacky simple animation for prototype
                   animation: animate ? `growUp 0.6s ease-out forwards ${i * 0.1}s` : "none",
                   opacity: animate ? 0 : 1,
                 }}
               />
-              {/* Tooltip-like label on hover */}
+
               <text
                 x={x + activeBarWidth / 2}
                 y={y - 5}
@@ -86,7 +83,7 @@ export const BarChart = ({ data, barColor, animate = true }: BarChartProps) => {
               >
                 {d.value}
               </text>
-              {/* X-Axis Label */}
+
               <text
                 x={x + activeBarWidth / 2}
                 y={chartHeight + 20}
@@ -99,7 +96,7 @@ export const BarChart = ({ data, barColor, animate = true }: BarChartProps) => {
           )
         })}
       </g>
-      {/* Inline styles for the specific animation to avoid global CSS dependency for now */}
+
       <style>
         {`
                     @keyframes growUp {

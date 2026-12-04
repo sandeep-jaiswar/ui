@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs/Tabs"
@@ -56,7 +55,6 @@ describe("Tabs", () => {
         </Tabs>
       </CoreProvider>
     )
-    // Implementation: data-orientation="vertical" on div
     const root = container.querySelector('[data-orientation="vertical"]')
     expect(root).toBeInTheDocument()
   })

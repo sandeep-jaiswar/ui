@@ -10,7 +10,7 @@ interface DataPoint {
 
 interface PieChartProps {
   data: DataPoint[]
-  innerRadius?: number // 0 for Pie, >0 for Donut
+  innerRadius?: number
 }
 
 /**
@@ -32,8 +32,6 @@ export const PieChart = ({ data, innerRadius = 0 }: PieChartProps) => {
 
   const total = data.reduce((sum, d) => sum + d.value, 0)
   let startAngle = 0
-
-  // Helper to calculate coordinates
   const getCoordinatesForPercent = (percent: number) => {
     const x = Math.cos(2 * Math.PI * percent)
     const y = Math.sin(2 * Math.PI * percent)
@@ -47,8 +45,6 @@ export const PieChart = ({ data, innerRadius = 0 }: PieChartProps) => {
           {data.map((d, i) => {
             const sliceAngle = d.value / total
             const endAngle = startAngle + sliceAngle
-
-            // Calculate path
             const [startX, startY] = getCoordinatesForPercent(startAngle)
             const [endX, endY] = getCoordinatesForPercent(endAngle)
 
@@ -61,11 +57,6 @@ export const PieChart = ({ data, innerRadius = 0 }: PieChartProps) => {
               `L ${endX * innerRadius} ${endY * innerRadius}`,
               `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${startX * innerRadius} ${startY * innerRadius}`,
             ].join(" ")
-
-            // Simple Pie (no inner radius) logic simplification if needed,
-            // but generalized Donut logic works for r=0 too if math holds (needs careful 0 handling).
-            // For r=0, the inner arc effectively collapses to center.
-            // Let's use a simpler path for pure Pie if innerRadius is 0 to avoid artifacts.
 
             let dPath = ""
             if (innerRadius === 0) {

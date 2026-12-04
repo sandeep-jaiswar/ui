@@ -7,7 +7,7 @@ interface DataPoint {
   y: number
   label?: string
   color?: string
-  size?: number // Optional size override
+  size?: number
 }
 
 interface ScatterChartProps {
@@ -27,14 +27,13 @@ export const ScatterChart = ({ data, pointSize = 5, color }: ScatterChartProps) 
 
   const maxX = Math.max(1, Math.max(...data.map((d) => d.x)))
   const maxY = Math.max(1, Math.max(...data.map((d) => d.y)))
-  // Ideally min should also be calculated, assuming 0 for now for simple charts
 
   const defaultColor = color || theme?.primaryColor || "#3b82f6"
 
   return (
     <svg width={width} height={height} className="overflow-visible">
       <g transform={`translate(${margin.left},${margin.top})`}>
-        {/* Axis Lines */}
+
         <line
           x1={0}
           y1={chartHeight}
@@ -45,7 +44,7 @@ export const ScatterChart = ({ data, pointSize = 5, color }: ScatterChartProps) 
         />
         <line x1={0} y1={0} x2={0} y2={chartHeight} stroke="currentColor" className="text-gray-300" />
 
-        {/* Points */}
+
         {data.map((d, i) => {
           const cx = (d.x / maxX) * chartWidth
           const cy = chartHeight - (d.y / maxY) * chartHeight

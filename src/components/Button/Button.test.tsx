@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { Button } from "@/components/Button/index"
@@ -51,21 +50,14 @@ describe("Button", () => {
 
   it("handles loading state", () => {
     const onClick = vi.fn()
-    // Loading should disable the button and show spinner
     render(
       <Button loading onClick={onClick}>
         Loading
       </Button>
     )
     const btn = screen.getByRole("button")
-
-    // BaseUI button usually passes disabled if aria-busy logic is handled or we explictly passed disabled={isDisabled}
     expect(btn).toBeDisabled()
     expect(btn).toHaveAttribute("aria-busy", "true")
-
-    // Spinner presence (class animate-spin)
-    // Note: we can't easily query by text "Loading" because it might be hidden or wrapped differently
-    // But we can check if children are hidden? Our implementation wraps children in opacity-0 if loading.
     const childrenWrapper = btn.querySelector(".btn__content--hidden")
     expect(childrenWrapper).toBeInTheDocument()
 
@@ -84,13 +76,10 @@ describe("Button", () => {
   })
 
   it("renders as icon-only when no children provided", () => {
-    // Should warn in console in dev, but functionally just renders.
-    // We can check if it has appropriate classes or structure.
     const spy = vi.spyOn(console, "warn").mockImplementation(() => {})
     render(<Button leadingIcon={<span data-testid="icon">I</span>} aria-label="Icon Button" title="Icon Button" />)
     expect(screen.getByTestId("icon")).toBeInTheDocument()
-    // Check structure logic: content wrapper exists
-    expect(spy).not.toHaveBeenCalled() // We provided aria-label
+    expect(spy).not.toHaveBeenCalled()
     spy.mockRestore()
   })
 })

@@ -1,4 +1,5 @@
 import type { ButtonProps } from "@/components/Button/types"
+import { devWarning } from "@/utils/dev-warning"
 import "@/components/Button/button.css"
 
 function Spinner({ size }: { size: NonNullable<ButtonProps["size"]> }) {
@@ -47,18 +48,15 @@ const Button = ({
 
   if (process.env.NODE_ENV !== "production") {
     if (intent === "danger" && autoFocus) {
-      // eslint-disable-next-line no-console
-      console.warn('[Button] `intent="danger"` should not be default-focused. Remove `autoFocus`.')
+        devWarning('[Button] `intent="danger"` should not be default-focused. Remove `autoFocus`.')
     }
     if (isIconOnly) {
       const ariaLabel = (props["aria-label"] ?? props["aria-labelledby"]) as string | undefined
       if (!ariaLabel) {
-        // eslint-disable-next-line no-console
-        console.warn("[Button] Icon-only buttons must have `aria-label` or `aria-labelledby`.")
+        devWarning("[Button] Icon-only buttons must have `aria-label` or `aria-labelledby`.")
       }
       if (!props.title) {
-        // eslint-disable-next-line no-console
-        console.warn("[Button] Icon-only buttons should provide `title` (tooltip).")
+        devWarning("[Button] Icon-only buttons should provide `title` (tooltip).")
       }
     }
   }
@@ -74,7 +72,6 @@ const Button = ({
       data-shape={shape}
       aria-busy={loading || undefined}
       disabled={isDisabled}
-      // eslint-disable-next-line jsx-a11y/no-autofocus
       autoFocus={autoFocus}
       className={classes}
       style={style}

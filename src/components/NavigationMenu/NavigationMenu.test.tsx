@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
 import {
@@ -24,20 +23,12 @@ describe("NavigationMenu", () => {
     )
 
     expect(screen.queryByText("Content 1")).not.toBeInTheDocument()
-
-    // Simulate click (toggle)
     fireEvent.click(screen.getByText("Item 1"))
     expect(screen.getByText("Content 1")).toBeInTheDocument()
-
-    // Simulate click again (close)
     fireEvent.click(screen.getByText("Item 1"))
     expect(screen.queryByText("Content 1")).not.toBeInTheDocument()
-
-    // Hover
     fireEvent.mouseEnter(screen.getByText("Item 1"))
     expect(screen.getByText("Content 1")).toBeInTheDocument()
-
-    // Simulate mouse leave from root
     fireEvent.mouseLeave(screen.getByRole("navigation"))
     expect(screen.queryByText("Content 1")).not.toBeInTheDocument()
   })
@@ -69,16 +60,10 @@ describe("NavigationMenu", () => {
     const triggers = screen.getAllByRole("button")
     triggers[0].focus()
     expect(document.activeElement).toBe(triggers[0])
-
-    // Arrow Right -> next trigger
     fireEvent.keyDown(triggers[0], { key: "ArrowRight" })
     expect(document.activeElement).toBe(triggers[1])
-
-    // Arrow Left -> prev (loop)
     fireEvent.keyDown(triggers[1], { key: "ArrowLeft" })
     expect(document.activeElement).toBe(triggers[0])
-
-    // Arrow Down -> Open
     fireEvent.keyDown(triggers[0], { key: "ArrowDown" })
     expect(triggers[0]).toHaveAttribute("aria-expanded", "true")
     expect(screen.getByText("Link 1")).toBeVisible()

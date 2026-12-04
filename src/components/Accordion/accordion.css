@@ -1,4 +1,4 @@
-/* Accordion component styles */
+
 
 .accordion {
   width: 100%;
@@ -39,7 +39,7 @@
   border-radius: var(--ui-radius-sm);
 }
 
-/* Chevron icon */
+
 .accordion-chevron {
   flex-shrink: 0;
   width: 1rem;
@@ -51,7 +51,7 @@
   transform: rotate(180deg);
 }
 
-/* Content — uses CSS Grid animation for height */
+
 .accordion-content-wrapper {
   display: grid;
   grid-template-rows: 0fr;

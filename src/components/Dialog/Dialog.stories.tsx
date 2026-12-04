@@ -1,11 +1,10 @@
-import { Button } from "@/components/Button" // Assuming Button exists
+import { Button } from "@/components/Button"
 import { Dialog, DialogTrigger, DialogContent, DialogOverlay, DialogPortal } from "@/components/Dialog/Dialog"
 import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Overlays/Dialog",
   component: Dialog,
-  // Dialogs are hard to autodoc completely due to portals, but we try
   tags: ["autodocs"],
   parameters: { controls: { exclude: ["children"] } },
   argTypes: { children: { control: false, table: { disable: true } } },
@@ -30,7 +29,7 @@ export const Default: Story = {
             <h2 className="text-lg font-semibold">Dialog Title</h2>
             <p className="text-gray-500">This is a dialog content. You can put anything here.</p>
             <div className="flex justify-end">
-              {/* In a real app, you'd use a close button or manage state */}
+
               <Button intent="secondary">Close (click overlay)</Button>
             </div>
           </div>

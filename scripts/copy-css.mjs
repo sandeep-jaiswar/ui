@@ -14,13 +14,11 @@ async function copyCss(dir) {
     if (entry.isDirectory()) {
       await copyCss(srcPath)
     } else if (entry.isFile() && srcPath.endsWith(".css")) {
-      // Skip the global tailwind directives file; this file is for dev/Storybook only
-      // and should not be copied to the published package.
       const relNormalized = relPath.replace(/\\/g, "/")
       if (relNormalized === "styles/global.css") continue
       await fs.mkdir(path.dirname(destPath), { recursive: true })
       await fs.copyFile(srcPath, destPath)
-      console.log(`Copied ${srcPath} -> ${destPath}`)
+      process.stdout.write(`Copied ${srcPath} -> ${destPath}\n`)
     }
   }
 }
@@ -29,9 +27,9 @@ async function main() {
   try {
     await fs.mkdir(out, { recursive: true })
     await copyCss(root)
-    console.log("CSS copy complete")
+    process.stdout.write("CSS copy complete\n")
   } catch (err) {
-    console.error(err)
+    process.stderr.write(`${err}\n`)
     process.exit(1)
   }
 }

@@ -1,4 +1,4 @@
-/* Switch styles */
+
 
 .switch-wrapper {
   display: flex;
@@ -18,7 +18,7 @@
   cursor: pointer;
 }
 
-/* Hidden native checkbox */
+
 .switch-input {
   position: absolute;
   width: 1px;
@@ -29,7 +29,7 @@
   border: 0;
 }
 
-/* Track */
+
 .switch-track {
   display: inline-flex;
   align-items: center;
@@ -42,7 +42,7 @@
   box-sizing: border-box;
 }
 
-/* Thumb */
+
 .switch-thumb {
   display: block;
   border-radius: var(--ui-radius-full);
@@ -54,7 +54,7 @@
   transform: translateX(0);
 }
 
-/* Sizes */
+
 .switch-track[data-size="sm"] {
   --_sw-w: 2rem;
   --_sw-h: 1rem;
@@ -71,7 +71,7 @@
   --_sw-thumb: 1.625rem;
 }
 
-/* Checked state */
+
 .switch-input:checked + .switch-track {
   background: hsl(var(--ui-primary));
 }
@@ -81,7 +81,7 @@
   );
 }
 
-/* Intent variants */
+
 .switch-input[data-intent="success"]:checked + .switch-track {
   background: hsl(var(--ui-success));
 }
@@ -92,7 +92,7 @@
   background: hsl(var(--ui-warning));
 }
 
-/* Focus ring */
+
 .switch-input:focus-visible + .switch-track {
   box-shadow:
     0 0 0 2px hsl(var(--ui-background)),

@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import {
@@ -33,8 +32,6 @@ describe("Dialog", () => {
     await waitFor(() => {
       expect(screen.getByText("Content")).toBeInTheDocument()
     })
-
-    // Close via overlay
     const overlay = screen.getByTestId("overlay")
     fireEvent.click(overlay)
 
@@ -73,8 +70,6 @@ describe("Dialog", () => {
     const dialog = screen.getByRole("dialog")
     expect(dialog).toHaveAttribute("aria-labelledby")
     expect(dialog).toHaveAttribute("aria-describedby")
-
-    // Check if the IDs match
     const titleId = dialog.getAttribute("aria-labelledby")
     const descId = dialog.getAttribute("aria-describedby")
 

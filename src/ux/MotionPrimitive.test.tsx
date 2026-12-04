@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
 import { CoreProvider } from "@/core"
@@ -24,7 +23,6 @@ describe("MotionPrimitive", () => {
         </MotionPrimitive>
       </CoreProvider>
     )
-    // Find the container div
     const container = screen.getByText("Content").parentElement
     expect(container).toHaveClass("test-class")
   })

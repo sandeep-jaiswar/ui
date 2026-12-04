@@ -4,8 +4,7 @@ import type { Meta, StoryObj } from "@/histoire/story-types"
 const meta = {
   title: "Components/Forms/RadioGroup",
   component: RadioGroup,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  subcomponents: { Radio } as any, // Storybook weirdness with generic subcomponents
+  subcomponents: { Radio },
   tags: ["autodocs"],
   argTypes: {
     intent: {

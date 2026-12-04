@@ -5,7 +5,7 @@ import { useCore } from "@/core"
 interface DataPoint {
   x: number
   y: number
-  r: number // Radius value
+  r: number
   label?: string
   color?: string
 }
@@ -34,7 +34,7 @@ export const BubbleChart = ({ data, maxBubbleSize = 30, color }: BubbleChartProp
   return (
     <svg width={width} height={height} className="overflow-visible">
       <g transform={`translate(${margin.left},${margin.top})`}>
-        {/* Axis Lines */}
+
         <line
           x1={0}
           y1={chartHeight}
@@ -45,11 +45,10 @@ export const BubbleChart = ({ data, maxBubbleSize = 30, color }: BubbleChartProp
         />
         <line x1={0} y1={0} x2={0} y2={chartHeight} stroke="currentColor" className="text-gray-300" />
 
-        {/* Bubbles */}
+
         {data.map((d, i) => {
           const cx = (d.x / maxX) * chartWidth
           const cy = chartHeight - (d.y / maxY) * chartHeight
-          // Normalize radius to logical pixels
           const r = (d.r / maxR) * maxBubbleSize
 
           return (

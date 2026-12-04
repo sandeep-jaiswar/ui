@@ -143,8 +143,6 @@ export const SelectContent = forwardRef<HTMLDivElement, React.HTMLAttributes<HTM
       setOpen(false)
       triggerRef.current?.focus()
     }, open)
-
-    // Focus first/selected item on open
     useEffect(() => {
       if (!open || !contentRef.current) return
       requestAnimationFrame(() => {
@@ -160,8 +158,6 @@ export const SelectContent = forwardRef<HTMLDivElement, React.HTMLAttributes<HTM
         ;(selected ?? options[0])?.focus()
       })
     }, [open])
-
-    // Click outside
     useEffect(() => {
       if (!open) return
       const handleClick = (e: MouseEvent) => {

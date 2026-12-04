@@ -6,7 +6,7 @@ interface MotionPrimitiveProps {
   children: ReactNode
   animation?: "fade" | "slide-up" | "scale" | "none"
   delay?: number
-  className?: string // Allow extending classes
+  className?: string
 }
 
 export const MotionPrimitive = ({ children, animation = "fade", delay = 0, className = "" }: MotionPrimitiveProps) => {
@@ -23,8 +23,6 @@ export const MotionPrimitive = ({ children, animation = "fade", delay = 0, class
   if (behavior?.reducedMotion || animation === "none") {
     return <div className={className}>{children}</div>
   }
-
-  // Base styles
   const baseStyle: React.CSSProperties = {
     transition: `opacity 0.5s ease-out, transform 0.5s ease-out`,
     opacity: isVisible ? 1 : 0,
@@ -35,8 +33,6 @@ export const MotionPrimitive = ({ children, animation = "fade", delay = 0, class
   } else if (animation === "scale") {
     baseStyle.transform = isVisible ? "scale(1)" : "scale(0.95)"
   }
-
-  // Use cn to handle classNames safely
   return (
     <div style={baseStyle} className={cn(className)}>
       {children}

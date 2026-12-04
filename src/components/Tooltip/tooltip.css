@@ -1,4 +1,4 @@
-/* Tooltip styles */
+
 
 .tooltip-root {
   position: relative;
@@ -23,7 +23,7 @@
   animation: ui-fade-in var(--ui-duration-fast) var(--ui-ease);
 }
 
-/* Positions */
+
 .tooltip-content[data-side="top"] {
   bottom: calc(100% + var(--ui-space-2));
   left: 50%;

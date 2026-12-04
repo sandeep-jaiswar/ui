@@ -32,59 +32,24 @@ function getDirectoriesToSort() {
 }
 
 export default defineConfig([
-  // --------------------------------------------------
-  // Ignore patterns
-  // --------------------------------------------------
   {
     ignores: eslintIgnore,
   },
-
-  // --------------------------------------------------
-  // Core ESLint recommended
-  // --------------------------------------------------
   js.configs.recommended,
-
-  // --------------------------------------------------
-  // React (flat config)
-  // --------------------------------------------------
   {
     ...react.configs.flat.recommended,
     files: ["**/*.{jsx,tsx}"],
   },
-
-  // --------------------------------------------------
-  // TypeScript (flat config)
-  // --------------------------------------------------
   ...tseslint.configs.recommended,
-
-  // --------------------------------------------------
-  // Import plugin (flat)
-  // --------------------------------------------------
   importPlugin.flatConfigs.recommended,
-
-  // --------------------------------------------------
-  // JSX A11y
-  // --------------------------------------------------
   jsxA11y.flatConfigs.recommended,
-
-  // --------------------------------------------------
-  // Markdown
-  // --------------------------------------------------
   markdown.configs.recommended,
-
-  // --------------------------------------------------
-  // Markdown overrides
-  // --------------------------------------------------
   {
     files: ["**/*.md"],
     rules: {
       "no-irregular-whitespace": "off",
     },
   },
-
-  // --------------------------------------------------
-  // Common JS / TS / React rules
-  // --------------------------------------------------
   {
     files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
     languageOptions: {
@@ -103,9 +68,6 @@ export default defineConfig([
       },
     },
     rules: {
-      // This library externalizes Base UI entrypoints in tsup and ships local
-      // type declarations in `src/types/base-ui.d.ts`. The actual runtime
-      // package is expected to be provided by the consumer.
       "import/no-unresolved": [
         "error",
         {
@@ -134,20 +96,13 @@ export default defineConfig([
           },
         },
       ],
-
-      // React modern defaults
       "react/react-in-jsx-scope": "off",
-
-      // Library-friendly rules
       "no-console": "warn",
+      "jsx-a11y/no-autofocus": "off",
       "no-debugger": "error",
       "react/prop-types": "off",
     },
   },
-
-  // --------------------------------------------------
-  // Node scripts
-  // --------------------------------------------------
   {
     files: ["src/cli/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}", "scripts/**/*.{js,mjs,cjs,ts,mts,cts}"],
     rules: {

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Charts/LineAndArea",
-  component: ChartContainer, // Wrapper as main component
+  component: ChartContainer,
   tags: ["autodocs"],
   decorators: [
     (Story) => (

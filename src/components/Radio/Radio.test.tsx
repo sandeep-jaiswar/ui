@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { RadioGroup, Radio } from "@/components/Radio/Radio"
@@ -56,7 +55,6 @@ describe("Radio", () => {
       </CoreProvider>
     )
     const radio = container.querySelector("input")
-    // intentClasses.danger logic
     expect(radio).toHaveAttribute("data-intent", "danger")
   })
 })
