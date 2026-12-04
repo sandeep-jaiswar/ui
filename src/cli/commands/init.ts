@@ -63,9 +63,8 @@ export async function init() {
   console.log(`\n  ✅  Created ${CONFIG_FILE}`)
 
   // Copy tokens.css
-  const __file = fileURLToPath(import.meta.url)
-  const base = path.dirname(__file)
-  const tokensSrc = path.join(base, "../../tokens/tokens.css")
+  const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  const tokensSrc = path.join(packageRoot, "src/tokens/tokens.css")
   if (fs.existsSync(tokensSrc)) {
     fs.mkdirSync(path.dirname(tokensPath), { recursive: true })
     fs.copyFileSync(tokensSrc, tokensPath)
@@ -75,7 +74,7 @@ export async function init() {
   }
 
   // Copy cn.ts utility
-  const cnSrc = path.join(base, "../../utils/cn.ts")
+  const cnSrc = path.join(packageRoot, "src/utils/cn.ts")
   if (fs.existsSync(cnSrc)) {
     fs.mkdirSync(utilsDir, { recursive: true })
     fs.copyFileSync(cnSrc, path.join(utilsDir, "cn.ts"))

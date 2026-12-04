@@ -1,5 +1,6 @@
 import fs from "fs"
 import path from "path"
+import { fileURLToPath } from "url"
 import { copyFiles } from "../utils/files"
 import { loadRegistry, resolveComponentDeps } from "../utils/registry"
 import { type UIConfig } from "./init"
@@ -37,7 +38,8 @@ export async function add(componentNames: string[]) {
   }
 
   // Copy all files
-  const srcRoot = path.join(__dirname, "../../../")
+  const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  const srcRoot = packageRoot
   let copied = 0
 
   for (const [name, { files, type }] of allItems.entries()) {

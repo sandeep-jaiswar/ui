@@ -28,9 +28,8 @@ export async function loadRegistry(): Promise<Registry> {
   if (_registry) return _registry
 
   // Try local registry.json first (dev mode or after publish)
-  const __file = fileURLToPath(import.meta.url)
-  const base = path.dirname(__file)
-  const localPath = path.join(base, "../../../registry/registry.json")
+  const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+  const localPath = path.join(packageRoot, "registry/registry.json")
   if (fs.existsSync(localPath)) {
     _registry = JSON.parse(fs.readFileSync(localPath, "utf-8")) as Registry
     return _registry
