@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "../../histoire/story-types"
 import { Avatar } from "./Avatar"
 
 const meta = {

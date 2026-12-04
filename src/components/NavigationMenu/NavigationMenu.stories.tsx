@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "../../histoire/story-types"
 import { cn } from "../../utils/cn"
 import {
   NavigationMenu,

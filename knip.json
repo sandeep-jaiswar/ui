@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": [
+    "src/index.ts",
+    "src/cli/index.ts",
+    "src/**/*.story.{ts,tsx}",
+    "src/**/*.stories.{ts,tsx}",
+    "src/histoire.setup.tsx",
+    "src/histoire/render-story.tsx",
+    "histoire.config.ts",
+    "vite.config.ts",
+    "eslint.config.ts",
+    "scripts/**/*.{js,jsx,ts,tsx,mjs,cjs}"
+  ],
+  "project": [
+    "src/**/*.{js,jsx,ts,tsx,mjs,cjs}",
+    "*.{js,jsx,ts,tsx,mjs,cjs}",
+    "scripts/**/*.{js,jsx,ts,tsx,mjs,cjs}"
+  ],
+  "ignore": ["dist/**", "docs/**", "registry/**", "coverage/**"]
+}
