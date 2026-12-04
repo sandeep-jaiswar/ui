@@ -3,7 +3,7 @@ import type React from "react"
 import { Button } from "./index"
 
 const meta = {
-  title: "Components/Button",
+  title: "Components/Actions/Button",
   component: Button,
   tags: ["autodocs"],
   parameters: {

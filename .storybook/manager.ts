@@ -8,34 +8,36 @@ import { create } from "storybook/theming/create"
 addons.setConfig({
   theme: create({
     base: "light",
-    brandTitle: "@sandeep-jaiswar/ui",
+    brandTitle: "Sandeep UI",
+    brandImage: "/logo.webp",
     brandUrl: "https://github.com/sandeep-jaiswar/ui",
     brandTarget: "_blank",
 
     // Palette aligned with Tailwind's common defaults used in components.
-    colorPrimary: "#2563eb", // blue-600
+    colorPrimary: "#1d4ed8", // blue-700, readable on the toolbar surface
     colorSecondary: "#111827", // gray-900
 
     // App chrome
-    appBg: "#ffffff",
+    appBg: "#f8fafc",
     appContentBg: "#ffffff",
     appPreviewBg: "#ffffff",
     appBorderColor: "#e5e7eb", // gray-200
     appBorderRadius: 8,
 
     // Typography (leave fonts to Storybook defaults; avoid hard-coding families)
-    textColor: "#111827",
+    textColor: "#0f172a",
+    textMutedColor: "#475569",
     textInverseColor: "#ffffff",
 
     // Toolbar
-    barTextColor: "#374151", // gray-700
-    barSelectedColor: "#2563eb",
+    barTextColor: "#334155", // slate-700
+    barSelectedColor: "#1d4ed8",
     barHoverColor: "#111827",
 
     // Forms
     inputBg: "#ffffff",
     inputBorder: "#d1d5db", // gray-300
-    inputTextColor: "#111827",
+    inputTextColor: "#0f172a",
     inputBorderRadius: 8,
   }),
 

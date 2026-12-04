@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react-vite"
 import "../src/styles/global.css"
+import "./preview.css"
 
 import React from "react"
 import { CoreProvider } from "../src/core"
@@ -8,7 +9,7 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: "Global theme for components",
-      defaultValue: "dark",
+      defaultValue: "light",
       toolbar: {
         title: "Theme",
         icon: "circlehollow",
@@ -23,7 +24,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const themeMode = context.globals.theme || "dark"
+      const themeMode = context.globals.theme || "light"
       return (
         <CoreProvider config={{ theme: { mode: themeMode } }}>
           <Story />
@@ -32,12 +33,22 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    layout: "padded",
+    backgrounds: {
+      default: "light",
+      values: [
+        { name: "light", value: "#ffffff" },
+        { name: "dark", value: "#020817" },
+        { name: "muted", value: "#f8fafc" },
+      ],
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
     },
+    docs: { toc: true },
   },
 }
 

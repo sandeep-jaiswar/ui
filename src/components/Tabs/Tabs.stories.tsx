@@ -5,6 +5,8 @@ const meta = {
   title: "Components/Surfaces/Tabs",
   component: Tabs,
   tags: ["autodocs"],
+  parameters: { controls: { exclude: ["children"] } },
+  argTypes: { children: { control: false, table: { disable: true } } },
 } satisfies Meta<typeof Tabs>
 
 export default meta

@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Sandeep UI
+
+Accessible, zero-dependency React components you can copy, compose, and ship.
+
+Sandeep UI is designed for teams that want a small, understandable component layer instead of a large runtime framework. Every component is documented with working examples, keyboard behavior, states, and implementation notes.
+
+## Getting started
+
+```bash
+npm install @sandeep-jaiswar/ui
+```
+
+Import the component and its styles from your application entry point:
+
+```tsx
+import { Button } from '@sandeep-jaiswar/ui';
+import '@sandeep-jaiswar/ui/tokens';
+```
+
+## How to use these docs
+
+- **Docs** explains intent, accessibility, API, and composition.
+- **Stories** show realistic states and interaction patterns.
+- **Controls** lets you explore supported props without changing source code.
+- **Test status** indicates whether interaction and accessibility checks pass.
+
+## Design principles
+
+### Accessible by default
+
+Components use semantic HTML, visible focus states, keyboard navigation, and ARIA patterns where native elements are not enough.
+
+### Small and composable
+
+Prefer explicit composition over hidden magic. Compound components expose the building blocks needed for application-specific layouts.
+
+### Debuggable
+
+Examples should be reproducible, controls should represent real API decisions, and every story should be useful as a regression case.
+
+## Component status
+
+The component pages are grouped by the problem they solve: actions, forms, feedback, navigation, overlays, surfaces, data display, and charts.
+
+For source, issues, and contribution guidelines, visit the [GitHub repository](https://github.com/sandeep-jaiswar/ui).

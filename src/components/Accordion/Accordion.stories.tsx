@@ -5,6 +5,16 @@ const meta = {
   title: "Components/Surfaces/Accordion",
   component: Accordion,
   tags: ["autodocs"],
+  parameters: {
+    controls: { exclude: ["children"] },
+    docs: {
+      description: {
+        component: "A keyboard-friendly disclosure pattern for progressively revealing related content.",
+        story: "Use the controls to switch between single and multiple open items. The composition is intentionally fixed so the Controls panel stays useful.",
+      },
+    },
+  },
+  argTypes: { children: { control: false, table: { disable: true } } },
 } satisfies Meta<typeof Accordion>
 
 export default meta
