@@ -149,7 +149,7 @@ export default defineConfig([
   // Node scripts
   // --------------------------------------------------
   {
-    files: ["scripts/**/*.{js,mjs,cjs,ts,mts,cts}"],
+    files: ["src/cli/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}", "scripts/**/*.{js,mjs,cjs,ts,mts,cts}"],
     rules: {
       "no-console": "off",
     },
