@@ -11,13 +11,9 @@ describe("Progress", () => {
     expect(progressBar).toHaveAttribute("aria-valuenow", "50")
   })
 
-  it("clamps value between 0 and 100", () => {
+  it("clamps value between 0 and max", () => {
     render(<Progress value={150} />)
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "150")
-    // But internal logic clamps width.
-    // Implementation: style={{ transform: translateX(-0%) }} for 100%
-    // We can check the inner div style if we query it.
-    // But functionally verifying attributes logic passed through is good
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100")
   })
 
   it("handles undefined value", () => {
