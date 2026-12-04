@@ -2,20 +2,19 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import {
 import { cn } from "@/utils/cn"
 
 const storyMeta = { component: NavigationMenu }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof NavigationMenu>>
   name?: string
   parameters?: Record<string, unknown>
   render?: (args: React.ComponentProps<typeof NavigationMenu>) => React.ReactNode
 }
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   args: {
     children: (
       <NavigationMenuList>
@@ -80,7 +79,7 @@ export const Default: Story = {
 export default function NavigationMenuStory() {
   return (
     <Story title="NavigationMenu" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
     </Story>
   )
 }

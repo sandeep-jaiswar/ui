@@ -2,26 +2,25 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { Badge } from "@/components/Badge/Badge"
 
 const storyMeta = { component: Badge }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof Badge>>
   name?: string
   parameters?: Record<string, unknown>
   render?: (args: React.ComponentProps<typeof Badge>) => React.ReactNode
 }
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   args: {
     children: "Badge",
     intent: "neutral",
   },
 }
 
-export const Intents: Story = {
+export const Intents: ComponentStory = {
   render: () => (
     <div className="flex gap-2">
       <Badge intent="neutral">Neutral</Badge>
@@ -34,7 +33,7 @@ export const Intents: Story = {
   ),
 }
 
-export const Shapes: Story = {
+export const Shapes: ComponentStory = {
   render: () => (
     <div className="flex gap-2">
       <Badge shape="rounded">Rounded</Badge>
@@ -46,9 +45,9 @@ export const Shapes: Story = {
 export default function BadgeStory() {
   return (
     <Story title="Badge" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
-      <Variant title="Intents">{renderStory(storyMeta, stories.Intents)}</Variant>
-      <Variant title="Shapes">{renderStory(storyMeta, stories.Shapes)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
+      <Variant title="Intents">{renderStory(storyMeta, Intents)}</Variant>
+      <Variant title="Shapes">{renderStory(storyMeta, Shapes)}</Variant>
     </Story>
   )
 }

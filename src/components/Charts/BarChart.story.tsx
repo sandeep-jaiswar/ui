@@ -2,13 +2,12 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { BarChart } from "@/components/Charts/BarChart"
 import { ChartContainer } from "@/components/Charts/ChartContainer"
 
 const storyMeta = { component: BarChart }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof BarChart>>
   name?: string
   parameters?: Record<string, unknown>
@@ -31,7 +30,7 @@ const colorfulData = [
   { label: "E", value: 50, color: "#3b82f6" },
 ]
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   args: {
     data: simpleData,
   },
@@ -42,7 +41,7 @@ export const Default: Story = {
   ),
 }
 
-export const Colorful: Story = {
+export const Colorful: ComponentStory = {
   args: {
     data: colorfulData,
     animate: true,
@@ -57,8 +56,8 @@ export const Colorful: Story = {
 export default function BarChartStory() {
   return (
     <Story title="BarChart" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
-      <Variant title="Colorful">{renderStory(storyMeta, stories.Colorful)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
+      <Variant title="Colorful">{renderStory(storyMeta, Colorful)}</Variant>
     </Story>
   )
 }

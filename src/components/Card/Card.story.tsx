@@ -2,19 +2,18 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/Card/Card"
 
 const storyMeta = { component: Card }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof Card>>
   name?: string
   parameters?: Record<string, unknown>
   render?: (args: React.ComponentProps<typeof Card>) => React.ReactNode
 }
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   render: (args) => (
     <Card {...args} className="w-[350px]">
       <CardHeader>
@@ -38,7 +37,7 @@ export const Default: Story = {
 export default function CardStory() {
   return (
     <Story title="Card" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
     </Story>
   )
 }

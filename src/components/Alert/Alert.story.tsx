@@ -2,19 +2,18 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { Alert, AlertTitle, AlertDescription } from "@/components/Alert/Alert"
 
 const storyMeta = { component: Alert }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof Alert>>
   name?: string
   parameters?: Record<string, unknown>
   render?: (args: React.ComponentProps<typeof Alert>) => React.ReactNode
 }
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   render: () => (
     <Alert>
       <AlertTitle>Heads up!</AlertTitle>
@@ -23,7 +22,7 @@ export const Default: Story = {
   ),
 }
 
-export const Destructive: Story = {
+export const Destructive: ComponentStory = {
   render: () => (
     <Alert variant="destructive">
       <AlertTitle>Error</AlertTitle>
@@ -32,7 +31,7 @@ export const Destructive: Story = {
   ),
 }
 
-export const Success: Story = {
+export const Success: ComponentStory = {
   render: () => (
     <Alert variant="success">
       <AlertTitle>Success</AlertTitle>
@@ -44,9 +43,9 @@ export const Success: Story = {
 export default function AlertStory() {
   return (
     <Story title="Alert" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
-      <Variant title="Destructive">{renderStory(storyMeta, stories.Destructive)}</Variant>
-      <Variant title="Success">{renderStory(storyMeta, stories.Success)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
+      <Variant title="Destructive">{renderStory(storyMeta, Destructive)}</Variant>
+      <Variant title="Success">{renderStory(storyMeta, Success)}</Variant>
     </Story>
   )
 }

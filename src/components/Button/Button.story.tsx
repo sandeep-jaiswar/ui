@@ -2,12 +2,11 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { Button } from "@/components/Button/index"
 
 const storyMeta = { component: Button }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof Button>>
   name?: string
   parameters?: Record<string, unknown>
@@ -28,7 +27,7 @@ const Icon = ({ label }: { label: string }) => (
   </span>
 )
 
-export const Primary: Story = {
+export const Primary: ComponentStory = {
   args: {
     children: "Primary Button",
     intent: "primary",
@@ -36,7 +35,7 @@ export const Primary: Story = {
   },
 }
 
-export const Secondary: Story = {
+export const Secondary: ComponentStory = {
   args: {
     children: "Secondary",
     intent: "secondary",
@@ -44,14 +43,14 @@ export const Secondary: Story = {
   },
 }
 
-export const WithOnClick: Story = {
+export const WithOnClick: ComponentStory = {
   args: {
     children: "Click Me",
     onClick: () => alert("clicked"),
   },
 }
 
-export const IntentMatrix: Story = {
+export const IntentMatrix: ComponentStory = {
   name: "Intent × Variant",
   parameters: {
     docs: {
@@ -83,7 +82,7 @@ export const IntentMatrix: Story = {
   },
 }
 
-export const Sizes: Story = {
+export const Sizes: ComponentStory = {
   parameters: {
     docs: {
       description: {
@@ -105,7 +104,7 @@ export const Sizes: Story = {
   },
 }
 
-export const Shapes: Story = {
+export const Shapes: ComponentStory = {
   parameters: {
     docs: {
       description: {
@@ -126,7 +125,7 @@ export const Shapes: Story = {
   ),
 }
 
-export const States: Story = {
+export const States: ComponentStory = {
   parameters: {
     docs: {
       description: {
@@ -147,7 +146,7 @@ export const States: Story = {
   ),
 }
 
-export const Icons: Story = {
+export const Icons: ComponentStory = {
   parameters: {
     docs: {
       description: {
@@ -172,14 +171,14 @@ export const Icons: Story = {
 export default function ButtonStory() {
   return (
     <Story title="Button" group="Components">
-      <Variant title="Primary">{renderStory(storyMeta, stories.Primary)}</Variant>
-      <Variant title="Secondary">{renderStory(storyMeta, stories.Secondary)}</Variant>
-      <Variant title="WithOnClick">{renderStory(storyMeta, stories.WithOnClick)}</Variant>
-      <Variant title="IntentMatrix">{renderStory(storyMeta, stories.IntentMatrix)}</Variant>
-      <Variant title="Sizes">{renderStory(storyMeta, stories.Sizes)}</Variant>
-      <Variant title="Shapes">{renderStory(storyMeta, stories.Shapes)}</Variant>
-      <Variant title="States">{renderStory(storyMeta, stories.States)}</Variant>
-      <Variant title="Icons">{renderStory(storyMeta, stories.Icons)}</Variant>
+      <Variant title="Primary">{renderStory(storyMeta, Primary)}</Variant>
+      <Variant title="Secondary">{renderStory(storyMeta, Secondary)}</Variant>
+      <Variant title="WithOnClick">{renderStory(storyMeta, WithOnClick)}</Variant>
+      <Variant title="IntentMatrix">{renderStory(storyMeta, IntentMatrix)}</Variant>
+      <Variant title="Sizes">{renderStory(storyMeta, Sizes)}</Variant>
+      <Variant title="Shapes">{renderStory(storyMeta, Shapes)}</Variant>
+      <Variant title="States">{renderStory(storyMeta, States)}</Variant>
+      <Variant title="Icons">{renderStory(storyMeta, Icons)}</Variant>
     </Story>
   )
 }

@@ -2,19 +2,18 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { Progress } from "@/components/Progress/Progress"
 
 const storyMeta = { component: Progress }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof Progress>>
   name?: string
   parameters?: Record<string, unknown>
   render?: (args: React.ComponentProps<typeof Progress>) => React.ReactNode
 }
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   args: {
     value: 60,
     className: "w-[60%]",
@@ -25,7 +24,7 @@ export const Default: Story = {
 export default function ProgressStory() {
   return (
     <Story title="Progress" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
     </Story>
   )
 }

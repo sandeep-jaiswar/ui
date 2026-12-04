@@ -69,9 +69,11 @@ function merge(wrapperPath, definitionsPath) {
 for (const componentDirectory of fs.readdirSync(sourceRoot, { withFileTypes: true })) {
   if (!componentDirectory.isDirectory()) continue
   const directory = path.join(sourceRoot, componentDirectory.name)
-  const definitions = fs.readdirSync(directory).find((file) => file.endsWith(".stories.tsx"))
-  const wrapper = fs.readdirSync(directory).find((file) => file.endsWith(".story.tsx"))
-  if (!definitions || !wrapper) continue
-  merge(path.join(directory, wrapper), path.join(directory, definitions))
-  fs.unlinkSync(path.join(directory, definitions))
+  for (const definitions of fs.readdirSync(directory).filter((file) => file.endsWith(".stories.tsx"))) {
+    const baseName = definitions.slice(0, -".stories.tsx".length)
+    const wrapper = `${baseName}.story.tsx`
+    if (!fs.existsSync(path.join(directory, wrapper))) continue
+    merge(path.join(directory, wrapper), path.join(directory, definitions))
+    fs.unlinkSync(path.join(directory, definitions))
+  }
 }

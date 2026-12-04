@@ -2,19 +2,18 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { Radio, RadioGroup } from "@/components/Radio/Radio"
 
 const storyMeta = { component: RadioGroup }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof RadioGroup>>
   name?: string
   parameters?: Record<string, unknown>
   render?: (args: React.ComponentProps<typeof RadioGroup>) => React.ReactNode
 }
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   render: (args) => (
     <RadioGroup {...args} defaultValue="option-one">
       <Radio value="option-one" label="Option One" />
@@ -24,7 +23,7 @@ export const Default: Story = {
   ),
 }
 
-export const Intents: Story = {
+export const Intents: ComponentStory = {
   render: () => (
     <div className="flex gap-8">
       <RadioGroup defaultValue="1" intent="success">
@@ -42,8 +41,8 @@ export const Intents: Story = {
 export default function RadioStory() {
   return (
     <Story title="Radio" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
-      <Variant title="Intents">{renderStory(storyMeta, stories.Intents)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
+      <Variant title="Intents">{renderStory(storyMeta, Intents)}</Variant>
     </Story>
   )
 }

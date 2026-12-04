@@ -2,20 +2,19 @@ import { Story, Variant } from "@histoire/plugin-react"
 import { renderStory } from "@/histoire/render-story"
 import type React from "react"
 
-import { renderStory } from "@/histoire/render-story"
 
 import { Button } from "@/components/Button"
 import {
 
 const storyMeta = { component: Drawer }
-type Story = {
+type ComponentStory = {
   args?: Partial<React.ComponentProps<typeof Drawer>>
   name?: string
   parameters?: Record<string, unknown>
   render?: (args: React.ComponentProps<typeof Drawer>) => React.ReactNode
 }
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   args: {
     children: (
       <>
@@ -41,7 +40,7 @@ export const Default: Story = {
   render: (args) => <Drawer {...args}>{args.children}</Drawer>,
 }
 
-export const TopSide: Story = {
+export const TopSide: ComponentStory = {
   args: {
     children: (
       <>
@@ -65,8 +64,8 @@ export const TopSide: Story = {
 export default function DrawerStory() {
   return (
     <Story title="Drawer" group="Components">
-      <Variant title="Default">{renderStory(storyMeta, stories.Default)}</Variant>
-      <Variant title="TopSide">{renderStory(storyMeta, stories.TopSide)}</Variant>
+      <Variant title="Default">{renderStory(storyMeta, Default)}</Variant>
+      <Variant title="TopSide">{renderStory(storyMeta, TopSide)}</Variant>
     </Story>
   )
 }
