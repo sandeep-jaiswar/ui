@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Slider } from "./Slider"
+import { Slider } from "@/components/Slider/Slider"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Forms/Slider",

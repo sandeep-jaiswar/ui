@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { CoreProvider } from "../../core"
-import { AreaChart } from "./AreaChart"
-import { BarChart } from "./BarChart"
-import { LineChart } from "./LineChart"
-import { PieChart } from "./PieChart"
+import { AreaChart } from "@/components/Charts/AreaChart"
+import { BarChart } from "@/components/Charts/BarChart"
+import { LineChart } from "@/components/Charts/LineChart"
+import { PieChart } from "@/components/Charts/PieChart"
+import { CoreProvider } from "@/core"
 
 // Mock useChart to provide fixed dimensions
 const mockUseChart = vi.fn()
 
-vi.mock("./ChartContainer", () => ({
+vi.mock("@/components/Charts/ChartContainer", () => ({
   useChart: () => mockUseChart(),
   ChartContainer: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }))

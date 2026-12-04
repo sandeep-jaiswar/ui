@@ -8,7 +8,7 @@ import {
   NavigationMenuTrigger,
   NavigationMenuContent,
   NavigationMenuLink,
-} from "./NavigationMenu"
+} from "@/components/NavigationMenu/NavigationMenu"
 
 describe("NavigationMenu", () => {
   it("opens content on hover/click", async () => {

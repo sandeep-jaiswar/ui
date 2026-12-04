@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Button } from "../Button"
+import { Button } from "@/components/Button"
 import {
   Drawer,
   DrawerTrigger,
@@ -8,7 +7,8 @@ import {
   DrawerTitle,
   DrawerDescription,
   DrawerFooter,
-} from "./Drawer"
+} from "@/components/Drawer/Drawer"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Surfaces/Drawer",

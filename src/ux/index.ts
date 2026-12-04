@@ -1,2 +1,2 @@
-export * from "./MotionPrimitive"
-export * from "./InteractiveContainer"
+export * from "@/ux/MotionPrimitive"
+export * from "@/ux/InteractiveContainer"

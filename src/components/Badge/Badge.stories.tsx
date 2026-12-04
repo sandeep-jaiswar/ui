@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Badge } from "./Badge"
+import { Badge } from "@/components/Badge/Badge"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Data Display/Badge",

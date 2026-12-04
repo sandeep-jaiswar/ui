@@ -1,1 +1,1 @@
-export * from "./Dialog"
+export * from "@/components/Dialog/Dialog"

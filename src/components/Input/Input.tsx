@@ -1,7 +1,7 @@
 import React from "react"
-import { cn } from "../../utils/cn"
-import type { InputProps } from "./types"
-import "./input.css"
+import type { InputProps } from "@/components/Input/types"
+import { cn } from "@/utils/cn"
+import "@/components/Input/input.css"
 
 /**
  * Input component for text entry.

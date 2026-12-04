@@ -1,11 +1,11 @@
 import React, { createContext, useContext, useId, useState, type ReactNode } from "react"
-import { useEscapeKey } from "../../hooks/use-escape-key"
-import { mergeRefs } from "../../hooks/use-merge-refs"
-import { useFocusTrap } from "../../primitives/FocusTrap"
-import { Portal } from "../../primitives/Portal"
-import { Presence } from "../../primitives/Presence"
-import { cn } from "../../utils/cn"
-import "./drawer.css"
+import { useEscapeKey } from "@/hooks/use-escape-key"
+import { mergeRefs } from "@/hooks/use-merge-refs"
+import { useFocusTrap } from "@/primitives/FocusTrap"
+import { Portal } from "@/primitives/Portal"
+import { Presence } from "@/primitives/Presence"
+import { cn } from "@/utils/cn"
+import "@/components/Drawer/drawer.css"
 
 interface DrawerContextType {
   open: boolean

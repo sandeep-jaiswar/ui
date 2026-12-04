@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { CoreProvider } from "../../core"
-import { Avatar } from "./Avatar"
+import { Avatar } from "@/components/Avatar/Avatar"
+import { CoreProvider } from "@/core"
 
 describe("Avatar", () => {
   it("renders image when src provided", () => {

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useRef, type ReactNode } from "react"
-import { cn } from "../../utils/cn"
-import "./tooltip.css"
+import { cn } from "@/utils/cn"
+import "@/components/Tooltip/tooltip.css"
 
 interface TooltipContextType {
   open: boolean

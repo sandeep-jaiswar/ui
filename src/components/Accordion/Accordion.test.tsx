@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { CoreProvider } from "../../core"
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./Accordion"
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/Accordion/Accordion"
+import { CoreProvider } from "@/core"
 
 describe("Accordion", () => {
   it("renders and toggles content (single mode)", () => {

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import { CoreProvider } from "../../core"
-import { Checkbox } from "./Checkbox"
+import { Checkbox } from "@/components/Checkbox/Checkbox"
+import { CoreProvider } from "@/core"
 
 describe("Checkbox", () => {
   it("renders with label", () => {

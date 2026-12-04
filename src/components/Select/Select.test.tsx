@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import { CoreProvider } from "../../core"
-import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "./Select"
+import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/Select/Select"
+import { CoreProvider } from "@/core"
 
 describe("Select", () => {
   it("renders trigger with placeholder", () => {

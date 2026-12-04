@@ -1,5 +1,3 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { cn } from "../../utils/cn"
 import {
   NavigationMenu,
   NavigationMenuList,
@@ -7,7 +5,9 @@ import {
   NavigationMenuTrigger,
   NavigationMenuContent,
   NavigationMenuLink,
-} from "./NavigationMenu"
+} from "@/components/NavigationMenu/NavigationMenu"
+import type { Meta, StoryObj } from "@/histoire/story-types"
+import { cn } from "@/utils/cn"
 
 const meta = {
   title: "Components/Navigation/NavigationMenu",

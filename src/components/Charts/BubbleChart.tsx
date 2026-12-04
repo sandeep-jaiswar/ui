@@ -1,6 +1,6 @@
 import React from "react"
-import { useCore } from "../../core"
-import { useChart } from "./ChartContainer"
+import { useChart } from "@/components/Charts/ChartContainer"
+import { useCore } from "@/core"
 
 interface DataPoint {
   x: number

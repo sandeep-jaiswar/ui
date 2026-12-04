@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react"
-import { cn } from "../../utils/cn"
-import "./checkbox.css"
+import { cn } from "@/utils/cn"
+import "@/components/Checkbox/checkbox.css"
 
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label?: string

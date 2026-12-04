@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent, waitFor } from "@testing-library/react"
-import { Button } from "../Button"
 import { describe, it, expect } from "vitest"
+import { Button } from "@/components/Button"
 import {
   Drawer,
   DrawerTrigger,
@@ -10,7 +10,7 @@ import {
   DrawerDescription,
   DrawerHeader,
   DrawerFooter,
-} from "./Drawer"
+} from "@/components/Drawer/Drawer"
 
 describe("Drawer", () => {
   it("opens and closes", async () => {

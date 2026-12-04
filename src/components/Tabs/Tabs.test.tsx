@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import { CoreProvider } from "../../core"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./Tabs"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs/Tabs"
+import { CoreProvider } from "@/core"
 
 describe("Tabs", () => {
   it("switches content on trigger click", () => {

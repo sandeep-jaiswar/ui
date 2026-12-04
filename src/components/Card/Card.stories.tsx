@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/Card/Card"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Surfaces/Card",

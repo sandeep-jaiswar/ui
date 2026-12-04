@@ -11,9 +11,9 @@
  *   npx @sandeep-jaiswar/ui list
  */
 
-import { add } from "./commands/add"
-import { init } from "./commands/init"
-import { list } from "./commands/list"
+import { add } from "@/cli/commands/add"
+import { init } from "@/cli/commands/init"
+import { list } from "@/cli/commands/list"
 
 const [, , command, ...args] = process.argv
 

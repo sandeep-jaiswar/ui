@@ -1,6 +1,6 @@
 import React from "react"
-import { cn } from "../../utils/cn"
-import "./progress.css"
+import { cn } from "@/utils/cn"
+import "@/components/Progress/progress.css"
 
 interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: number

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react"
-import { cn } from "../../utils/cn"
+import { cn } from "@/utils/cn"
 
 interface ChartConfig {
   width: number

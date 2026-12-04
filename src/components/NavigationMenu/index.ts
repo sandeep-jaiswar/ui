@@ -1,1 +1,1 @@
-export * from "./NavigationMenu"
+export * from "@/components/NavigationMenu/NavigationMenu"

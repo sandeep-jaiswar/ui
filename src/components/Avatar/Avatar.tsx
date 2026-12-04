@@ -1,6 +1,6 @@
 import React, { useState } from "react"
-import { cn } from "../../utils/cn"
-import "./avatar.css"
+import { cn } from "@/utils/cn"
+import "@/components/Avatar/avatar.css"
 
 interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
   src?: string

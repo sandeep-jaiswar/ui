@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { Alert, AlertTitle, AlertDescription } from "./Alert"
+import { Alert, AlertTitle, AlertDescription } from "@/components/Alert/Alert"
 
 describe("Alert", () => {
   it("renders with title and description", () => {

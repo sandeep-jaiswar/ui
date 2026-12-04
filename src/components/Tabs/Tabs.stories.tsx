@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./Tabs"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs/Tabs"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Surfaces/Tabs",

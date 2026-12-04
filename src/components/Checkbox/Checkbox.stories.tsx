@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Checkbox } from "./Checkbox"
+import { Checkbox } from "@/components/Checkbox/Checkbox"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Forms/Checkbox",

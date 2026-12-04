@@ -1,1 +1,1 @@
-export * from "./Breadcrumb"
+export * from "@/components/Breadcrumb/Breadcrumb"

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react"
 import { describe, it } from "vitest"
-import { CoreProvider } from "../../core"
-import { BarChart } from "./BarChart"
-import { ChartContainer } from "./ChartContainer"
+import { BarChart } from "@/components/Charts/BarChart"
+import { ChartContainer } from "@/components/Charts/ChartContainer"
+import { CoreProvider } from "@/core"
 
 // Mock ResizeObserver
 global.ResizeObserver = class ResizeObserver {

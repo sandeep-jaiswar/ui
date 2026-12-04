@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react"
-import { cn } from "../../utils/cn"
-import "./card.css"
+import { cn } from "@/utils/cn"
+import "@/components/Card/card.css"
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "surface" | "ghost" | "glass"

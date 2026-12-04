@@ -1,6 +1,6 @@
 import React, { ReactNode, forwardRef } from "react"
-// import { useCore } from "../core"
-import { cn } from "../utils/cn"
+// import { useCore } from "@/core"
+import { cn } from "@/utils/cn"
 
 interface InteractiveContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   children: ReactNode

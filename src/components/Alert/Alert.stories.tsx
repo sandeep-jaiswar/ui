@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Alert, AlertTitle, AlertDescription } from "./Alert"
+import { Alert, AlertTitle, AlertDescription } from "@/components/Alert/Alert"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Feedback/Alert",

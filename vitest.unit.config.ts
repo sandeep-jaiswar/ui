@@ -7,6 +7,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   resolve: {
     alias: {
+      "@": path.resolve(dirname, "src"),
       // point the external base-ui package import to a local test stub so
       // Vite can resolve it during the unit test build.
       "@base-ui/react/button": path.resolve(dirname, "src/test-stubs/base-ui-button.tsx"),

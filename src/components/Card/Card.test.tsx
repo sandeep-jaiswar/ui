@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { CoreProvider } from "../../core"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/Card/Card"
+import { CoreProvider } from "@/core"
 
 describe("Card", () => {
   it("renders all parts", () => {

@@ -1,1 +1,1 @@
-export * from "./Skeleton"
+export * from "@/components/Skeleton/Skeleton"

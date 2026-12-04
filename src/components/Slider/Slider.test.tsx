@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import { CoreProvider } from "../../core"
-import { Slider } from "./Slider"
+import { Slider } from "@/components/Slider/Slider"
+import { CoreProvider } from "@/core"
 
 describe("Slider", () => {
   it("renders with default value", () => {

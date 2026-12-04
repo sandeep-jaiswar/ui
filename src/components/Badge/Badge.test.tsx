@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { Badge } from "./Badge"
+import { Badge } from "@/components/Badge/Badge"
 
 describe("Badge", () => {
   it("renders with default props", () => {

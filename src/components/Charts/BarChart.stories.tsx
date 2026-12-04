@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { BarChart } from "./BarChart"
-import { ChartContainer } from "./ChartContainer"
+import { BarChart } from "@/components/Charts/BarChart"
+import { ChartContainer } from "@/components/Charts/ChartContainer"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Charts/BarChart",

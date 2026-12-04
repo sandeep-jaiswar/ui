@@ -1,6 +1,6 @@
 import React, { createContext, useContext, forwardRef } from "react"
-import { cn } from "../../utils/cn"
-import "./radio.css"
+import { cn } from "@/utils/cn"
+import "@/components/Radio/radio.css"
 
 interface RadioGroupContextType {
   name?: string

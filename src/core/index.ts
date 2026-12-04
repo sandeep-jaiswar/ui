@@ -1,1 +1,1 @@
-export * from "./CoreProvider"
+export * from "@/core/CoreProvider"

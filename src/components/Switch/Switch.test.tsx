@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import { CoreProvider } from "../../core"
-import { Switch } from "./Switch"
+import { Switch } from "@/components/Switch/Switch"
+import { CoreProvider } from "@/core"
 
 describe("Switch", () => {
   it("renders with label", () => {

@@ -1,9 +1,9 @@
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
-import { copyFiles } from "../utils/files"
-import { loadRegistry, resolveComponentDeps } from "../utils/registry"
-import { type UIConfig } from "./init"
+import { type UIConfig } from "@/cli/commands/init"
+import { copyFiles } from "@/cli/utils/files"
+import { loadRegistry, resolveComponentDeps } from "@/cli/utils/registry"
 
 const CONFIG_FILE = "ui.config.json"
 

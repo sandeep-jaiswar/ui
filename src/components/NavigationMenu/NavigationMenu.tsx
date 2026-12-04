@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useState, useRef, type ReactNode } from "react"
-import { useEscapeKey } from "../../hooks/use-escape-key"
-import { mergeRefs } from "../../hooks/use-merge-refs"
-import { cn } from "../../utils/cn"
-import "./navigation-menu.css"
+import { useEscapeKey } from "@/hooks/use-escape-key"
+import { mergeRefs } from "@/hooks/use-merge-refs"
+import { cn } from "@/utils/cn"
+import "@/components/NavigationMenu/navigation-menu.css"
 
 interface NavigationMenuContextType {
   value?: string

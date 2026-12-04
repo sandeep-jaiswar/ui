@@ -1,5 +1,9 @@
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { HstReact } from "@histoire/plugin-react"
 import { defineConfig } from "histoire"
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1]
 const base = repositoryName ? `/${repositoryName}/` : "/"
@@ -28,6 +32,11 @@ export default defineConfig({
   },
   vite: {
     base,
+    resolve: {
+      alias: {
+        "@": path.resolve(dirname, "src"),
+      },
+    },
   },
 })
 

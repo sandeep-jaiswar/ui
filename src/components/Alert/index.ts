@@ -1,1 +1,1 @@
-export * from "./Alert"
+export * from "@/components/Alert/Alert"

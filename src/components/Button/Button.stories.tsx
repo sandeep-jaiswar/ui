@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
 import type React from "react"
-import { Button } from "./index"
+import { Button } from "@/components/Button/index"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Actions/Button",

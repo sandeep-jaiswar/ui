@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/Select/Select"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Forms/Select",

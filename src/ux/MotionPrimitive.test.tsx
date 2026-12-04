@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { CoreProvider } from "../core"
-import { MotionPrimitive } from "./MotionPrimitive"
+import { CoreProvider } from "@/core"
+import { MotionPrimitive } from "@/ux/MotionPrimitive"
 
 describe("MotionPrimitive", () => {
   it("renders children", () => {

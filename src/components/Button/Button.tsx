@@ -1,5 +1,5 @@
-import type { ButtonProps } from "./types"
-import "./button.css"
+import type { ButtonProps } from "@/components/Button/types"
+import "@/components/Button/button.css"
 
 function Spinner({ size }: { size: NonNullable<ButtonProps["size"]> }) {
   const dim = size === "xs" ? 12 : size === "sm" || size === "md" ? 16 : 20

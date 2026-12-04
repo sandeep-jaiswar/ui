@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Radio, RadioGroup } from "./Radio"
+import { Radio, RadioGroup } from "@/components/Radio/Radio"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Forms/RadioGroup",

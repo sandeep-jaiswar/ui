@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage } from "./Breadcrumb"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage } from "@/components/Breadcrumb/Breadcrumb"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Navigation/Breadcrumb",

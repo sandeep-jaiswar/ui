@@ -1,4 +1,4 @@
-import { loadRegistry } from "../utils/registry"
+import { loadRegistry } from "@/cli/utils/registry"
 
 export async function list() {
   const registry = await loadRegistry()

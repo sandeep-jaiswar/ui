@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useState, useRef, useEffect, forwardRef, type ReactNode } from "react"
-import { useEscapeKey } from "../../hooks/use-escape-key"
-import { mergeRefs } from "../../hooks/use-merge-refs"
-import { cn } from "../../utils/cn"
-import "./select.css"
+import { useEscapeKey } from "@/hooks/use-escape-key"
+import { mergeRefs } from "@/hooks/use-merge-refs"
+import { cn } from "@/utils/cn"
+import "@/components/Select/select.css"
 
 interface SelectContextType {
   value?: string

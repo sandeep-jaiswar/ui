@@ -1,6 +1,6 @@
 import React, { type ReactNode } from "react"
-import { cn } from "../../utils/cn"
-import "./breadcrumb.css"
+import { cn } from "@/utils/cn"
+import "@/components/Breadcrumb/breadcrumb.css"
 
 interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {
   separator?: ReactNode

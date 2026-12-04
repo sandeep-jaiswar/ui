@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Button } from "../Button" // Assuming Button exists
-import { Dialog, DialogTrigger, DialogContent, DialogOverlay, DialogPortal } from "./Dialog"
+import { Button } from "@/components/Button" // Assuming Button exists
+import { Dialog, DialogTrigger, DialogContent, DialogOverlay, DialogPortal } from "@/components/Dialog/Dialog"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Overlays/Dialog",

@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Avatar } from "./Avatar"
+import { Avatar } from "@/components/Avatar/Avatar"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Feedback/Avatar",

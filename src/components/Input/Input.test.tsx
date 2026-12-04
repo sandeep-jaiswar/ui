@@ -2,7 +2,7 @@
 import { render, screen, fireEvent } from "@testing-library/react"
 import React from "react"
 import { describe, it, expect, vi } from "vitest"
-import { Input } from "./index"
+import { Input } from "@/components/Input/index"
 
 describe("Input", () => {
   it("renders and accepts text", () => {

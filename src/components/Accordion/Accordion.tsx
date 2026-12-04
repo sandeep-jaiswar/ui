@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, type ReactNode, useRef } from "react"
-import { cn } from "../../utils/cn"
-import "./accordion.css"
+import { cn } from "@/utils/cn"
+import "@/components/Accordion/accordion.css"
 
 // --- Context ---
 interface AccordionContextType {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { Skeleton } from "./Skeleton"
+import { Skeleton } from "@/components/Skeleton/Skeleton"
 
 describe("Skeleton", () => {
   it("renders with correct class", () => {

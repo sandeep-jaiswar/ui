@@ -1,4 +1,4 @@
-export { Portal } from "./Portal"
-export { Presence } from "./Presence"
-export { useFocusTrap } from "./FocusTrap"
-export { VisuallyHidden } from "./VisuallyHidden"
+export { Portal } from "@/primitives/Portal"
+export { Presence } from "@/primitives/Presence"
+export { useFocusTrap } from "@/primitives/FocusTrap"
+export { VisuallyHidden } from "@/primitives/VisuallyHidden"

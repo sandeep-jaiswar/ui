@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import { CoreProvider } from "../../core"
-import { RadioGroup, Radio } from "./Radio"
+import { RadioGroup, Radio } from "@/components/Radio/Radio"
+import { CoreProvider } from "@/core"
 
 describe("Radio", () => {
   it("renders group and options", () => {

@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react"
-import { cn } from "../../utils/cn"
-import "./switch.css"
+import { cn } from "@/utils/cn"
+import "@/components/Switch/switch.css"
 
 export interface SwitchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label?: string

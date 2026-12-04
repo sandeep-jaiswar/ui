@@ -1,6 +1,6 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import meta, * as stories from "./components/Tooltip/Tooltip.stories"
-import { renderStory } from "./histoire/render-story"
+import meta, * as stories from "@/components/Tooltip/Tooltip.stories"
+import { renderStory } from "@/histoire/render-story"
 
 export default function TooltipStory() {
   return (

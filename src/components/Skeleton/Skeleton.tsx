@@ -1,6 +1,6 @@
 import React from "react"
-import { cn } from "../../utils/cn"
-import "./skeleton.css"
+import { cn } from "@/utils/cn"
+import "@/components/Skeleton/skeleton.css"
 
 export type SkeletonProps = React.HTMLAttributes<HTMLDivElement>
 

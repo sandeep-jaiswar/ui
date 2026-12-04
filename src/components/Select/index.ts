@@ -1,1 +1,1 @@
-export * from "./Select"
+export * from "@/components/Select/Select"

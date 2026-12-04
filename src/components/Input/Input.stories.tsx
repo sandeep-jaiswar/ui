@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Input } from "./index"
+import { Input } from "@/components/Input/index"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta: Meta<typeof Input> = {
   title: "Components/Input",

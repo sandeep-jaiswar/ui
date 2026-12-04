@@ -1,7 +1,7 @@
 import { forwardRef } from "react"
 import type React from "react"
-import { cn } from "../../utils/cn"
-import "./badge.css"
+import { cn } from "@/utils/cn"
+import "@/components/Badge/badge.css"
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   intent?: "primary" | "secondary" | "success" | "warning" | "danger" | "neutral"

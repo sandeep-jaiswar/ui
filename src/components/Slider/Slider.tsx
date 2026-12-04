@@ -1,6 +1,6 @@
 import React, { forwardRef, useRef, useState } from "react"
-import { cn } from "../../utils/cn"
-import "./slider.css"
+import { cn } from "@/utils/cn"
+import "@/components/Slider/slider.css"
 
 export interface SliderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onInput"> {
   min?: number

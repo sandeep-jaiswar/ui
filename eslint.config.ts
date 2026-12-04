@@ -118,6 +118,10 @@ export default defineConfig([
         {
           groups: ["builtin", "external", "internal", "parent", "sibling", "index"],
           pathGroups: [
+            {
+              pattern: "@/**",
+              group: "internal",
+            },
             ...getDirectoriesToSort().map((dir) => ({
               pattern: `${dir}/**`,
               group: "internal",

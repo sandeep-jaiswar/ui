@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Button } from "../Button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./Tooltip"
+import { Button } from "@/components/Button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/Tooltip/Tooltip"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Feedback/Tooltip",

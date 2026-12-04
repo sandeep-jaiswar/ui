@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { CoreProvider } from "../../core"
 import {
   Dialog,
   DialogTrigger,
@@ -10,7 +9,8 @@ import {
   DialogContent,
   DialogTitle,
   DialogDescription,
-} from "./Dialog"
+} from "@/components/Dialog/Dialog"
+import { CoreProvider } from "@/core"
 
 describe("Dialog", () => {
   it("opens when trigger is clicked", async () => {

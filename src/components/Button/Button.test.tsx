@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import { Button } from "./index"
+import { Button } from "@/components/Button/index"
 
 describe("Button", () => {
   it("renders children and responds to clicks", () => {

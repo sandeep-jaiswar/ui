@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, type ReactNode } from "react"
-import { cn } from "../../utils/cn"
-import "./tabs.css"
+import { cn } from "@/utils/cn"
+import "@/components/Tabs/tabs.css"
 
 interface TabsContextType {
   value: string

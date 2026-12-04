@@ -1,6 +1,6 @@
 import { Story, Variant } from "@histoire/plugin-react"
-import meta, * as stories from "./components/Badge/Badge.stories"
-import { renderStory } from "./histoire/render-story"
+import meta, * as stories from "@/components/Badge/Badge.stories"
+import { renderStory } from "@/histoire/render-story"
 
 export default function BadgeStory() {
   return (

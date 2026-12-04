@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { LineChart, PieChart, ScatterChart, BubbleChart, ChartContainer } from "./index"
+import { LineChart, PieChart, ScatterChart, BubbleChart, ChartContainer } from "@/components/Charts/index"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Charts/LineAndArea",

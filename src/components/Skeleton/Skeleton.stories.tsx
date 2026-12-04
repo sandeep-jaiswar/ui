@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "../../histoire/story-types"
-import { Skeleton } from "./Skeleton"
+import { Skeleton } from "@/components/Skeleton/Skeleton"
+import type { Meta, StoryObj } from "@/histoire/story-types"
 
 const meta = {
   title: "Components/Feedback/Skeleton",

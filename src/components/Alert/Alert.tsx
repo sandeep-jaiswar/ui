@@ -1,6 +1,6 @@
 import React from "react"
-import { cn } from "../../utils/cn"
-import "./alert.css"
+import { cn } from "@/utils/cn"
+import "@/components/Alert/alert.css"
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "default" | "destructive" | "success" | "warning" | "info"

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 import { describe, it, expect, vi, afterEach } from "vitest"
-import { CoreProvider } from "../../core"
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./Tooltip"
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/Tooltip/Tooltip"
+import { CoreProvider } from "@/core"
 
 describe("Tooltip", () => {
   afterEach(() => {
