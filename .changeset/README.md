@@ -6,3 +6,12 @@ find the full documentation for it [in our repository](https://github.com/change
 
 We have a quick list of common questions to get you started engaging with this project in
 [our documentation](https://github.com/changesets/changesets/blob/main/docs/common-questions.md)
+
+## Project workflow
+
+When a change should appear in the public changelog, run `npx changeset` from
+the repository root and commit the generated markdown file with your change.
+After it reaches `main`, the Release workflow creates or updates a release pull
+request. Merging that pull request updates `CHANGELOG.md`, bumps the package
+version, and publishes the package when the repository has an `NPM_TOKEN`
+secret configured.
