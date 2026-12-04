@@ -1,4 +1,6 @@
-import { createContext, useContext, useEffect, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useLayoutEffect, type ReactNode } from "react"
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
 
 export interface CoreConfig {
   theme?: {
@@ -64,7 +66,7 @@ export const CoreProvider = ({ config, children }: CoreProviderProps) => {
 
   const mode = finalConfig.theme?.mode ?? "system"
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const root = window.document.documentElement
 
     if (mode === "system") {

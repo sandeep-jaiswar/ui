@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card"
 
 const meta = {
-  title: "Components/Card",
+  title: "Components/Surfaces/Card",
   component: Card,
   tags: ["autodocs"],
   argTypes: {

@@ -3,10 +3,12 @@ import { Button } from "../Button" // Assuming Button exists
 import { Dialog, DialogTrigger, DialogContent, DialogOverlay, DialogPortal } from "./Dialog"
 
 const meta = {
-  title: "Components/Dialog",
+  title: "Components/Overlays/Dialog",
   component: Dialog,
   // Dialogs are hard to autodoc completely due to portals, but we try
   tags: ["autodocs"],
+  parameters: { controls: { exclude: ["children"] } },
+  argTypes: { children: { control: false, table: { disable: true } } },
 } satisfies Meta<typeof Dialog>
 
 export default meta

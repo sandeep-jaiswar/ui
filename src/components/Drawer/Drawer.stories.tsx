@@ -14,6 +14,8 @@ const meta = {
   title: "Components/Surfaces/Drawer",
   component: Drawer,
   tags: ["autodocs"],
+  parameters: { controls: { exclude: ["children"] } },
+  argTypes: { children: { control: false, table: { disable: true } } },
 } satisfies Meta<typeof Drawer>
 
 export default meta
