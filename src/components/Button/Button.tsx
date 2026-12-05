@@ -1,5 +1,5 @@
-import type { ButtonProps } from "./types"
 import { devWarning } from "@/utils/dev-warning"
+import type { ButtonProps } from "./types"
 import "./button.css"
 
 function Spinner({ size }: { size: NonNullable<ButtonProps["size"]> }) {
