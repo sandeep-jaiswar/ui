@@ -9,3 +9,4 @@ docs/
 .vscode/
 .DS_Store
 coverage/
+sample-project/

@@ -2,7 +2,7 @@ import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 import { type UIConfig } from "@/cli/commands/init"
-import { copyFiles } from "@/cli/utils/files"
+import { copyFiles, rewriteInternalImports } from "@/cli/utils/files"
 import { write, writeError } from "@/cli/utils/logger"
 import { loadRegistry, resolveComponentDeps } from "@/cli/utils/registry"
 
@@ -51,7 +51,9 @@ export async function add(componentNames: string[]) {
         process.exit(1)
       }
 
-      copyFiles(srcPath, destPath)
+      const source = fs.readFileSync(srcPath, "utf-8")
+      const rewritten = rewriteInternalImports(source, destPath, config)
+      copyFiles(srcPath, destPath, false, rewritten)
       copied++
     }
 

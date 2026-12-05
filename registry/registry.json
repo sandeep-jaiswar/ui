@@ -11,6 +11,11 @@
       "name": "cn",
       "description": "Zero-dep class name merger utility",
       "files": ["src/utils/cn.ts"]
+    },
+    {
+      "name": "dev-warning",
+      "description": "Development-only console warning helper",
+      "files": ["src/utils/dev-warning.ts"]
     }
   ],
   "primitives": [
@@ -63,7 +68,7 @@
         "src/components/Button/types.ts",
         "src/components/Button/index.ts"
       ],
-      "registryDependencies": ["cn"],
+      "registryDependencies": ["dev-warning"],
       "cssVariables": ["--ui-btn-radius", "--ui-btn-font-weight", "--ui-btn-transition"]
     },
     {
