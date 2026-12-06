@@ -1,5 +1,11 @@
 # @sandeep-jaiswar/ui
 
+## 0.1.2
+
+### Patch Changes
+
+- 2a117cd: feat: add accordion component
+
 ## 0.1.1
 
 ### Patch Changes

@@ -14,7 +14,7 @@
     "src",
     "registry"
   ],
-  "version": "0.1.1",
+  "version": "0.1.2",
   "scripts": {
     "copy:css": "node ./scripts/copy-css.mjs",
     "build": "cross-env NODE_ENV=production tsup && npm run copy:css",
