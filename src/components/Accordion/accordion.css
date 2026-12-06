@@ -5,7 +5,7 @@
 }
 
 .accordion-item {
-  border-bottom: 1px solid hsl(var(--ui-accordion-border-color));
+  border-bottom: 1px solid var(--ui-accordion-border-color);
 }
 
 .accordion-trigger-wrapper {
