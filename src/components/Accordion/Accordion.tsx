@@ -54,7 +54,15 @@ export const Accordion = ({
   className,
 }: AccordionProps) => {
   const [activeItems, setActiveItems] = useState<string[]>(
-    Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : []
+    type === "single"
+      ? defaultValue
+        ? [Array.isArray(defaultValue) ? defaultValue[0] : defaultValue].filter(Boolean)
+        : []
+      : Array.isArray(defaultValue)
+        ? defaultValue
+        : defaultValue
+          ? [defaultValue]
+          : []
   )
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -88,7 +96,7 @@ export const AccordionItem = ({ children, className, value, ...props }: Accordio
   </div>
 )
 export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
-  ({ children, className, ...props }, ref) => {
+  ({ children, className, onClick, onKeyDown, ...props }, ref) => {
     const { toggleItem, activeItems, rootRef } = useAccordion()
     const { value } = useAccordionItem()
     const isOpen = activeItems.includes(value)
@@ -96,12 +104,13 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.Button
     const contentId = `accordion-content-${value}`
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-      if (!rootRef.current) return
-      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return
+      onKeyDown?.(e)
+      if (e.defaultPrevented || !rootRef.current || !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return
 
       e.preventDefault()
-      const triggers = Array.from(rootRef.current.querySelectorAll<HTMLElement>("[data-accordion-trigger]"))
+      const triggers = Array.from(rootRef.current.querySelectorAll<HTMLButtonElement>("[data-accordion-trigger]:not(:disabled)"))
       const index = triggers.indexOf(e.currentTarget)
+      if (index === -1 || triggers.length === 0) return
       let nextIndex = index
 
       if (e.key === "ArrowDown") nextIndex = (index + 1) % triggers.length
@@ -110,7 +119,6 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.Button
       else if (e.key === "End") nextIndex = triggers.length - 1
 
       triggers[nextIndex]?.focus()
-      props.onKeyDown?.(e)
     }
 
     return (
@@ -126,7 +134,7 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.Button
           {...props}
           onClick={(e) => {
             toggleItem(value)
-            props.onClick?.(e)
+            onClick?.(e)
           }}
           onKeyDown={handleKeyDown}
         >
