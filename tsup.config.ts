@@ -1,29 +1,14 @@
 import { defineConfig } from "tsup"
 
-export default defineConfig(({ watch }) => ({
-  entry: ["src/index.ts", "src/cli/index.ts"],
-  outDir: "dist",
+export default defineConfig({
+  entry: { index: "src/index.ts" },
   format: ["esm", "cjs"],
   dts: true,
-  sourcemap: !!process.env.GENERATE_SOURCEMAP || !!watch || process.env.NODE_ENV !== "production",
+  sourcemap: true,
   clean: true,
-  splitting: true,
-  minify: process.env.NODE_ENV === "production",
-  target: "es2021",
   treeshake: true,
-  esbuildOptions(options) {
-    options.define = {
-      ...(options.define || {}),
-      "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV || "production"),
-    }
-  },
-  external: [
-    "react",
-    "react-dom",
-    "react/jsx-runtime",
-    "react/jsx-dev-runtime",
-    "fs",
-    "path",
-    "readline",
-  ],
-}))
+  minify: true,
+  splitting: false,
+  target: "es2020",
+  external: ["react", "react-dom"],
+})

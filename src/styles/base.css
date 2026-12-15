@@ -1,0 +1,25 @@
+/*
+ * Base layer. Loaded before every component stylesheet.
+ * Design tokens are generated into this layer by scripts/build-css.mjs.
+ */
+
+.ios-theme {
+  box-sizing: border-box;
+  font-family: var(--ios-font-family);
+  font-size: var(--ios-font-size-md);
+  color: var(--ios-color-text);
+  background-color: var(--ios-color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ios-theme *,
+.ios-theme *::before,
+.ios-theme *::after {
+  box-sizing: border-box;
+}
+
+.ios-theme button,
+.ios-theme input {
+  font-family: inherit;
+}

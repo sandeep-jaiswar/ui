@@ -1,97 +1,32 @@
-import { devWarning } from "@/utils/dev-warning"
-import type { ButtonProps } from "./types"
-import "./button.css"
+import { forwardRef, type ButtonHTMLAttributes } from "react"
+import { cx } from "../../core/cx"
 
-function Spinner({ size }: { size: NonNullable<ButtonProps["size"]> }) {
-  const dim = size === "xs" ? 12 : size === "sm" || size === "md" ? 16 : 20
+export type ButtonVariant = "filled" | "bordered" | "plain" | "destructive"
+export type ButtonSize = "sm" | "md" | "lg"
 
-  return (
-    <svg className="btn__spinner-icon" width={dim} height={dim} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" style={{ opacity: 0.25 }} />
-      <path fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" style={{ opacity: 0.75 }} />
-    </svg>
-  )
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** `filled` is the primary call to action; `plain` is a text-only tint button. */
+  variant?: ButtonVariant
+  size?: ButtonSize
+  fullWidth?: boolean
 }
 
-/**
- * Button component for user actions.
- * Supports various intents, variants, sizes and shapes including loading state.
- * Zero external dependencies — uses native <button> with full ARIA support.
- *
- * @example
- * <Button intent="primary" onClick={handleClick}>Click me</Button>
- *
- * @example
- * <Button loading>Saving...</Button>
- *
- * @example
- * <Button variant="outline" intent="danger">Delete</Button>
- */
-const Button = ({
-  className,
-  intent = "primary",
-  variant = "solid",
-  size = "md",
-  shape = "rounded",
-  loading = false,
-  leadingIcon,
-  trailingIcon,
-  disabled,
-  children,
-  autoFocus,
-  style,
-  ...props
-}: ButtonProps) => {
-  const resolvedVariant = variant === "" ? "solid" : variant
-  const isIconOnly = !children && (leadingIcon || trailingIcon)
-  const isDisabled = Boolean(disabled || loading)
-
-  if (process.env.NODE_ENV !== "production") {
-    if (intent === "danger" && autoFocus) {
-        devWarning('[Button] `intent="danger"` should not be default-focused. Remove `autoFocus`.')
-    }
-    if (isIconOnly) {
-      const ariaLabel = (props["aria-label"] ?? props["aria-labelledby"]) as string | undefined
-      if (!ariaLabel) {
-        devWarning("[Button] Icon-only buttons must have `aria-label` or `aria-labelledby`.")
-      }
-      if (!props.title) {
-        devWarning("[Button] Icon-only buttons should provide `title` (tooltip).")
-      }
-    }
-  }
-
-  const classes = ["btn", className].filter(Boolean).join(" ")
-
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  { variant = "bordered", size = "md", fullWidth = false, className, type = "button", ...rest },
+  ref,
+) {
   return (
     <button
-      type="button"
-      data-intent={intent}
-      data-variant={resolvedVariant}
-      data-size={size}
-      data-shape={shape}
-      aria-busy={loading || undefined}
-      disabled={isDisabled}
-      autoFocus={autoFocus}
-      className={classes}
-      style={style}
-      {...props}
-    >
-      <span className={`btn__content${loading ? " btn__content--hidden" : ""}`}>
-        {leadingIcon ? <span className="btn__icon">{leadingIcon}</span> : null}
-        {children ? <span>{children}</span> : null}
-        {trailingIcon ? <span className="btn__icon">{trailingIcon}</span> : null}
-      </span>
-
-      {loading ? (
-        <span className="btn__spinner" aria-label="Loading">
-          <Spinner size={size} />
-        </span>
-      ) : null}
-    </button>
+      ref={ref}
+      type={type}
+      className={cx(
+        "ios-button",
+        `ios-button--${variant}`,
+        `ios-button--${size}`,
+        fullWidth && "ios-button--full",
+        className,
+      )}
+      {...rest}
+    />
   )
-}
-
-Button.displayName = "Button"
-
-export default Button
+})

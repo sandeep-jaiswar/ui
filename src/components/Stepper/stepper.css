@@ -1,0 +1,48 @@
+.ios-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: 29px;
+  border: 1px solid var(--ios-color-fill-strong);
+  border-radius: var(--ios-radius-md);
+  overflow: hidden;
+  background-color: var(--ios-color-surface);
+  font-family: var(--ios-font-family);
+}
+
+.ios-stepper__button {
+  appearance: none;
+  min-width: 48px;
+  padding: 0;
+  border: 0;
+  background-color: var(--ios-color-fill);
+  color: var(--ios-color-tint);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ios-stepper__button + .ios-stepper__button,
+.ios-stepper__value + .ios-stepper__button {
+  border-left: 1px solid var(--ios-color-fill-strong);
+}
+
+.ios-stepper__button:focus-visible {
+  outline: 2px solid var(--ios-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.ios-stepper__button:disabled {
+  color: var(--ios-color-text-placeholder);
+  cursor: default;
+}
+
+.ios-stepper__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 var(--ios-space-sm);
+  font-size: var(--ios-font-size-md);
+  font-variant-numeric: tabular-nums;
+}

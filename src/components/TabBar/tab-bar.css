@@ -1,0 +1,72 @@
+.ios-tab-bar {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ios-size-tab-bar);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background-color: var(--ios-color-tab-bar);
+  border-top: 1px solid var(--ios-color-separator);
+  font-family: var(--ios-font-family);
+}
+
+.ios-tab-bar__item {
+  appearance: none;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ios-color-tab-bar-inactive);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ios-tab-bar__item--active {
+  color: var(--ios-color-tint);
+}
+
+.ios-tab-bar__item:focus-visible {
+  outline: 2px solid var(--ios-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.ios-tab-bar__icon {
+  position: relative;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+}
+
+.ios-tab-bar__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ios-tab-bar__label {
+  font-size: var(--ios-font-size-xs);
+  line-height: 1;
+}
+
+.ios-tab-bar__badge {
+  position: absolute;
+  top: -4px;
+  right: -12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: var(--ios-radius-pill);
+  background-color: var(--ios-color-destructive);
+  color: var(--ios-color-on-tint);
+  font-size: 12px;
+  font-weight: var(--ios-font-weight-semibold);
+  line-height: 18px;
+  text-align: center;
+}

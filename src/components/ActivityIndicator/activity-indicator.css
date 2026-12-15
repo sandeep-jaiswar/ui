@@ -1,0 +1,52 @@
+.ios-spinner {
+  --ios-spinner-size: 20px;
+  --ios-spinner-color: var(--ios-color-text-secondary);
+  position: relative;
+  display: inline-block;
+  width: var(--ios-spinner-size);
+  height: var(--ios-spinner-size);
+  color: var(--ios-spinner-color);
+}
+
+.ios-spinner--sm {
+  --ios-spinner-size: 14px;
+}
+
+.ios-spinner--lg {
+  --ios-spinner-size: 32px;
+}
+
+.ios-spinner--tint {
+  --ios-spinner-color: var(--ios-color-tint);
+}
+
+.ios-spinner--white {
+  --ios-spinner-color: var(--ios-color-on-tint);
+}
+
+.ios-spinner__bar {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 28%;
+  border-radius: var(--ios-radius-pill);
+  background-color: currentColor;
+  transform-origin: 50% calc(var(--ios-spinner-size) / 2);
+  animation: ios-spinner-fade 1s linear infinite;
+}
+
+@keyframes ios-spinner-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-spinner__bar {
+    animation-duration: 3s;
+  }
+}

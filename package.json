@@ -1,125 +1,86 @@
 {
   "name": "@sandeep-jaiswar/ui",
-  "type": "module",
+  "version": "0.1.2",
+  "description": "Zero-dependency iOS 8 (iPhone 6 era) design system for React and Next.js. Themeable through CSS variables, tree-shakeable, accessible.",
+  "keywords": [
+    "react",
+    "nextjs",
+    "design-system",
+    "ios",
+    "ui-kit",
+    "components",
+    "themeable",
+    "accessible"
+  ],
   "author": {
     "name": "sandeep jaiswar",
     "email": "jaiswarsandeep119@gmail.com",
     "url": "https://github.com/sandeep-jaiswar"
   },
-  "main": "dist/index.cjs",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "files": [
-    "dist",
-    "src",
-    "registry"
-  ],
-  "version": "0.1.2",
-  "scripts": {
-    "copy:css": "node ./scripts/copy-css.mjs",
-    "build": "cross-env NODE_ENV=production tsup && npm run copy:css",
-    "build:esm": "cross-env NODE_ENV=production tsup --format esm --clean && npm run copy:css",
-    "prepare": "npm run build",
-    "test:unit": "vitest -c vitest.unit.config.ts run",
-    "histoire": "histoire dev",
-    "build-histoire": "histoire build",
-    "preview-histoire": "histoire preview",
-    "test": "npm run test:unit",
-    "deps:check": "knip --dependencies --reporter compact",
-    "deps:fix": "knip --dependencies --fix",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --write .",
-    "version": "changeset version",
-    "release": "changeset publish",
-    "prepublishOnly": "npm run build && npm test",
-    "prepack": "npm run build",
-    "size": "size-limit"
-  },
-  "bin": {
-    "ui": "./dist/cli/index.js"
-  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./*": {
-      "types": "./dist/*.d.ts",
-      "import": "./dist/*.js",
-      "require": "./dist/*.cjs"
-    },
-    "./tokens": {
-      "import": "./dist/tokens/tokens.css"
-    }
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/sandeep-jaiswar/ui.git"
-  },
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/sandeep-jaiswar/ui/issues"
-  },
-  "homepage": "https://github.com/sandeep-jaiswar/ui#readme",
-  "description": "Zero-dependency, copy-paste web components. Drop components into your project like shadcn.",
-  "devDependencies": {
-    "@changesets/cli": "^2.29.3",
-    "@eslint/js": "^9.30.0",
-    "@eslint/markdown": "^6.6.0",
-    "@histoire/plugin-react": "^1.0.0-beta.2",
-    "@size-limit/preset-big-lib": "^12.0.0",
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@types/node": "^22.15.34",
-    "@types/react": "^19.2.13",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.3.1",
-    "@vitest/browser": "^4.1.10",
-    "@vitest/coverage-v8": "^4.1.10",
-    "cross-env": "^7.0.3",
-    "esbuild": "^0.27.7",
-    "eslint": "^9.39.2",
-    "eslint-import-resolver-typescript": "^4.4.6",
-    "eslint-plugin-import": "^2.31.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react": "^7.37.5",
-    "globals": "^16.2.0",
-    "histoire": "^1.0.0-beta.2",
-    "jiti": "^2.7.0",
-    "jsdom": "^27.3.0",
-    "knip": "^6.51.1",
-    "playwright": "^1.52.0",
-    "postcss": "^8.5.6",
-    "prettier": "3.0.3",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "size-limit": "^6.0.1",
-    "tsup": "^8.5.0",
-    "typescript": "^5.3.3",
-    "typescript-eslint": "^8.49.0",
-    "vite": "^8.4.1",
-    "vitest": "^4.1.10"
-  },
-  "size-limit": [
-    {
-      "path": "./dist/index.js",
-      "limit": "100 KB",
-      "gzip": true,
-      "preset": "@size-limit/preset-big-lib"
-    }
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
-  "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
-  },
   "sideEffects": [
     "**/*.css"
   ],
   "engines": {
     "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/postbuild.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build",
+    "version": "changeset version",
+    "release": "changeset publish"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.5",
+    "@eslint/js": "^9.39.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitest/coverage-v8": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-jsx-a11y": "^6.10.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.6.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^3.2.0"
   }
 }

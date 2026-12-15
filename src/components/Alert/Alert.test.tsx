@@ -1,31 +1,47 @@
-import { render, screen } from "@testing-library/react"
-import { describe, it, expect } from "vitest"
-import { Alert, AlertTitle, AlertDescription } from "@/components/Alert/Alert"
+import { describe, expect, it, vi } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { Alert } from "./Alert"
+
+const actions = [
+  { label: "Cancel", style: "cancel" as const },
+  { label: "Delete", style: "destructive" as const, onPress: vi.fn() },
+]
 
 describe("Alert", () => {
-  it("renders with title and description", () => {
-    render(
-      <Alert>
-        <AlertTitle>Error</AlertTitle>
-        <AlertDescription>Something went wrong.</AlertDescription>
-      </Alert>
-    )
-    expect(screen.getByText("Error")).toBeInTheDocument()
-    expect(screen.getByText("Something went wrong.")).toBeInTheDocument()
+  it("renders nothing when closed", () => {
+    render(<Alert open={false} title="Hidden" actions={actions} onDismiss={() => {}} />)
+    expect(screen.queryByRole("alertdialog")).toBeNull()
   })
 
-  it("applies variant classes", () => {
-    const variants = ["default", "destructive", "success", "warning", "info"] as const
-    variants.forEach((variant) => {
-      const { unmount } = render(
-        <Alert variant={variant} data-testid={`alert-${variant}`}>
-          Alert
-        </Alert>
-      )
-      const alert = screen.getByTestId(`alert-${variant}`)
-      expect(alert).toBeInTheDocument()
+  it("renders a labelled alertdialog in a portal when open", () => {
+    render(<Alert open title="Delete photo?" message="This cannot be undone." actions={actions} onDismiss={() => {}} />)
+    const dialog = screen.getByRole("alertdialog", { name: "Delete photo?" })
+    expect(dialog.getAttribute("aria-describedby")).toBeTruthy()
+    expect(screen.getByText("This cannot be undone.")).toBeTruthy()
+  })
 
-      unmount()
-    })
+  it("runs the action and then dismisses", () => {
+    const onPress = vi.fn()
+    const onDismiss = vi.fn()
+    render(<Alert open title="Sure?" actions={[{ label: "OK", onPress }]} onDismiss={onDismiss} />)
+    fireEvent.click(screen.getByRole("button", { name: "OK" }))
+    expect(onPress).toHaveBeenCalledTimes(1)
+    expect(onDismiss).toHaveBeenCalledTimes(1)
+  })
+
+  it("dismisses on Escape unless dismissible is false", () => {
+    const onDismiss = vi.fn()
+    const { rerender } = render(<Alert open title="Hi" actions={actions} onDismiss={onDismiss} />)
+    fireEvent.keyDown(document, { key: "Escape" })
+    expect(onDismiss).toHaveBeenCalledTimes(1)
+
+    rerender(<Alert open dismissible={false} title="Hi" actions={actions} onDismiss={onDismiss} />)
+    fireEvent.keyDown(document, { key: "Escape" })
+    expect(onDismiss).toHaveBeenCalledTimes(1)
+  })
+
+  it("focuses the first action on open", () => {
+    render(<Alert open title="Focus" actions={actions} onDismiss={() => {}} />)
+    expect(document.activeElement?.textContent).toBe("Cancel")
   })
 })
