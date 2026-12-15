@@ -1,85 +1,37 @@
-import { render, screen, fireEvent } from "@testing-library/react"
-import { describe, it, expect, vi } from "vitest"
-import { Button } from "@/components/Button/index"
+import { describe, expect, it, vi } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { createRef } from "react"
+import { Button } from "./Button"
 
 describe("Button", () => {
-  it("renders children and responds to clicks", () => {
-    const onClick = vi.fn()
-    render(<Button onClick={onClick}>Click me</Button>)
-    const btn = screen.getByRole("button", { name: /click me/i })
-    expect(btn).toBeInTheDocument()
-    fireEvent.click(btn)
-    expect(onClick).toHaveBeenCalled()
+  it("renders a button with type=button by default", () => {
+    render(<Button>Done</Button>)
+    const button = screen.getByRole("button", { name: "Done" })
+    expect(button.getAttribute("type")).toBe("button")
   })
 
-  it("applies custom className", () => {
-    render(<Button className="my-test-class">Hi</Button>)
-    expect(screen.getByRole("button", { name: /hi/i })).toHaveClass("my-test-class")
-  })
-
-  it("renders with different intents", () => {
-    const { rerender } = render(<Button intent="danger">Danger</Button>)
-    expect(screen.getByRole("button")).toHaveAttribute("data-intent", "danger")
-
-    rerender(<Button intent="success">Success</Button>)
-    expect(screen.getByRole("button")).toHaveAttribute("data-intent", "success")
-  })
-
-  it("renders with different variants", () => {
-    render(<Button variant="outline">Outline</Button>)
-    expect(screen.getByRole("button")).toHaveAttribute("data-variant", "outline")
-  })
-
-  it("renders with different sizes", () => {
-    render(<Button size="lg">Large</Button>)
-    expect(screen.getByRole("button")).toHaveAttribute("data-size", "lg")
-  })
-
-  it("handles disabled state", () => {
-    const onClick = vi.fn()
+  it("applies variant, size and full-width modifiers", () => {
     render(
-      <Button disabled onClick={onClick}>
-        Disabled
-      </Button>
+      <Button variant="filled" size="lg" fullWidth>
+        Save
+      </Button>,
     )
-    const btn = screen.getByRole("button")
-    expect(btn).toBeDisabled()
-    fireEvent.click(btn)
-    expect(onClick).not.toHaveBeenCalled()
+    const button = screen.getByRole("button", { name: "Save" })
+    expect(button.className).toContain("ios-button--filled")
+    expect(button.className).toContain("ios-button--lg")
+    expect(button.className).toContain("ios-button--full")
   })
 
-  it("handles loading state", () => {
+  it("fires onClick", () => {
     const onClick = vi.fn()
-    render(
-      <Button loading onClick={onClick}>
-        Loading
-      </Button>
-    )
-    const btn = screen.getByRole("button")
-    expect(btn).toBeDisabled()
-    expect(btn).toHaveAttribute("aria-busy", "true")
-    const childrenWrapper = btn.querySelector(".btn__content--hidden")
-    expect(childrenWrapper).toBeInTheDocument()
-
-    fireEvent.click(btn)
-    expect(onClick).not.toHaveBeenCalled()
+    render(<Button onClick={onClick}>Tap</Button>)
+    fireEvent.click(screen.getByRole("button", { name: "Tap" }))
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 
-  it("renders leading and trailing icons", () => {
-    render(
-      <Button leadingIcon={<span data-testid="leading">L</span>} trailingIcon={<span data-testid="trailing">R</span>}>
-        Content
-      </Button>
-    )
-    expect(screen.getByTestId("leading")).toBeInTheDocument()
-    expect(screen.getByTestId("trailing")).toBeInTheDocument()
-  })
-
-  it("renders as icon-only when no children provided", () => {
-    const spy = vi.spyOn(console, "warn").mockImplementation(() => {})
-    render(<Button leadingIcon={<span data-testid="icon">I</span>} aria-label="Icon Button" title="Icon Button" />)
-    expect(screen.getByTestId("icon")).toBeInTheDocument()
-    expect(spy).not.toHaveBeenCalled()
-    spy.mockRestore()
+  it("forwards refs to the underlying element", () => {
+    const ref = createRef<HTMLButtonElement>()
+    render(<Button ref={ref}>Ref</Button>)
+    expect(ref.current).toBeInstanceOf(HTMLButtonElement)
   })
 })

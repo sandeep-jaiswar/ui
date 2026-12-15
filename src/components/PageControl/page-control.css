@@ -1,0 +1,33 @@
+.ios-page-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 20px;
+}
+
+.ios-page-control__dot {
+  appearance: none;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--ios-color-fill-strong);
+}
+
+button.ios-page-control__dot {
+  cursor: pointer;
+}
+
+button.ios-page-control__dot:focus-visible {
+  outline: 2px solid var(--ios-color-focus-ring);
+  outline-offset: 3px;
+}
+
+.ios-page-control__dot--current {
+  background-color: var(--ios-color-text-secondary);
+}

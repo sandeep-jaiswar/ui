@@ -1,38 +1,166 @@
 # @sandeep-jaiswar/ui
 
-## Tailwind Usage and Packaging (Tailwind v4)
+A zero-runtime-dependency React design system that reproduces the **iOS 8 / iPhone 6 UIKit look** for the web. It is themeable through CSS custom properties, works with any React app and with Next.js, and ships as plain ES modules plus one stylesheet.
 
-This component library uses Tailwind CSS for styling during development and Histoire preview. We do not bundle Tailwind utility classes with the package; consumers should install and configure Tailwind in their application build.
+- **Zero runtime dependencies.** React and React DOM are peers. No icon packs, no CSS-in-JS runtime, no Tailwind.
+- **Configurable.** Every visual value is a design token. Override them globally, per subtree, or with a stylesheet.
+- **Pluggable.** Components accept `className`, `style`, and all native props, and forward refs.
+- **Accessible.** Native elements, ARIA roles where needed, keyboard support, focus management, reduced-motion support.
+- **Next.js ready.** The bundle is marked `"use client"` for the App Router.
 
-Key points for consumers:
+> **Scope note.** The default tokens follow the publicly documented iOS 8 system palette (tint `#007aff`, grouped background `#efeff4`, system font stack, 44 pt touch targets, and so on). This library is not affiliated with Apple, and it does not copy any Apple or Sketch asset. Pixel-level measurements are approximations; adjust the tokens to match a specific reference kit.
 
-1. Install Tailwind CSS (as a dependency of your application):
+## Installation
 
 ```bash
-npm install tailwindcss postcss autoprefixer -D
-npx tailwindcss init
+npm install @sandeep-jaiswar/ui
 ```
 
-2. Because Tailwind v4's default configuration approach may not require a project-level `tailwind.config.js`, you can skip creating one if you rely on the default config. However, if the consumer needs to ensure the classes used in this library are included in the generated CSS, either:
+Import the stylesheet once, at your application root:
 
-- Add our package path into your `content` glob list (recommended):
+```tsx
+import "@sandeep-jaiswar/ui/styles.css"
+```
 
-```js
-module.exports = {
-  content: ["./src/**/*.{js,ts,jsx,tsx}", "./node_modules/@sandeep-jaiswar/ui/**/*.{js,ts,jsx,tsx}"],
+## Quick start
+
+```tsx
+import { useState } from "react"
+import { ThemeProvider, NavigationBar, TableView, TableSection, TableCell, Switch } from "@sandeep-jaiswar/ui"
+
+export function SettingsScreen() {
+  const [wifi, setWifi] = useState(true)
+
+  return (
+    <ThemeProvider>
+      <NavigationBar title="Settings" headingLevel={1} />
+      <TableView>
+        <TableSection header="Network" footer="Turn Wi-Fi off to use cellular data only.">
+          <TableCell title="Wi-Fi" detail={wifi ? "On" : "Off"} accessory="disclosure" onPress={() => {}} />
+          <TableCell title="Airplane mode" detail={<Switch aria-label="Airplane mode" />} />
+        </TableSection>
+      </TableView>
+    </ThemeProvider>
+  )
 }
 ```
 
-- Or use a bundler configuration that scans node_modules/{package}/\*\* for classes (less common).
+## Next.js (App Router)
 
-3. Import a Tailwind-enabled stylesheet in your application (for example `global.css`) that includes the Tailwind directives:
+```tsx
+// app/layout.tsx
+import "@sandeep-jaiswar/ui/styles.css"
+import { ThemeProvider } from "@sandeep-jaiswar/ui"
 
-```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <ThemeProvider theme={{ color: { tint: "#34c759" } }}>{children}</ThemeProvider>
+      </body>
+    </html>
+  )
+}
 ```
 
-4. Use components from `@sandeep-jaiswar/ui` as usual. The library exports JS code and optional component-level CSS (which we include in `dist`). We do not ship compiled Tailwind utilities.
+Components are client components. Import them from a client module, or rely on the directive that the bundle already includes.
 
-For development and Histoire, we include `src/styles/global.css` which contains Tailwind directives — this file is only used locally for preview. Consumers must include Tailwind in their apps to generate the utility CSS tailored to their project's needs.
+## Theming
+
+Tokens live in `src/core/theme.ts`. They are emitted as CSS variables with the `--ios-` prefix, flattened and kebab-cased:
+
+| Token path    | CSS variable         |
+| ------------- | -------------------- |
+| `color.tint`  | `--ios-color-tint`   |
+| `font.family` | `--ios-font-family`  |
+| `size.navBar` | `--ios-size-nav-bar` |
+| `radius.md`   | `--ios-radius-md`    |
+
+You can theme the library in three ways.
+
+**1. A `ThemeProvider`, which is the React-friendly option**
+
+```tsx
+<ThemeProvider theme={{ color: { tint: "#ff2d55", destructive: "#d70015" }, radius: { md: "10px" } }}>
+  <App />
+</ThemeProvider>
+```
+
+Providers nest, so one section of an app can use a different theme.
+
+**2. CSS variables, with no JavaScript**
+
+```css
+.dark-section {
+  --ios-color-background: #000000;
+  --ios-color-surface: #1c1c1e;
+  --ios-color-text: #ffffff;
+}
+```
+
+**3. Programmatic tokens**
+
+```ts
+import { createTheme, themeToCssVariables } from "@sandeep-jaiswar/ui"
+
+const brand = createTheme({ color: { tint: "#5856d6" } })
+const cssVariables = themeToCssVariables(brand) // apply to any element, for example with a custom renderer
+```
+
+## Components
+
+| Component                                | Purpose                     | Notes                                                                              |
+| ---------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| `Button`                                 | Calls to action             | `variant`: `filled`, `bordered`, `plain`, `destructive`. `size`: `sm`, `md`, `lg`. |
+| `Switch`                                 | On/off toggle               | `role="switch"`. Controlled or uncontrolled.                                       |
+| `Slider`                                 | Continuous value            | Native range input with the iOS track.                                             |
+| `Stepper`                                | Small integer adjustments   | Clamped to `min`/`max`.                                                            |
+| `SegmentedControl`                       | Mutually exclusive segments | Arrow-key navigation.                                                              |
+| `NavigationBar`                          | Top bar                     | Back button, leading and trailing slots, heading level.                            |
+| `TabBar`                                 | Bottom tabs                 | `aria-current` on the active tab, badge counts.                                    |
+| `TableView`, `TableSection`, `TableCell` | Grouped lists               | `accessory`: `disclosure`, `checkmark`. Tappable cells render as buttons.          |
+| `SearchBar`                              | Search field                | Clear button and Cancel while focused.                                             |
+| `ProgressView`                           | Progress bar                | Determinate with `value` (0–1), otherwise indeterminate.                           |
+| `ActivityIndicator`                      | Spinner                     | Announces its `label` to assistive tech.                                           |
+| `PageControl`                            | Page dots                   | Optionally navigable.                                                              |
+| `Alert`                                  | Modal alert                 | Portal, focus trap entry, Escape to dismiss, actions with styles.                  |
+
+Each component's props are documented in its TypeScript signature, and the JSDoc is shown in editors.
+
+## Principles
+
+- **SOLID.** Each component does one job. Shared behaviour (controlled/uncontrolled state, keyboard handling, portals) lives in `src/core` and is reused, not copied. Components depend on the theme abstraction (`useTheme`, CSS variables), not on each other's internals. Components are open for extension through props and class names and closed for modification.
+- **DRY.** The token file is the only place values are defined. The stylesheet is generated from it. Hooks and helpers are shared.
+- **Lightweight.** No runtime dependencies. Styles are one static file. The JavaScript is tree-shakeable.
+
+## Development
+
+```bash
+npm install
+npm test            # unit tests (Vitest + Testing Library, jsdom)
+npm run typecheck
+npm run lint
+npm run format:check
+npm run build       # dist/index.{js,cjs,d.ts} and dist/styles.css
+```
+
+Project layout:
+
+```
+src/
+  core/           theme tokens, ThemeProvider, shared hooks and helpers
+  components/     one folder per component: .tsx, .css, .test.tsx
+  styles/         base layer shared by all components
+scripts/
+  postbuild.mjs   adds "use client", generates dist/styles.css from the tokens
+```
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the workflow, the definition of done for a new component, and release steps.
+
+## Browser support
+
+Evergreen browsers (last two versions). The stylesheet uses CSS custom properties, `color-mix()`, and `:focus-visible`.
+
+## License
+
+MIT. See [LICENSE](./LICENSE).

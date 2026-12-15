@@ -1,64 +1,111 @@
+.ios-alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ios-space-xl);
+  background-color: var(--ios-color-overlay);
+  font-family: var(--ios-font-family);
+  animation: ios-fade-in var(--ios-motion-duration-base) var(--ios-motion-easing);
+}
 
-
-.alert {
-  position: relative;
-  width: 100%;
-  border-radius: var(--ui-radius-lg);
-  border: 1px solid hsl(var(--ui-border));
-  padding: var(--ui-space-3) var(--ui-space-4) var(--ui-space-3) var(--ui-space-11);
-  font-size: var(--ui-text-sm);
+.ios-alert {
   box-sizing: border-box;
+  width: 270px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: rgba(248, 248, 248, 0.96);
+  box-shadow: var(--ios-shadow-md);
+  text-align: center;
+  color: var(--ios-color-text);
+  animation: ios-alert-in var(--ios-motion-duration-base) var(--ios-motion-easing);
 }
 
-
-.alert > svg {
-  position: absolute;
-  top: var(--ui-space-4);
-  left: var(--ui-space-4);
-  width: 1rem;
-  height: 1rem;
+.ios-alert__body {
+  padding: var(--ios-space-lg) var(--ios-space-lg) var(--ios-space-xl);
 }
 
-.alert-title {
-  margin: 0 0 var(--ui-space-1);
-  font-weight: var(--ui-font-medium);
-  line-height: var(--ui-leading-none);
-  letter-spacing: -0.025em;
-  color: inherit;
+.ios-alert__title {
+  margin: 0 0 var(--ios-space-xs);
+  font-size: var(--ios-font-size-lg);
+  font-weight: var(--ios-font-weight-semibold);
+  line-height: 1.25;
 }
 
-.alert-description {
-  font-size: var(--ui-text-sm);
-  color: inherit;
-  opacity: 0.9;
+.ios-alert__message {
+  font-size: var(--ios-font-size-sm);
+  line-height: 1.35;
 }
 
-
-.alert[data-variant="default"] {
-  background: hsl(var(--ui-muted));
-  color: hsl(var(--ui-foreground));
+.ios-alert__actions {
+  display: flex;
+  border-top: 1px solid var(--ios-color-separator);
 }
 
-.alert[data-variant="destructive"] {
-  background: hsl(var(--ui-destructive) / 0.08);
-  border-color: hsl(var(--ui-destructive) / 0.4);
-  color: hsl(var(--ui-destructive));
+.ios-alert__actions--stacked {
+  flex-direction: column;
 }
 
-.alert[data-variant="success"] {
-  background: hsl(var(--ui-success) / 0.08);
-  border-color: hsl(var(--ui-success) / 0.4);
-  color: hsl(var(--ui-success));
+.ios-alert__action {
+  appearance: none;
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0 var(--ios-space-sm);
+  border: 0;
+  background: transparent;
+  color: var(--ios-color-tint);
+  font: inherit;
+  font-size: var(--ios-font-size-md);
+  cursor: pointer;
 }
 
-.alert[data-variant="warning"] {
-  background: hsl(var(--ui-warning) / 0.08);
-  border-color: hsl(var(--ui-warning) / 0.4);
-  color: hsl(var(--ui-warning));
+.ios-alert__actions:not(.ios-alert__actions--stacked) .ios-alert__action + .ios-alert__action {
+  border-left: 1px solid var(--ios-color-separator);
 }
 
-.alert[data-variant="info"] {
-  background: hsl(var(--ui-info) / 0.08);
-  border-color: hsl(var(--ui-info) / 0.4);
-  color: hsl(var(--ui-info));
+.ios-alert__actions--stacked .ios-alert__action + .ios-alert__action {
+  border-top: 1px solid var(--ios-color-separator);
+}
+
+.ios-alert__action--cancel {
+  font-weight: var(--ios-font-weight-semibold);
+}
+
+.ios-alert__action--destructive {
+  color: var(--ios-color-destructive);
+}
+
+.ios-alert__action:focus-visible {
+  outline: 2px solid var(--ios-color-focus-ring);
+  outline-offset: -2px;
+}
+
+@keyframes ios-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ios-alert-in {
+  from {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-alert-overlay,
+  .ios-alert {
+    animation: none;
+  }
 }

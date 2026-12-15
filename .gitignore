@@ -1,12 +1,19 @@
+# dependencies
 node_modules/
+
+# build output
 dist/
-docs/
-*storybook.log
-storybook-static
-.env
-.npmrc
-docs/
-.vscode/
-.DS_Store
 coverage/
-sample-project/
+
+# logs and local env
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

@@ -1,58 +1,39 @@
-import { render, screen, fireEvent } from "@testing-library/react"
-import { describe, it, expect, vi } from "vitest"
-import { Switch } from "@/components/Switch/Switch"
-import { CoreProvider } from "@/core"
+import { describe, expect, it, vi } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { useState } from "react"
+import { Switch } from "./Switch"
 
 describe("Switch", () => {
-  it("renders with label", () => {
-    render(
-      <CoreProvider>
-        <Switch label="Toggle me" />
-      </CoreProvider>
-    )
-    expect(screen.getByLabelText("Toggle me")).toBeInTheDocument()
+  it("exposes switch role and state", () => {
+    render(<Switch defaultChecked aria-label="Wi-Fi" />)
+    const toggle = screen.getByRole("switch", { name: "Wi-Fi" })
+    expect(toggle.getAttribute("aria-checked")).toBe("true")
   })
 
-  it("toggles checked state", () => {
-    const handleChange = vi.fn()
-    render(
-      <CoreProvider>
-        <Switch label="Enable feature" onChange={handleChange} />
-      </CoreProvider>
-    )
-    const switchInput = screen.getByLabelText("Enable feature")
-    fireEvent.click(switchInput)
-    expect(handleChange).toHaveBeenCalled()
-    expect(switchInput).toBeChecked()
+  it("toggles when uncontrolled and reports the change", () => {
+    const onCheckedChange = vi.fn()
+    render(<Switch aria-label="Sound" onCheckedChange={onCheckedChange} />)
+    const toggle = screen.getByRole("switch", { name: "Sound" })
+    fireEvent.click(toggle)
+    expect(onCheckedChange).toHaveBeenLastCalledWith(true)
+    expect(toggle.getAttribute("aria-checked")).toBe("true")
   })
 
-  it("respects disabled state", () => {
-    render(
-      <CoreProvider>
-        <Switch label="Disabled" disabled />
-      </CoreProvider>
-    )
-    const switchInput = screen.getByLabelText("Disabled")
-    expect(switchInput).toBeDisabled()
+  it("respects controlled value", () => {
+    function Controlled() {
+      const [on, setOn] = useState(false)
+      return <Switch aria-label="Bluetooth" checked={on} onCheckedChange={setOn} />
+    }
+    render(<Controlled />)
+    const toggle = screen.getByRole("switch", { name: "Bluetooth" })
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute("aria-checked")).toBe("true")
   })
 
-  it("renders different sizes", () => {
-    const { container } = render(
-      <CoreProvider>
-        <Switch size="lg" />
-      </CoreProvider>
-    )
-    const track = container.querySelector(".switch-track[data-size='lg']")
-    expect(track).toBeInTheDocument()
-  })
-
-  it("renders different intents", () => {
-    const { container } = render(
-      <CoreProvider>
-        <Switch intent="success" defaultChecked />
-      </CoreProvider>
-    )
-    const track = container.querySelector(".switch-input[data-intent='success']")
-    expect(track).toBeInTheDocument()
+  it("does not change when disabled", () => {
+    const onCheckedChange = vi.fn()
+    render(<Switch aria-label="Locked" disabled onCheckedChange={onCheckedChange} />)
+    fireEvent.click(screen.getByRole("switch", { name: "Locked" }))
+    expect(onCheckedChange).not.toHaveBeenCalled()
   })
 })
