@@ -17,3 +17,7 @@ npm-debug.log*
 .idea/
 .DS_Store
 *.swp
+
+# playground
+playground/node_modules/
+playground/dist/
