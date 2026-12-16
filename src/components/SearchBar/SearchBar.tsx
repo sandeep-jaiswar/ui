@@ -1,4 +1,4 @@
-import { useId, useState, type InputHTMLAttributes } from "react"
+import { useId, useRef, useState, type InputHTMLAttributes } from "react"
 import { cx } from "../../core/cx"
 import { useControllableState } from "../../core/hooks"
 import { SearchGlyph } from "../../core/icons"
@@ -33,9 +33,17 @@ export function SearchBar({
   const [focused, setFocused] = useState(false)
   const showCancel = cancelable && focused
 
+  const inputRef = useRef<HTMLInputElement>(null)
+
   const cancel = () => {
     setText("")
+    inputRef.current?.blur()
     onCancel?.()
+  }
+
+  const clear = () => {
+    setText("")
+    inputRef.current?.focus()
   }
 
   return (
@@ -44,6 +52,7 @@ export function SearchBar({
         <SearchGlyph className="ios-search__glyph" />
         <input
           {...rest}
+          ref={inputRef}
           id={inputId}
           type="search"
           className="ios-search__input"
@@ -61,7 +70,13 @@ export function SearchBar({
           }}
         />
         {text ? (
-          <button type="button" className="ios-search__clear" aria-label="Clear search" onClick={() => setText("")}>
+          <button
+            type="button"
+            className="ios-search__clear"
+            aria-label="Clear search"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={clear}
+          >
             ×
           </button>
         ) : null}

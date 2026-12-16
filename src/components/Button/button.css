@@ -51,7 +51,8 @@
   background-color: var(--ios-color-tint);
 }
 
-.ios-button--filled:hover:not(:disabled) {
+.ios-button--filled:hover:not(:disabled),
+.ios-button--filled:active:not(:disabled) {
   background-color: var(--ios-color-tint-pressed);
 }
 
@@ -61,7 +62,8 @@
   border-color: var(--ios-color-tint);
 }
 
-.ios-button--bordered:hover:not(:disabled) {
+.ios-button--bordered:hover:not(:disabled),
+.ios-button--bordered:active:not(:disabled) {
   background-color: color-mix(in srgb, var(--ios-color-tint) 10%, transparent);
 }
 
@@ -71,13 +73,19 @@
   padding-inline: var(--ios-space-sm);
 }
 
-.ios-button--plain:hover:not(:disabled) {
+.ios-button--plain:hover:not(:disabled),
+.ios-button--plain:active:not(:disabled) {
   opacity: 0.7;
 }
 
 .ios-button--destructive {
   color: var(--ios-color-on-tint);
   background-color: var(--ios-color-destructive);
+}
+
+.ios-button--destructive:hover:not(:disabled),
+.ios-button--destructive:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ios-color-destructive) 80%, black);
 }
 
 .ios-button--full {

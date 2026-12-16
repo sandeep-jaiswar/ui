@@ -44,4 +44,43 @@ describe("Alert", () => {
     render(<Alert open title="Focus" actions={actions} onDismiss={() => {}} />)
     expect(document.activeElement?.textContent).toBe("Cancel")
   })
+
+  it("keeps Tab focus inside the dialog", () => {
+    render(<Alert open title="Trap" actions={actions} onDismiss={() => {}} />)
+    const [cancel, del] = screen.getAllByRole("button")
+    del.focus()
+    fireEvent.keyDown(del, { key: "Tab" })
+    expect(document.activeElement).toBe(cancel)
+    fireEvent.keyDown(cancel, { key: "Tab", shiftKey: true })
+    expect(document.activeElement).toBe(del)
+  })
+
+  it("makes the page inert and locks scroll while open, then restores focus and state", () => {
+    const { rerender } = render(
+      <div>
+        <button>Trigger</button>
+        <Alert open={false} title="Modal" actions={actions} onDismiss={() => {}} />
+      </div>,
+    )
+    const trigger = screen.getByRole("button", { name: "Trigger" })
+    trigger.focus()
+    const host = trigger.parentElement!.parentElement!
+    rerender(
+      <div>
+        <button>Trigger</button>
+        <Alert open title="Modal" actions={actions} onDismiss={() => {}} />
+      </div>,
+    )
+    expect(host.hasAttribute("inert")).toBe(true)
+    expect(document.body.style.overflow).toBe("hidden")
+    rerender(
+      <div>
+        <button>Trigger</button>
+        <Alert open={false} title="Modal" actions={actions} onDismiss={() => {}} />
+      </div>,
+    )
+    expect(host.hasAttribute("inert")).toBe(false)
+    expect(document.body.style.overflow).toBe("")
+    expect(document.activeElement).toBe(trigger)
+  })
 })
