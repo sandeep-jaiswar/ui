@@ -20,7 +20,15 @@
 }
 
 button.ios-page-control__dot {
+  position: relative;
   cursor: pointer;
+}
+
+/* Visible dot stays 7px; the pseudo-element gives a 44px-tall tap target without overlapping neighbours. */
+button.ios-page-control__dot::after {
+  content: "";
+  position: absolute;
+  inset: -19px -5px;
 }
 
 button.ios-page-control__dot:focus-visible {

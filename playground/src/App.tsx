@@ -54,10 +54,7 @@ export function App() {
       </aside>
 
       <div className="pg-stage">
-        <ThemeProvider
-          theme={{ color: { tint, navBarText: tint, focusRing: tint, tintPressed: tint } }}
-          className="pg-phone"
-        >
+        <ThemeProvider theme={{ color: { tint, navBarText: tint, focusRing: tint } }} className="pg-phone">
           <NavigationBar title={tabs.find((t) => t.id === tab)!.label} />
           <div className="pg-screen">
             {tab === "controls" && (
@@ -129,10 +126,7 @@ export function App() {
             <span className="pg-dot" style={{ background: "#28c840" }} />
             <span className="pg-url">sandeep-jaiswar.github.io/ui</span>
           </div>
-          <ThemeProvider
-            theme={{ color: { tint, navBarText: tint, focusRing: tint, tintPressed: tint } }}
-            className="pg-web-body"
-          >
+          <ThemeProvider theme={{ color: { tint, navBarText: tint, focusRing: tint } }} className="pg-web-body">
             <NavigationBar
               title="Dashboard"
               rightAction={

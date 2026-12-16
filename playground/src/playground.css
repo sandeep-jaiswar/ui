@@ -78,6 +78,10 @@ body {
     position: static;
   }
 }
+.pg-panel,
+.pg-stage {
+  min-width: 0;
+}
 .pg-stage {
   display: flex;
   gap: 32px;
