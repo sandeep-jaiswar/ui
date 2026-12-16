@@ -1,13 +1,16 @@
 # @sandeep-jaiswar/ui
 
-## 0.1.3
+## 1.0.0
 
-### Patch Changes
+### Major Changes
 
-- Alert: trap Tab focus inside the dialog, make the rest of the page `inert` and lock body scroll while open, and restore focus to the trigger on close.
-- SearchBar: the clear (x) button no longer blurs the input, which previously unmounted Cancel and dropped the click. It now keeps focus in the field. Cancel now also blurs the input.
-- Button: add `:active` pressed styles for every variant (filled, bordered, plain and destructive), so mouse, touch and keyboard presses get feedback. Destructive also gets a hover state.
-- PageControl: interactive dots keep their 7px look but now have a 44px-tall tap target.
+- fb50bd4: Rewrote the library as a zero-runtime-dependency iOS 8 (iPhone 6 era) design system.
+
+  - New components: Button, Switch, Slider, SegmentedControl, NavigationBar, TabBar, TableView (TableSection, TableCell), SearchBar, ProgressView, ActivityIndicator, Stepper, PageControl, Alert.
+  - Theming through design tokens: `ThemeProvider` and `createTheme` deep-merge overrides and expose them as CSS custom properties.
+  - Import `@sandeep-jaiswar/ui/styles.css` once. Tailwind is no longer required.
+  - The copy-paste CLI, registry and Histoire docs have been removed.
+  - Client-side directive added for the Next.js App Router.
 
 ## 0.1.2
 
