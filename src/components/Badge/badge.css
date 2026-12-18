@@ -1,0 +1,75 @@
+.ios-badge {
+  --ios-badge-color: var(--ios-color-tint);
+  --ios-badge-fg: var(--ios-color-on-tint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ios-space-xs);
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--ios-radius-pill);
+  font-family: var(--ios-font-family);
+  font-weight: var(--ios-font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ios-badge--sm {
+  min-height: 18px;
+  padding: 2px 6px;
+  font-size: var(--ios-font-size-xs);
+}
+
+.ios-badge--md {
+  min-height: 22px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+.ios-badge--dot {
+  width: 9px;
+  height: 9px;
+  min-height: 0;
+  padding: 0;
+}
+
+.ios-badge--tint {
+  --ios-badge-color: var(--ios-color-tint);
+}
+
+.ios-badge--destructive {
+  --ios-badge-color: var(--ios-color-destructive);
+}
+
+.ios-badge--success {
+  --ios-badge-color: var(--ios-color-success);
+}
+
+.ios-badge--warning {
+  --ios-badge-color: var(--ios-color-warning);
+}
+
+.ios-badge--neutral {
+  --ios-badge-color: var(--ios-color-text-secondary);
+}
+
+.ios-badge--solid {
+  background-color: var(--ios-badge-color);
+  color: var(--ios-badge-fg);
+}
+
+.ios-badge--solid.ios-badge--neutral {
+  background-color: var(--ios-color-fill);
+  color: var(--ios-color-text);
+}
+
+.ios-badge--subtle {
+  background-color: color-mix(in srgb, var(--ios-badge-color) 14%, transparent);
+  color: var(--ios-badge-color);
+}
+
+.ios-badge--outline {
+  background-color: transparent;
+  border-color: var(--ios-badge-color);
+  color: var(--ios-badge-color);
+}

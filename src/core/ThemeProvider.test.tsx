@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest"
 import { render, screen } from "@testing-library/react"
-import { ThemeProvider, useTheme } from "./ThemeProvider"
+import { ThemeProvider, useColorScheme, useTheme } from "./ThemeProvider"
 
-function TintReader() {
+function ThemeReader() {
   const theme = useTheme()
-  return <span data-testid="tint">{theme.color.tint}</span>
+  const scheme = useColorScheme()
+  return (
+    <div>
+      <span data-testid="tint">{theme.color.tint}</span>
+      <span data-testid="bg">{theme.color.background}</span>
+      <span data-testid="scheme">{scheme}</span>
+    </div>
+  )
 }
 
 describe("ThemeProvider", () => {
@@ -16,32 +23,48 @@ describe("ThemeProvider", () => {
     )
     const wrapper = container.firstElementChild as HTMLElement
     expect(wrapper.className).toContain("ios-theme")
+    expect(wrapper.getAttribute("data-color-scheme")).toBe("light")
     expect(wrapper.style.getPropertyValue("--ios-color-tint")).toBe("#34c759")
-    expect(wrapper.style.getPropertyValue("--ios-color-destructive")).toBe("#ff3b30")
+    expect(wrapper.style.getPropertyValue("--ios-color-destructive")).toBe("#BA1A1A")
   })
 
   it("exposes the merged theme to descendants", () => {
     render(
       <ThemeProvider theme={{ color: { tint: "#5856d6" } }}>
-        <TintReader />
+        <ThemeReader />
       </ThemeProvider>,
     )
     expect(screen.getByTestId("tint").textContent).toBe("#5856d6")
   })
 
   it("falls back to defaults outside a provider", () => {
-    render(<TintReader />)
-    expect(screen.getByTestId("tint").textContent).toBe("#007aff")
+    render(<ThemeReader />)
+    expect(screen.getByTestId("tint").textContent).toBe("#0058BC")
+    expect(screen.getByTestId("scheme").textContent).toBe("light")
   })
 
-  it("lets nested providers override a subtree", () => {
+  it("supports dark colorScheme and named presets", () => {
+    const { container } = render(
+      <ThemeProvider colorScheme="dark">
+        <ThemeReader />
+      </ThemeProvider>,
+    )
+    const wrapper = container.firstElementChild as HTMLElement
+    expect(wrapper.getAttribute("data-color-scheme")).toBe("dark")
+    expect(screen.getByTestId("bg").textContent).toBe("#10131B")
+    expect(screen.getByTestId("scheme").textContent).toBe("dark")
+  })
+
+  it("lets nested providers inherit and override a subtree", () => {
     render(
-      <ThemeProvider theme={{ color: { tint: "#007aff" } }}>
+      <ThemeProvider colorScheme="dark" theme={{ color: { tint: "#007aff" } }}>
         <ThemeProvider theme={{ color: { tint: "#ff9500" } }}>
-          <TintReader />
+          <ThemeReader />
         </ThemeProvider>
       </ThemeProvider>,
     )
     expect(screen.getByTestId("tint").textContent).toBe("#ff9500")
+    expect(screen.getByTestId("bg").textContent).toBe("#10131B")
+    expect(screen.getByTestId("scheme").textContent).toBe("dark")
   })
 })

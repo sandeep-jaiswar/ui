@@ -50,9 +50,9 @@ async function collectCss(dir) {
   return files.sort()
 }
 
-function renderTokens(variables) {
+function renderTokens(variables, selector = ":root,\n.ios-theme") {
   const lines = Object.entries(variables).map(([name, value]) => `  ${name}: ${value};`)
-  return `:root,\n.ios-theme {\n${lines.join("\n")}\n}\n`
+  return `${selector} {\n${lines.join("\n")}\n}\n`
 }
 
 const CLIENT_DIRECTIVE = '"use client";\n'
@@ -65,8 +65,11 @@ async function addClientDirective(file) {
 async function main() {
   await Promise.all(["index.js", "index.cjs"].map((name) => addClientDirective(path.join(outDir, name))))
 
-  const { defaultTheme, themeToCssVariables } = await loadThemeModule()
-  const tokens = renderTokens(themeToCssVariables(defaultTheme))
+  const { defaultTheme, darkTheme, themeToCssVariables } = await loadThemeModule()
+  const tokens = [
+    renderTokens(themeToCssVariables(defaultTheme), ":root,\n.ios-theme"),
+    renderTokens(themeToCssVariables(darkTheme), '[data-color-scheme="dark"],\n.ios-theme[data-color-scheme="dark"]'),
+  ].join("\n")
 
   const base = await readFile(path.join(srcDir, "styles/base.css"), "utf8")
   const componentFiles = await collectCss(path.join(srcDir, "components"))

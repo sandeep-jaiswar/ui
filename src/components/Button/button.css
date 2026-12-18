@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ios-space-xs);
+  gap: var(--ios-space-sm);
   font-family: var(--ios-font-family);
   font-weight: var(--ios-font-weight-medium);
   line-height: 1;
@@ -23,8 +23,13 @@
 }
 
 .ios-button:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: default;
+}
+
+.ios-button--loading:disabled {
+  opacity: 0.8;
+  cursor: progress;
 }
 
 .ios-button--sm {
@@ -44,6 +49,10 @@
   padding: 0 var(--ios-space-xl);
   font-size: var(--ios-font-size-lg);
   border-radius: var(--ios-radius-lg);
+}
+
+.ios-button--pill {
+  border-radius: var(--ios-radius-pill);
 }
 
 .ios-button--filled {
@@ -90,4 +99,33 @@
 
 .ios-button--full {
   width: 100%;
+}
+
+.ios-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-button__spinner {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ios-button-spin 0.75s linear infinite;
+}
+
+@keyframes ios-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-button__spinner {
+    animation-duration: 2s;
+  }
 }

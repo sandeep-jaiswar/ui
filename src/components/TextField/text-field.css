@@ -1,0 +1,122 @@
+.ios-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ios-space-xs);
+  width: 100%;
+  font-family: var(--ios-font-family);
+}
+
+.ios-text-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--ios-space-md);
+  min-height: var(--ios-size-cell-min-height);
+  padding: var(--ios-space-sm) var(--ios-space-lg);
+  background-color: var(--ios-color-surface);
+  border: 1px solid var(--ios-color-separator);
+  border-radius: var(--ios-radius-lg);
+  transition:
+    border-color var(--ios-motion-duration-fast) var(--ios-motion-easing),
+    background-color var(--ios-motion-duration-fast) var(--ios-motion-easing);
+}
+
+.ios-text-field--stacked .ios-text-field__control {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ios-space-xs);
+  padding: var(--ios-space-sm) var(--ios-space-md);
+}
+
+.ios-text-field__control:focus-within {
+  border-color: var(--ios-color-tint);
+  outline: 2px solid color-mix(in srgb, var(--ios-color-focus-ring) 25%, transparent);
+  outline-offset: 0;
+}
+
+.ios-text-field--error .ios-text-field__control {
+  border-color: var(--ios-color-destructive);
+  background-color: var(--ios-color-destructive-subtle);
+}
+
+.ios-text-field--error .ios-text-field__control:focus-within {
+  outline-color: color-mix(in srgb, var(--ios-color-destructive) 25%, transparent);
+}
+
+.ios-text-field--disabled {
+  opacity: 0.55;
+}
+
+.ios-text-field__label {
+  flex: 0 0 auto;
+  min-width: 76px;
+  font-size: var(--ios-font-size-md);
+  font-weight: var(--ios-font-weight-medium);
+  color: var(--ios-color-text);
+}
+
+.ios-text-field--stacked .ios-text-field__label {
+  font-size: var(--ios-font-size-sm);
+  color: var(--ios-color-text-secondary);
+}
+
+.ios-text-field__input-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--ios-space-xs);
+  min-width: 0;
+}
+
+.ios-text-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ios-color-text);
+  font: inherit;
+  font-size: var(--ios-font-size-md);
+}
+
+.ios-text-field__input::placeholder {
+  color: var(--ios-color-text-placeholder);
+}
+
+.ios-text-field__affix {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ios-color-text-secondary);
+  flex-shrink: 0;
+}
+
+.ios-text-field__clear {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--ios-color-text-secondary);
+  color: var(--ios-color-on-tint);
+  cursor: pointer;
+}
+
+.ios-text-field__clear-icon {
+  width: 11px;
+  height: 11px;
+}
+
+.ios-text-field__message {
+  padding-inline: var(--ios-space-xs);
+  font-size: var(--ios-font-size-sm);
+  color: var(--ios-color-text-secondary);
+}
+
+.ios-text-field__message--error {
+  color: var(--ios-color-destructive);
+}

@@ -3,16 +3,26 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { TableCell, TableSection, TableView } from "./TableView"
 
 describe("TableView", () => {
-  it("renders section header, rows and footer as a list", () => {
+  it("renders section header, rows, subtitle, badge and footer as a list", () => {
     render(
-      <TableView>
+      <TableView variant="inset">
         <TableSection header="Network" footer="Connect to a network">
-          <TableCell title="Wi-Fi" detail="Home" accessory="disclosure" />
+          <TableCell
+            title="Wi-Fi"
+            subtitle="Studio_5GHz"
+            detail="Home"
+            badge={3}
+            icon="W"
+            iconBackground="#0058BC"
+            accessory="disclosure"
+          />
         </TableSection>
       </TableView>,
     )
     expect(screen.getByRole("heading", { name: "Network" })).toBeTruthy()
     expect(screen.getByRole("list")).toBeTruthy()
+    expect(screen.getByText("Studio_5GHz")).toBeTruthy()
+    expect(screen.getByText("3")).toBeTruthy()
     expect(screen.getByText("Connect to a network")).toBeTruthy()
     expect(screen.getByText("Home")).toBeTruthy()
   })
@@ -32,7 +42,7 @@ describe("TableView", () => {
 
   it("does not render a button for static cells", () => {
     render(
-      <TableView>
+      <TableView variant="plain">
         <TableSection>
           <TableCell title="Version" detail="1.0" />
         </TableSection>

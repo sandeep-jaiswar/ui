@@ -81,12 +81,15 @@ You can theme the library in three ways.
 **1. A `ThemeProvider`, which is the React-friendly option**
 
 ```tsx
-<ThemeProvider theme={{ color: { tint: "#ff2d55", destructive: "#d70015" }, radius: { md: "10px" } }}>
+<ThemeProvider
+  colorScheme="light"
+  theme={{ color: { tint: "#0058BC", destructive: "#BA1A1A" }, radius: { md: "10px" } }}
+>
   <App />
 </ThemeProvider>
 ```
 
-Providers nest, so one section of an app can use a different theme.
+Providers nest, and accept `colorScheme="dark"` or `preset="iosClassic"` (`"light"` | `"dark"` | `"iosClassic"`).
 
 **2. CSS variables, with no JavaScript**
 
@@ -109,21 +112,33 @@ const cssVariables = themeToCssVariables(brand) // apply to any element, for exa
 
 ## Components
 
-| Component                                | Purpose                     | Notes                                                                              |
-| ---------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
-| `Button`                                 | Calls to action             | `variant`: `filled`, `bordered`, `plain`, `destructive`. `size`: `sm`, `md`, `lg`. |
-| `Switch`                                 | On/off toggle               | `role="switch"`. Controlled or uncontrolled.                                       |
-| `Slider`                                 | Continuous value            | Native range input with the iOS track.                                             |
-| `Stepper`                                | Small integer adjustments   | Clamped to `min`/`max`.                                                            |
-| `SegmentedControl`                       | Mutually exclusive segments | Arrow-key navigation.                                                              |
-| `NavigationBar`                          | Top bar                     | Back button, leading and trailing slots, heading level.                            |
-| `TabBar`                                 | Bottom tabs                 | `aria-current` on the active tab, badge counts.                                    |
-| `TableView`, `TableSection`, `TableCell` | Grouped lists               | `accessory`: `disclosure`, `checkmark`. Tappable cells render as buttons.          |
-| `SearchBar`                              | Search field                | Clear button and Cancel while focused.                                             |
-| `ProgressView`                           | Progress bar                | Determinate with `value` (0–1), otherwise indeterminate.                           |
-| `ActivityIndicator`                      | Spinner                     | Announces its `label` to assistive tech.                                           |
-| `PageControl`                            | Page dots                   | Optionally navigable.                                                              |
-| `Alert`                                  | Modal alert                 | Portal, focus trap entry, Escape to dismiss, actions with styles.                  |
+| Component                                | Purpose                     | Notes                                                                                                                                                    |
+| ---------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                                 | Calls to action             | `variant`: `filled`, `bordered`, `plain`, `destructive`; `size`: `sm`, `md`, `lg`; `shape`: `default`, `pill`; `loading`, `leadingIcon`, `trailingIcon`. |
+| `Switch`                                 | On/off toggle               | `role="switch"`. Controlled or uncontrolled.                                                                                                             |
+| `Slider`                                 | Continuous value            | Native range input with themed track.                                                                                                                    |
+| `Stepper`                                | Small integer adjustments   | Clamped to `min`/`max`.                                                                                                                                  |
+| `SegmentedControl`                       | Mutually exclusive segments | Arrow-key navigation.                                                                                                                                    |
+| `Toolbar`, `ToolbarItem`                 | Bottom/top action bar       | 44px bar with evenly spaced tinted or destructive actions.                                                                                               |
+| `TextField`                              | Form input                  | Inline or stacked label, clear button, helper/error state (`aria-invalid`).                                                                              |
+| `Picker`                                 | Wheel-style selector        | Hairline selection band with keyboard navigation (`role="listbox"`).                                                                                     |
+| `NavigationBar`                          | Top bar                     | Back button, leading and trailing slots, heading level.                                                                                                  |
+| `TabBar`                                 | Bottom tabs                 | `aria-current` on the active tab, badge counts.                                                                                                          |
+| `TableView`, `TableSection`, `TableCell` | Grouped lists               | `variant`: `full`, `inset`, `plain`; `subtitle`, `badge`, `iconBackground`, `accessory`.                                                                 |
+| `SearchBar`                              | Search field                | Clear button and Cancel while focused.                                                                                                                   |
+| `Avatar`                                 | User avatar                 | Image or derived initials, `size`, `shape`, semantic `status` dot.                                                                                       |
+| `Badge`                                  | Status & count pills        | `tone`: `tint`, `destructive`, `success`, `warning`, `neutral`; `solid`, `subtle`, `outline`, `dot`.                                                     |
+| `Accordion`                              | Progressive disclosure      | Expandable panel with `aria-expanded` and `role="region"`.                                                                                               |
+| `ProgressView`                           | Progress bar                | Determinate with `value` (0–1), otherwise indeterminate.                                                                                                 |
+| `ActivityIndicator`                      | Spinner                     | Announces its `label` to assistive tech.                                                                                                                 |
+| `PageControl`                            | Page dots                   | Optionally navigable.                                                                                                                                    |
+| `Alert`                                  | Modal alert                 | Portal, focus trap, Escape to dismiss, actions with styles.                                                                                              |
+| `ActionSheet`                            | Bottom action sheet         | Portal or inline, grouped choices, separated cancel action.                                                                                              |
+| `ModalSheet`                             | Page-sheet modal            | Portal or inline, built-in `Cancel / Title / Done` header and footer slot.                                                                               |
+| `NotificationBanner`                     | Feedback banner             | Inline or portal toast, semantic `tone`, auto-dismiss, optional action.                                                                                  |
+| `HUD`                                    | Status overlay              | Translucent overlay with check, error, spinner, or custom icon.                                                                                          |
+| `Popover`                                | Context menu / overlay      | Triggered menu (`role="menu"`) with shortcuts or custom content.                                                                                         |
+| `EmptyState`                             | Zero-data placeholder       | Icon, title, description, primary and secondary actions.                                                                                                 |
 
 Each component's props are documented in its TypeScript signature, and the JSDoc is shown in editors.
 

@@ -31,10 +31,27 @@ export function DisclosureChevron(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+export function DownChevron(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  )
+}
+
 export function CheckMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
       <polyline points="4 12 10 18 20 6" />
+    </svg>
+  )
+}
+
+export function CloseGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} strokeWidth={2.2} {...props}>
+      <line x1="6" y1="6" x2="18" y2="18" />
+      <line x1="18" y1="6" x2="6" y2="18" />
     </svg>
   )
 }
@@ -44,6 +61,16 @@ export function SearchGlyph(props: SVGProps<SVGSVGElement>) {
     <svg {...base} strokeWidth={2} {...props}>
       <circle cx="10.5" cy="10.5" r="6.5" />
       <line x1="15.5" y1="15.5" x2="21" y2="21" />
+    </svg>
+  )
+}
+
+export function AlertCircleGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} strokeWidth={2} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
     </svg>
   )
 }

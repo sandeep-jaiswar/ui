@@ -1,0 +1,50 @@
+.ios-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--ios-space-xl) var(--ios-space-lg);
+  gap: var(--ios-space-sm);
+  font-family: var(--ios-font-family);
+  color: var(--ios-color-text);
+}
+
+.ios-empty-state--compact {
+  padding: var(--ios-space-lg) var(--ios-space-md);
+}
+
+.ios-empty-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ios-radius-pill);
+  background-color: var(--ios-color-fill);
+  color: var(--ios-color-tint);
+  margin-bottom: var(--ios-space-xs);
+}
+
+.ios-empty-state__title {
+  margin: 0;
+  font-size: var(--ios-font-size-md);
+  font-weight: var(--ios-font-weight-semibold);
+}
+
+.ios-empty-state__description {
+  margin: 0;
+  max-width: 320px;
+  font-size: var(--ios-font-size-sm);
+  color: var(--ios-color-text-secondary);
+  line-height: 1.45;
+}
+
+.ios-empty-state__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--ios-space-sm);
+  margin-top: var(--ios-space-sm);
+}

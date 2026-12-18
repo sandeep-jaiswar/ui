@@ -10,16 +10,41 @@ describe("Button", () => {
     expect(button.getAttribute("type")).toBe("button")
   })
 
-  it("applies variant, size and full-width modifiers", () => {
+  it("applies variant, size, shape and full-width modifiers", () => {
     render(
-      <Button variant="filled" size="lg" fullWidth>
+      <Button variant="filled" size="lg" shape="pill" fullWidth>
         Save
       </Button>,
     )
     const button = screen.getByRole("button", { name: "Save" })
     expect(button.className).toContain("ios-button--filled")
     expect(button.className).toContain("ios-button--lg")
+    expect(button.className).toContain("ios-button--pill")
     expect(button.className).toContain("ios-button--full")
+  })
+
+  it("disables and marks aria-busy when loading", () => {
+    const onClick = vi.fn()
+    render(
+      <Button loading onClick={onClick}>
+        Saving
+      </Button>,
+    )
+    const button = screen.getByRole("button", { name: "Saving" }) as HTMLButtonElement
+    expect(button.disabled).toBe(true)
+    expect(button.getAttribute("aria-busy")).toBe("true")
+    fireEvent.click(button)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("renders leading and trailing icons", () => {
+    render(
+      <Button leadingIcon={<span data-testid="lead">+</span>} trailingIcon={<span data-testid="trail">→</span>}>
+        Add
+      </Button>,
+    )
+    expect(screen.getByTestId("lead")).toBeTruthy()
+    expect(screen.getByTestId("trail")).toBeTruthy()
   })
 
   it("fires onClick", () => {

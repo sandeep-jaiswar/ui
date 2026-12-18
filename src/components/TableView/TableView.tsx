@@ -2,9 +2,11 @@ import type { HTMLAttributes, ReactNode } from "react"
 import { cx } from "../../core/cx"
 import { CheckMark, DisclosureChevron } from "../../core/icons"
 
+export type TableViewVariant = "full" | "inset" | "plain"
+
 export interface TableViewProps extends HTMLAttributes<HTMLDivElement> {
-  /** Use `inset` for the rounded, indented grouped style. Defaults to `full`. */
-  variant?: "full" | "inset"
+  /** Use `inset` for rounded indented groups, `plain` for flat edge-to-edge lists. Defaults to `full`. */
+  variant?: TableViewVariant
   children: ReactNode
 }
 
@@ -38,10 +40,16 @@ export type CellAccessory = "none" | "disclosure" | "checkmark"
 
 export interface TableCellProps extends Omit<HTMLAttributes<HTMLLIElement>, "title"> {
   title: ReactNode
+  /** Secondary line rendered below `title`. */
+  subtitle?: ReactNode
   /** Secondary value shown on the trailing side, for example "Off" or "Wi-Fi". */
   detail?: ReactNode
   /** Leading icon or image. */
   icon?: ReactNode
+  /** Optional background color to frame `icon` in a 28×28 rounded badge. */
+  iconBackground?: string
+  /** Optional badge pill rendered in the trailing area before `detail` and `accessory`. */
+  badge?: ReactNode
   accessory?: CellAccessory
   /** Making a cell tappable renders its content as a button. */
   onPress?: () => void
@@ -51,8 +59,11 @@ export interface TableCellProps extends Omit<HTMLAttributes<HTMLLIElement>, "tit
 /** A single row. Tappable when `onPress` is given. */
 export function TableCell({
   title,
+  subtitle,
   detail,
   icon,
+  iconBackground,
+  badge,
   accessory = "none",
   onPress,
   disabled = false,
@@ -61,9 +72,20 @@ export function TableCell({
 }: TableCellProps) {
   const content = (
     <>
-      {icon ? <span className="ios-table__icon">{icon}</span> : null}
-      <span className="ios-table__title">{title}</span>
+      {icon ? (
+        <span
+          className={cx("ios-table__icon", iconBackground && "ios-table__icon--badge")}
+          style={iconBackground ? { backgroundColor: iconBackground } : undefined}
+        >
+          {icon}
+        </span>
+      ) : null}
+      <span className="ios-table__text">
+        <span className="ios-table__title">{title}</span>
+        {subtitle ? <span className="ios-table__subtitle">{subtitle}</span> : null}
+      </span>
       <span className="ios-table__trailing">
+        {badge !== undefined ? <span className="ios-table__badge">{badge}</span> : null}
         {detail !== undefined ? <span className="ios-table__detail">{detail}</span> : null}
         {accessory === "disclosure" ? <DisclosureChevron className="ios-table__accessory" /> : null}
         {accessory === "checkmark" ? <CheckMark className="ios-table__accessory ios-table__accessory--check" /> : null}

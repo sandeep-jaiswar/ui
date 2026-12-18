@@ -1,0 +1,62 @@
+.ios-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ios-size-toolbar);
+  padding: 0 var(--ios-space-sm);
+  background-color: var(--ios-color-nav-bar);
+  font-family: var(--ios-font-family);
+}
+
+.ios-toolbar--bordered.ios-toolbar--bottom {
+  border-top: 1px solid var(--ios-color-separator);
+}
+
+.ios-toolbar--bordered.ios-toolbar--top {
+  border-bottom: 1px solid var(--ios-color-separator);
+}
+
+.ios-toolbar__item {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ios-space-xs);
+  min-height: var(--ios-size-touch-target);
+  padding: 0 var(--ios-space-sm);
+  border: 0;
+  border-radius: var(--ios-radius-sm);
+  background: transparent;
+  color: var(--ios-color-tint);
+  font: inherit;
+  font-size: var(--ios-font-size-md);
+  cursor: pointer;
+  transition: opacity var(--ios-motion-duration-fast) var(--ios-motion-easing);
+}
+
+.ios-toolbar__item:hover:not(:disabled),
+.ios-toolbar__item:active:not(:disabled) {
+  opacity: 0.7;
+}
+
+.ios-toolbar__item:focus-visible {
+  outline: 2px solid var(--ios-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.ios-toolbar__item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ios-toolbar__item--destructive {
+  color: var(--ios-color-destructive);
+}
+
+.ios-toolbar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,48 @@
+.ios-hud-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ios-hud-portal--blocking {
+  pointer-events: auto;
+  background-color: var(--ios-color-overlay);
+}
+
+.ios-hud {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ios-space-sm);
+  min-width: 112px;
+  min-height: 98px;
+  padding: var(--ios-space-lg);
+  border-radius: var(--ios-radius-xl);
+  background-color: var(--ios-color-hud-background);
+  color: var(--ios-color-hud-text);
+  box-shadow: var(--ios-shadow-md);
+  font-family: var(--ios-font-family);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.ios-hud__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ios-hud__glyph {
+  width: 28px;
+  height: 28px;
+}
+
+.ios-hud__label {
+  font-size: var(--ios-font-size-sm);
+  font-weight: var(--ios-font-weight-semibold);
+}

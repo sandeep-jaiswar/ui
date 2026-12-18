@@ -20,6 +20,8 @@
 }
 
 .ios-theme button,
-.ios-theme input {
+.ios-theme input,
+.ios-theme select,
+.ios-theme textarea {
   font-family: inherit;
 }

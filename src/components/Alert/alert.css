@@ -16,8 +16,9 @@
   width: 270px;
   max-width: 100%;
   overflow: hidden;
-  border-radius: 14px;
-  background-color: rgba(248, 248, 248, 0.96);
+  border-radius: var(--ios-radius-xl);
+  border: 1px solid var(--ios-color-separator);
+  background-color: var(--ios-color-surface);
   box-shadow: var(--ios-shadow-md);
   text-align: center;
   color: var(--ios-color-text);
