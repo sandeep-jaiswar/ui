@@ -42,3 +42,5 @@ export {
 export { HUD, type HUDProps, type HUDIcon } from "./HUD/HUD"
 export { Popover, type PopoverProps, type PopoverItem, type PopoverPlacement } from "./Popover/Popover"
 export { EmptyState, type EmptyStateProps } from "./EmptyState/EmptyState"
+export { Select, type SelectProps, type SelectOption } from "./Select/Select"
+export { ColorPicker, type ColorPickerProps } from "./ColorPicker/ColorPicker"

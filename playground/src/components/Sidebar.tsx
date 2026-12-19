@@ -1,5 +1,6 @@
 import { CATALOG_CATEGORIES, CATALOG_ENTRIES } from "../catalog/registry"
 import type { ComponentStatus } from "../catalog/types"
+import { Button, SearchBar } from "@sandeep-jaiswar/ui"
 
 interface SidebarProps {
   activeId: string
@@ -25,19 +26,13 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
           <h1 className="cat-brand-name">@sandeep-jaiswar/ui</h1>
           <span className="cat-brand-badge">Components</span>
         </div>
-        <div className="cat-sidebar-search">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <input
-            type="search"
-            aria-label="Filter tokens or components"
-            placeholder="Filter tokens or components..."
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-          />
-        </div>
+        <SearchBar
+          aria-label="Filter tokens or components"
+          placeholder="Filter tokens or components..."
+          value={search}
+          onValueChange={onSearchChange}
+          className="cat-sidebar-search"
+        />
       </div>
 
       <nav className="cat-sidebar-nav" aria-label="Components">
@@ -59,16 +54,16 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
                 const badge = STATUS_BADGE[item.status]
                 const isActive = item.id === activeId
                 return (
-                  <button
+                  <Button
                     key={item.id}
-                    type="button"
                     className={`cat-nav-item ${isActive ? "is-active" : ""}`}
+                    variant="plain"
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => onSelect(item.id)}
                   >
                     <span>{item.name}</span>
                     {badge ? <span className={badge.className}>{badge.text}</span> : null}
-                  </button>
+                  </Button>
                 )
               })}
             </div>

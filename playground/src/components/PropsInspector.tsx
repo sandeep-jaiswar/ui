@@ -1,4 +1,5 @@
 import type { PropControl, PropValues } from "../catalog/types"
+import { Button, ColorPicker, Select, Slider, Switch, TextField } from "@sandeep-jaiswar/ui"
 
 interface PropsInspectorProps {
   controls: ReadonlyArray<PropControl>
@@ -13,9 +14,9 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
       <div className="cat-props-head">
         <p className="cat-props-title">Interactive Props</p>
         {controls.length > 0 ? (
-          <button type="button" className="cat-reset-btn" onClick={onReset}>
+          <Button variant="plain" size="sm" className="cat-reset-btn" onClick={onReset}>
             Reset
-          </button>
+          </Button>
         ) : null}
       </div>
 
@@ -30,17 +31,13 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
             return (
               <div key={control.key} className="cat-prop-field">
                 <label htmlFor={`prop-${control.key}`}>{control.label}</label>
-                <select
+                <Select
                   id={`prop-${control.key}`}
+                  aria-label={control.label}
                   value={String(val)}
-                  onChange={(e) => onChange(control.key, e.target.value)}
-                >
-                  {(control.options ?? []).map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
+                  onValueChange={(value) => onChange(control.key, value)}
+                  options={(control.options ?? []).map((option) => ({ value: option, label: option }))}
+                />
               </div>
             )
           }
@@ -48,12 +45,12 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
           if (control.type === "text") {
             return (
               <div key={control.key} className="cat-prop-field">
-                <label htmlFor={`prop-${control.key}`}>{control.label}</label>
-                <input
+                <TextField
                   id={`prop-${control.key}`}
-                  type="text"
+                  label={control.label}
                   value={String(val)}
-                  onChange={(e) => onChange(control.key, e.target.value)}
+                  clearable={false}
+                  onValueChange={(value) => onChange(control.key, value)}
                 />
               </div>
             )
@@ -62,18 +59,31 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
           if (control.type === "number" || control.type === "range") {
             return (
               <div key={control.key} className="cat-prop-field">
-                <label htmlFor={`prop-${control.key}`}>
+                <div className="cat-prop-label">
                   {control.label} {control.type === "range" ? `(${val})` : ""}
-                </label>
-                <input
-                  id={`prop-${control.key}`}
-                  type={control.type}
-                  min={control.min}
-                  max={control.max}
-                  step={control.step}
-                  value={Number(val)}
-                  onChange={(e) => onChange(control.key, Number(e.target.value))}
-                />
+                </div>
+                {control.type === "range" ? (
+                  <Slider
+                    aria-label={control.label}
+                    min={control.min}
+                    max={control.max}
+                    step={control.step}
+                    value={Number(val)}
+                    onValueChange={(value) => onChange(control.key, value)}
+                  />
+                ) : (
+                  <TextField
+                    id={`prop-${control.key}`}
+                    label={control.label}
+                    type="number"
+                    clearable={false}
+                    min={control.min}
+                    max={control.max}
+                    step={control.step}
+                    value={String(val)}
+                    onValueChange={(value) => onChange(control.key, Number(value))}
+                  />
+                )}
               </div>
             )
           }
@@ -81,22 +91,21 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
           if (control.type === "color") {
             return (
               <div key={control.key} className="cat-prop-field">
-                <label htmlFor={`prop-${control.key}`}>{control.label}</label>
-                <input
+                <ColorPicker
                   id={`prop-${control.key}`}
-                  type="color"
+                  label={control.label}
                   value={String(val)}
-                  onChange={(e) => onChange(control.key, e.target.value)}
+                  onValueChange={(value) => onChange(control.key, value)}
                 />
               </div>
             )
           }
 
           return (
-            <label key={control.key} className="cat-prop-check">
+            <div key={control.key} className="cat-prop-check">
               <span>{control.label}</span>
-              <input type="checkbox" checked={Boolean(val)} onChange={(e) => onChange(control.key, e.target.checked)} />
-            </label>
+              <Switch aria-label={control.label} checked={Boolean(val)} onCheckedChange={(checked) => onChange(control.key, checked)} />
+            </div>
           )
         })
       )}

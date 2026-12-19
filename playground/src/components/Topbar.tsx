@@ -1,5 +1,6 @@
 import { ACCENT_SWATCHES } from "../catalog/registry"
 import type { PlaygroundThemeConfig } from "../catalog/types"
+import { Button, ColorPicker, SegmentedControl } from "@sandeep-jaiswar/ui"
 
 export type PlaygroundView = "catalogue" | "overview" | "preview"
 
@@ -30,40 +31,27 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
       <div className="cat-topbar-controls">
         <div className="cat-swatch-group" title="Accent Tint Token">
           {ACCENT_SWATCHES.map((swatch) => (
-            <button
+            <Button
               key={swatch.color}
-              type="button"
               className={`cat-swatch ${themeConfig.tint.toLowerCase() === swatch.color.toLowerCase() ? "is-active" : ""}`}
               style={{ background: swatch.color }}
               aria-label={`Set tint ${swatch.label}`}
               onClick={() => onThemeChange({ tint: swatch.color })}
             />
           ))}
-          <input
-            type="color"
+          <ColorPicker
             aria-label="Custom tint color"
-            className="cat-color-input"
             value={themeConfig.tint}
-            onChange={(e) => onThemeChange({ tint: e.target.value })}
+            onValueChange={(value) => onThemeChange({ tint: value })}
           />
         </div>
 
-        <div className="cat-seg-toggle" role="group" aria-label="Color Scheme">
-          <button
-            type="button"
-            className={themeConfig.colorScheme === "light" ? "is-active" : ""}
-            onClick={() => onThemeChange({ colorScheme: "light" })}
-          >
-            Light
-          </button>
-          <button
-            type="button"
-            className={themeConfig.colorScheme === "dark" ? "is-active" : ""}
-            onClick={() => onThemeChange({ colorScheme: "dark" })}
-          >
-            Dark
-          </button>
-        </div>
+        <SegmentedControl
+          aria-label="Color Scheme"
+          value={themeConfig.colorScheme}
+          onValueChange={(value) => onThemeChange({ colorScheme: value as "light" | "dark" })}
+          options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]}
+        />
       </div>
     </header>
   )

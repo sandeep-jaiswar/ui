@@ -1,0 +1,26 @@
+.color-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.color-picker-label {
+  color: var(--ui-color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.color-picker input {
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-color-surface);
+  cursor: pointer;
+}
+
+.color-picker input:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
+  outline-offset: 2px;
+}

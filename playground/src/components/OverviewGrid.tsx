@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ThemeProvider } from "@sandeep-jaiswar/ui"
+import { Button, SegmentedControl, ThemeProvider } from "@sandeep-jaiswar/ui"
 import { CATALOG_ENTRIES } from "../catalog/registry"
 import type { ComponentStatus, PlaygroundThemeConfig } from "../catalog/types"
 
@@ -45,26 +45,18 @@ export function OverviewGrid({ themeConfig, onSelectEntry }: OverviewGridProps) 
           </p>
         </div>
 
-        <div className="cat-seg-toggle" role="group" aria-label="Filter components by status">
-          {(
-            [
-              ["all", `All (${counts.all})`],
-              ["core", `Foundations (${counts.core})`],
-              ["built", `Built (${counts.built})`],
-              ["improved", `Improved (${counts.improved})`],
-              ["new", `New (${counts.new})`],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              className={filter === key ? "is-active" : ""}
-              onClick={() => setFilter(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          aria-label="Filter components by status"
+          value={filter}
+          onValueChange={(value) => setFilter(value as OverviewFilter)}
+          options={[
+            { value: "all", label: `All (${counts.all})` },
+            { value: "core", label: `Foundations (${counts.core})` },
+            { value: "built", label: `Built (${counts.built})` },
+            { value: "improved", label: `Improved (${counts.improved})` },
+            { value: "new", label: `New (${counts.new})` },
+          ]}
+        />
       </div>
 
       <ThemeProvider
@@ -90,9 +82,9 @@ export function OverviewGrid({ themeConfig, onSelectEntry }: OverviewGridProps) 
                 <h3 className="cat-overview-card-title">{entry.name}</h3>
                 <div className="cat-overview-card-head-right">
                   <span className={meta.className}>{meta.label}</span>
-                  <button type="button" className="cat-inspect-link" onClick={() => onSelectEntry(entry.id)}>
+                  <Button variant="plain" size="sm" className="cat-inspect-link" onClick={() => onSelectEntry(entry.id)}>
                     Inspect →
-                  </button>
+                  </Button>
                 </div>
               </div>
               <p className="cat-overview-card-desc">{entry.description}</p>

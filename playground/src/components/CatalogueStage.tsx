@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ThemeProvider } from "@sandeep-jaiswar/ui"
+import { Button, SegmentedControl, ThemeProvider } from "@sandeep-jaiswar/ui"
 import type { CatalogEntry, PlaygroundThemeConfig, PropValues } from "../catalog/types"
 import { PropsInspector } from "./PropsInspector"
 
@@ -48,14 +48,14 @@ export function CatalogueStage({ entry, propsState, onPropChange, onResetProps, 
           </div>
           <p className="cat-comp-desc">{entry.description}</p>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="plain"
           className="cat-import-pill"
           title="Click to copy import"
           onClick={() => copyText("import", entry.importStatement)}
         >
           <code>{copied === "import" ? "Copied import!" : entry.importStatement}</code>
-        </button>
+        </Button>
       </div>
 
       <section className="cat-stage-grid">
@@ -97,22 +97,16 @@ export function CatalogueStage({ entry, propsState, onPropChange, onResetProps, 
           <h2>Developer Usage &amp; UX Design Tokens</h2>
           <div className="cat-head-actions">
             {docTab === "code" ? (
-              <button type="button" className="cat-copy-btn" onClick={() => copyText("jsx", jsxCode)}>
+              <Button variant="plain" size="sm" className="cat-copy-btn" onClick={() => copyText("jsx", jsxCode)}>
                 {copied === "jsx" ? "Copied" : "Copy JSX"}
-              </button>
+              </Button>
             ) : null}
-            <div className="cat-seg-toggle">
-              <button type="button" className={docTab === "code" ? "is-active" : ""} onClick={() => setDocTab("code")}>
-                JSX Code
-              </button>
-              <button
-                type="button"
-                className={docTab === "tokens" ? "is-active" : ""}
-                onClick={() => setDocTab("tokens")}
-              >
-                Design Tokens
-              </button>
-            </div>
+            <SegmentedControl
+              aria-label="Documentation view"
+              value={docTab}
+              onValueChange={(value) => setDocTab(value as "code" | "tokens")}
+              options={[{ value: "code", label: "JSX Code" }, { value: "tokens", label: "Design Tokens" }]}
+            />
           </div>
         </div>
 

@@ -1,0 +1,21 @@
+.select {
+  min-height: var(--ui-size-touch-target);
+  width: 100%;
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-md);
+  padding: 0 32px 0 10px;
+  color: var(--ui-color-text);
+  background: var(--ui-color-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
