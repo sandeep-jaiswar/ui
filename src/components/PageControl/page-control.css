@@ -1,4 +1,4 @@
-.ios-page-control {
+.page-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6,7 +6,7 @@
   min-height: 20px;
 }
 
-.ios-page-control__dot {
+.page-control-dot {
   appearance: none;
   display: inline-block;
   box-sizing: border-box;
@@ -16,26 +16,26 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background-color: var(--ios-color-fill-strong);
+  background-color: var(--ui-color-fill-strong);
 }
 
-button.ios-page-control__dot {
+button.page-control-dot {
   position: relative;
   cursor: pointer;
 }
 
-/* Visible dot stays 7px; the pseudo-element gives a 44px-tall tap target without overlapping neighbours. */
-button.ios-page-control__dot::after {
+/* * Visible dot stays 7px; the pseudo-element gives a 44px-tall tap target without overlapping neighbours. */
+button.page-control-dot::after {
   content: "";
   position: absolute;
   inset: -19px -5px;
 }
 
-button.ios-page-control__dot:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+button.page-control-dot:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: 3px;
 }
 
-.ios-page-control__dot--current {
-  background-color: var(--ios-color-text-secondary);
+.page-control-dot-current {
+  background-color: var(--ui-color-text-secondary);
 }

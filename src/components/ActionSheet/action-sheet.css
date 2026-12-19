@@ -1,94 +1,94 @@
-.ios-action-sheet-overlay {
+.action-sheet-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: var(--ios-space-md);
-  background-color: var(--ios-color-overlay);
-  font-family: var(--ios-font-family);
-  animation: ios-sheet-fade var(--ios-motion-duration-base) var(--ios-motion-easing);
+  padding: var(--ui-space-md);
+  background-color: var(--ui-color-overlay);
+  font-family: var(--ui-font-family);
+  animation: sheet-fade var(--ui-motion-duration-base) var(--ui-motion-easing);
 }
 
-.ios-action-sheet {
+.action-sheet {
   width: 100%;
   max-width: 380px;
   display: flex;
   flex-direction: column;
-  gap: var(--ios-space-sm);
-  font-family: var(--ios-font-family);
-  animation: ios-sheet-slide-up var(--ios-motion-duration-base) var(--ios-motion-easing);
+  gap: var(--ui-space-sm);
+  font-family: var(--ui-font-family);
+  animation: sheet-slide-up var(--ui-motion-duration-base) var(--ui-motion-easing);
 }
 
-.ios-action-sheet__group {
-  background-color: var(--ios-color-surface);
-  border: 1px solid var(--ios-color-separator);
-  border-radius: var(--ios-radius-xl);
+.action-sheet-group {
+  background-color: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-xl);
   overflow: hidden;
-  box-shadow: var(--ios-shadow-md);
+  box-shadow: var(--ui-shadow-md);
 }
 
-.ios-action-sheet__header {
-  padding: var(--ios-space-md) var(--ios-space-lg);
+.action-sheet-header {
+  padding: var(--ui-space-md) var(--ui-space-lg);
   text-align: center;
-  border-bottom: 1px solid var(--ios-color-separator);
+  border-bottom: 1px solid var(--ui-color-separator);
 }
 
-.ios-action-sheet__title {
-  font-size: var(--ios-font-size-sm);
-  font-weight: var(--ios-font-weight-semibold);
-  color: var(--ios-color-text-secondary);
+.action-sheet-title {
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-semibold);
+  color: var(--ui-color-text-secondary);
 }
 
-.ios-action-sheet__message {
-  margin-top: var(--ios-space-xs);
-  font-size: var(--ios-font-size-xs);
-  color: var(--ios-color-text-secondary);
+.action-sheet-message {
+  margin-top: var(--ui-space-xs);
+  font-size: var(--ui-font-size-xs);
+  color: var(--ui-color-text-secondary);
 }
 
-.ios-action-sheet__btn {
+.action-sheet-btn {
   appearance: none;
   display: block;
   width: 100%;
   min-height: 48px;
-  padding: 0 var(--ios-space-lg);
+  padding: 0 var(--ui-space-lg);
   border: 0;
   background: transparent;
-  color: var(--ios-color-tint);
+  color: var(--ui-color-tint);
   font: inherit;
-  font-size: var(--ios-font-size-md);
+  font-size: var(--ui-font-size-md);
   cursor: pointer;
-  transition: background-color var(--ios-motion-duration-fast) var(--ios-motion-easing);
+  transition: background-color var(--ui-motion-duration-fast) var(--ui-motion-easing);
 }
 
-.ios-action-sheet__btn + .ios-action-sheet__btn {
-  border-top: 1px solid var(--ios-color-separator);
+.action-sheet-btn + .action-sheet-btn {
+  border-top: 1px solid var(--ui-color-separator);
 }
 
-.ios-action-sheet__btn:hover:not(:disabled) {
-  background-color: var(--ios-color-surface-muted);
+.action-sheet-btn:hover:not(:disabled) {
+  background-color: var(--ui-color-surface-muted);
 }
 
-.ios-action-sheet__btn:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.action-sheet-btn:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-.ios-action-sheet__btn:disabled {
+.action-sheet-btn:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.ios-action-sheet__btn--destructive {
-  color: var(--ios-color-destructive);
+.action-sheet-btn-destructive {
+  color: var(--ui-color-destructive);
 }
 
-.ios-action-sheet__btn--cancel {
-  font-weight: var(--ios-font-weight-semibold);
+.action-sheet-btn-cancel {
+  font-weight: var(--ui-font-weight-semibold);
 }
 
-@keyframes ios-sheet-fade {
+@keyframes sheet-fade {
   from {
     opacity: 0;
   }
@@ -97,7 +97,7 @@
   }
 }
 
-@keyframes ios-sheet-slide-up {
+@keyframes sheet-slide-up {
   from {
     transform: translateY(20px);
     opacity: 0;
@@ -109,8 +109,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ios-action-sheet-overlay,
-  .ios-action-sheet {
+  .action-sheet-overlay,
+  .action-sheet {
     animation: none;
   }
 }

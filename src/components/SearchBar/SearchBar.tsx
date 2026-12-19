@@ -10,12 +10,12 @@ export interface SearchBarProps extends Omit<
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** Show a Cancel button while the field is focused. Defaults to true. */
+  /** * Show a Cancel button while the field is focused. Defaults to true. */
   cancelable?: boolean
   onCancel?: () => void
 }
 
-/** Search field with glyph, clear button and optional Cancel, following the iOS pattern. */
+/** * Search field with glyph, clear button and optional Cancel, following the mobile pattern. */
 export function SearchBar({
   value,
   defaultValue = "",
@@ -47,15 +47,15 @@ export function SearchBar({
   }
 
   return (
-    <div className={cx("ios-search", className)} role="search">
-      <div className="ios-search__field">
-        <SearchGlyph className="ios-search__glyph" />
+    <div className={cx("search", className)} role="search">
+      <div className="search-field">
+        <SearchGlyph className="search-glyph" />
         <input
           {...rest}
           ref={inputRef}
           id={inputId}
           type="search"
-          className="ios-search__input"
+          className="search-input"
           placeholder={placeholder}
           aria-label={rest["aria-label"] ?? placeholder}
           value={text}
@@ -72,7 +72,7 @@ export function SearchBar({
         {text ? (
           <button
             type="button"
-            className="ios-search__clear"
+            className="search-clear"
             aria-label="Clear search"
             onMouseDown={(event) => event.preventDefault()}
             onClick={clear}
@@ -84,7 +84,7 @@ export function SearchBar({
       {showCancel ? (
         <button
           type="button"
-          className="ios-search__cancel"
+          className="search-cancel"
           onMouseDown={(event) => event.preventDefault()}
           onClick={cancel}
         >

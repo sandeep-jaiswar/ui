@@ -13,11 +13,11 @@ import {
 import { cx } from "./cx"
 
 export interface ThemeProviderProps {
-  /** Partial overrides, deep-merged over the resolved base theme. */
+  /** * Partial overrides, deep-merged over the resolved base theme. */
   theme?: DeepPartial<Theme>
-  /** Color scheme (`"light"` or `"dark"`). Inherits from parent provider when omitted. */
+  /** * Color scheme (`"light"` or `"dark"`). Inherits from parent provider when omitted. */
   colorScheme?: ColorScheme
-  /** Named preset (`"light"`, `"dark"`, `"iosClassic"`) or full Theme object to use as base. */
+  /** * Named preset (`"light"`, `"dark"`, `"classic"`) or full Theme object to use as base. */
   preset?: ThemePresetName | Theme
   children?: ReactNode
   className?: string
@@ -27,7 +27,7 @@ export interface ThemeProviderProps {
 interface ThemeContextValue {
   theme: Theme
   colorScheme: ColorScheme
-  /** CSS custom properties for the theme. Spread onto any element that must match, including portals. */
+  /** * CSS custom properties for the theme. Spread onto any element that must match, including portals. */
   variables: CSSProperties
 }
 
@@ -39,7 +39,7 @@ const fallback: ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-/**
+/** *
  * Applies theme tokens as CSS custom properties on a wrapper element.
  * Nest providers to theme one section of an app differently, or switch `colorScheme` / `preset`.
  *
@@ -77,7 +77,7 @@ export function ThemeProvider({
   return (
     <ThemeContext.Provider value={value}>
       <div
-        className={cx("ios-theme", className)}
+        className={cx("theme-provider", className)}
         data-color-scheme={value.colorScheme}
         style={{ ...value.variables, ...style }}
       >
@@ -87,17 +87,17 @@ export function ThemeProvider({
   )
 }
 
-/** Returns the nearest theme, or the default theme when no provider is mounted. */
+/** * Returns the nearest theme, or the default theme when no provider is mounted. */
 export function useTheme(): Theme {
   return (useContext(ThemeContext) ?? fallback).theme
 }
 
-/** Returns the active color scheme (`"light"` or `"dark"`). */
+/** * Returns the active color scheme (`"light"` or `"dark"`). */
 export function useColorScheme(): ColorScheme {
   return (useContext(ThemeContext) ?? fallback).colorScheme
 }
 
-/** Returns the CSS variables of the nearest theme, for elements rendered outside the wrapper (portals). */
+/** * Returns the CSS variables of the nearest theme, for elements rendered outside the wrapper (portals). */
 export function useThemeVariables(): CSSProperties {
   return (useContext(ThemeContext) ?? fallback).variables
 }

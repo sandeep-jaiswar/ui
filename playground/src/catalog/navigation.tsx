@@ -94,8 +94,8 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
     code: (p) =>
       `<NavigationBar\n  title="${p.title}"${p.showBack ? '\n  backLabel="Back"\n  onBack={() => {}}' : ""}${p.showRight ? '\n  rightAction={<Button variant="plain">Edit</Button>}' : ""}\n/>`,
     tokens: [
-      { token: "size.navBar", cssVar: "--ios-size-nav-bar", defaultValue: "44px", role: "Header height" },
-      { token: "color.navBar", cssVar: "--ios-color-nav-bar", defaultValue: "#F1F3FE", role: "Bar surface" },
+      { token: "size.navBar", cssVar: "--ui-size-nav-bar", defaultValue: "44px", role: "Header height" },
+      { token: "color.navBar", cssVar: "--ui-color-nav-bar", defaultValue: "#F1F3FE", role: "Bar surface" },
     ],
   },
   {
@@ -149,7 +149,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
       },
     ],
     code: (p) => `<TabBar items={tabs} value="${p.active}" onValueChange={setTab} />`,
-    tokens: [{ token: "size.tabBar", cssVar: "--ios-size-tab-bar", defaultValue: "49px", role: "Tab bar height" }],
+    tokens: [{ token: "size.tabBar", cssVar: "--ui-size-tab-bar", defaultValue: "49px", role: "Tab bar height" }],
   },
   {
     id: "TableView",
@@ -173,7 +173,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
               title="Wi-Fi"
               subtitle={p.showSubtitle ? "Studio_5GHz" : undefined}
               icon="W"
-              iconBackground="var(--ios-color-tint)"
+              iconBackground="var(--ui-color-tint)"
               detail="On"
               accessory="disclosure"
               onPress={() => {}}
@@ -181,7 +181,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
             <TableCell
               title="Notifications"
               icon="N"
-              iconBackground="var(--ios-color-success)"
+              iconBackground="var(--ui-color-success)"
               badge={p.showBadge ? 3 : undefined}
               accessory="disclosure"
               onPress={() => {}}
@@ -197,7 +197,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
             title="Wi-Fi"
             subtitle="Studio_5GHz"
             icon="W"
-            iconBackground="var(--ios-color-tint)"
+            iconBackground="var(--ui-color-tint)"
             detail="On"
             accessory="disclosure"
             onPress={() => {}}
@@ -215,7 +215,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
                 title="Wi-Fi"
                 subtitle="Studio_5GHz"
                 icon="W"
-                iconBackground="var(--ios-color-tint)"
+                iconBackground="var(--ui-color-tint)"
                 detail="On"
                 accessory="disclosure"
               />
@@ -235,15 +235,15 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
       },
     ],
     code: (p) =>
-      `<TableView variant="${p.variant}">\n  <TableSection header="Connectivity">\n    <TableCell\n      title="Wi-Fi"${p.showSubtitle ? '\n      subtitle="Studio_5GHz"' : ""}\n      icon="W"\n      iconBackground="var(--ios-color-tint)"\n      detail="On"\n      accessory="disclosure"\n    />\n  </TableSection>\n</TableView>`,
+      `<TableView variant="${p.variant}">\n  <TableSection header="Connectivity">\n    <TableCell\n      title="Wi-Fi"${p.showSubtitle ? '\n      subtitle="Studio_5GHz"' : ""}\n      icon="W"\n      iconBackground="var(--ui-color-tint)"\n      detail="On"\n      accessory="disclosure"\n    />\n  </TableSection>\n</TableView>`,
     tokens: [
       {
         token: "size.cellMinHeight",
-        cssVar: "--ios-size-cell-min-height",
+        cssVar: "--ui-size-cell-min-height",
         defaultValue: "44px",
         role: "Minimum row height",
       },
-      { token: "size.iconBadge", cssVar: "--ios-size-icon-badge", defaultValue: "28px", role: "Leading icon badge" },
+      { token: "size.iconBadge", cssVar: "--ui-size-icon-badge", defaultValue: "28px", role: "Leading icon badge" },
     ],
   },
   {
@@ -279,7 +279,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
       { label: "Rounded Large", render: () => <Avatar name="Design System" shape="rounded" size="lg" status="busy" /> },
     ],
     code: (p) => `<Avatar name="${p.name}" size="${p.size}" shape="${p.shape}" status="${p.status}" />`,
-    tokens: [{ token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "Default avatar fill" }],
+    tokens: [{ token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "Default avatar fill" }],
   },
   {
     id: "Badge",
@@ -346,7 +346,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.destructive",
-        cssVar: "--ios-color-destructive",
+        cssVar: "--ui-color-destructive",
         defaultValue: "#BA1A1A",
         role: "Alert count pill",
       },
@@ -373,7 +373,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
           open={Boolean(p.open)}
           onOpenChange={(v) => updateProp("open", v)}
         >
-          Override any <code>--ios-*</code> CSS custom property on a parent container or pass overrides to{" "}
+          Override any <code>--ui-*</code> CSS custom property on a parent container or pass overrides to{" "}
           <code>ThemeProvider</code>.
         </Accordion>
       </div>
@@ -388,7 +388,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
         label: "Expanded",
         render: () => (
           <Accordion title="Token Overrides" defaultOpen>
-            Override any --ios-* variable on a subtree.
+            Override any --ui-* variable on a subtree.
           </Accordion>
         ),
       },
@@ -399,7 +399,7 @@ export const navigationEntries: ReadonlyArray<CatalogEntry> = [
     ],
     code: (p) => `<Accordion title="${p.title}" open={${p.open}} onOpenChange={setOpen}>\n  ...\n</Accordion>`,
     tokens: [
-      { token: "color.separator", cssVar: "--ios-color-separator", defaultValue: "#C1C6D7", role: "Section border" },
+      { token: "color.separator", cssVar: "--ui-color-separator", defaultValue: "#C1C6D7", role: "Section border" },
     ],
   },
 ]

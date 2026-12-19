@@ -8,7 +8,7 @@ export interface SwitchProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   onCheckedChange?: (checked: boolean) => void
 }
 
-/** iOS-style on/off toggle. Works controlled (`checked`) or uncontrolled (`defaultChecked`). */
+/** * mobile-style on/off toggle. Works controlled (`checked`) or uncontrolled (`defaultChecked`). */
 export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
   { checked, defaultChecked = false, onCheckedChange, disabled, className, onClick, ...rest },
   ref,
@@ -23,14 +23,14 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       aria-checked={isOn}
       disabled={disabled}
       data-state={isOn ? "on" : "off"}
-      className={cx("ios-switch", className)}
+      className={cx("switch", className)}
       onClick={(event) => {
         onClick?.(event)
         if (!event.defaultPrevented) setOn(!isOn)
       }}
       {...rest}
     >
-      <span className="ios-switch__thumb" aria-hidden="true" />
+      <span className="switch-thumb" aria-hidden="true" />
     </button>
   )
 })

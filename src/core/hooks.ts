@@ -10,7 +10,7 @@ import {
 export const FOCUSABLE_SELECTOR =
   'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
 
-/**
+/** *
  * Supports both controlled (`value` provided) and uncontrolled (`defaultValue`) usage.
  * This is the single place where that logic lives, so every component behaves the same way.
  */
@@ -34,7 +34,7 @@ export function useControllableState<T>(
   return [current, setValue]
 }
 
-/** Calls `handler` when the Escape key is pressed while `enabled` is true. */
+/** * Calls `handler` when the Escape key is pressed while `enabled` is true. */
 export function useEscapeKey(enabled: boolean, handler: () => void): void {
   const handlerRef = useRef(handler)
   handlerRef.current = handler
@@ -49,7 +49,7 @@ export function useEscapeKey(enabled: boolean, handler: () => void): void {
   }, [enabled])
 }
 
-/**
+/** *
  * Shared modal overlay behaviour: Escape-to-dismiss, inert background siblings,
  * body scroll lock, initial focus placement, Tab focus trapping, and focus restoration.
  */
@@ -107,7 +107,7 @@ export function useModalOverlay(options: {
   return { trapTab }
 }
 
-/** Auto-dismisses transient notifications/HUDs after `duration` milliseconds when open. */
+/** * Auto-dismisses transient notifications/HUDs after `duration` milliseconds when open. */
 export function useAutoDismiss(open: boolean, duration: number | undefined, onDismiss?: () => void): void {
   const onDismissRef = useRef(onDismiss)
   onDismissRef.current = onDismiss

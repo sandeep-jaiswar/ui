@@ -27,7 +27,7 @@ export const CATALOG_BY_ID: Readonly<Record<string, CatalogEntry>> = Object.from
 
 export const ACCENT_SWATCHES: ReadonlyArray<{ label: string; color: string }> = [
   { label: "Cobalt", color: "#0058BC" },
-  { label: "iOS Blue", color: "#007AFF" },
+  { label: "Cobalt Blue", color: "#007AFF" },
   { label: "Crimson", color: "#FF2D55" },
   { label: "Emerald", color: "#15803D" },
   { label: "Indigo", color: "#5856D6" },

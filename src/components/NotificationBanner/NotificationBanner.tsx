@@ -18,15 +18,15 @@ export interface NotificationBannerProps extends Omit<HTMLAttributes<HTMLDivElem
   message?: ReactNode
   icon?: ReactNode
   tone?: NotificationBannerTone
-  /** Optional auto-dismiss timeout in milliseconds. */
+  /** * Optional auto-dismiss timeout in milliseconds. */
   duration?: number
   action?: NotificationBannerAction
   onDismiss?: () => void
-  /** Render fixed at the top of the viewport via portal. Defaults to false for inline/container placement. */
+  /** * Render fixed at the top of the viewport via portal. Defaults to false for inline/container placement. */
   portal?: boolean
 }
 
-/** Slide-down notification banner for non-blocking app or system feedback. */
+/** * Slide-down notification banner for non-blocking app or system feedback. */
 export function NotificationBanner({
   open,
   title,
@@ -51,28 +51,28 @@ export function NotificationBanner({
     <div
       role="status"
       aria-live="polite"
-      className={cx("ios-banner", `ios-banner--${tone}`, portal && "ios-banner--floating", className)}
+      className={cx("banner", `banner-${tone}`, portal && "banner-floating", className)}
       style={portal ? { ...variables, ...style } : style}
       data-color-scheme={portal ? colorScheme : undefined}
       {...rest}
     >
       {icon ? (
-        <span className="ios-banner__icon" aria-hidden="true">
+        <span className="banner-icon" aria-hidden="true">
           {icon}
         </span>
       ) : null}
-      <div className="ios-banner__content">
-        <div className="ios-banner__title">{title}</div>
-        {message ? <div className="ios-banner__message">{message}</div> : null}
+      <div className="banner-content">
+        <div className="banner-title">{title}</div>
+        {message ? <div className="banner-message">{message}</div> : null}
       </div>
       {action ? (
-        <button type="button" className="ios-banner__action" onClick={action.onPress}>
+        <button type="button" className="banner-action" onClick={action.onPress}>
           {action.label}
         </button>
       ) : null}
       {onDismiss ? (
-        <button type="button" className="ios-banner__close" aria-label="Dismiss notification" onClick={onDismiss}>
-          <CloseGlyph className="ios-banner__close-icon" />
+        <button type="button" className="banner-close" aria-label="Dismiss notification" onClick={onDismiss}>
+          <CloseGlyph className="banner-close-icon" />
         </button>
       ) : null}
     </div>
@@ -81,5 +81,5 @@ export function NotificationBanner({
   if (!portal) return banner
   if (typeof document === "undefined") return null
 
-  return createPortal(<div className="ios-banner-portal ios-theme">{banner}</div>, document.body)
+  return createPortal(<div className="banner-portal theme-provider">{banner}</div>, document.body)
 }

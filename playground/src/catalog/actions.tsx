@@ -78,10 +78,10 @@ export const actionEntries: ReadonlyArray<CatalogEntry> = [
     code: (p) =>
       `<Button variant="${p.variant}" size="${p.size}"${p.loading ? " loading" : ""}${p.pill ? ' shape="pill"' : ""}${p.fullWidth ? " fullWidth" : ""}${p.disabled ? " disabled" : ""}>\n  ${p.label}\n</Button>`,
     tokens: [
-      { token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "Filled bg & bordered text" },
+      { token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "Filled bg & bordered text" },
       {
         token: "size.touchTarget",
-        cssVar: "--ios-size-touch-target",
+        cssVar: "--ui-size-touch-target",
         defaultValue: "44px",
         role: "Minimum hit target",
       },
@@ -152,9 +152,7 @@ export const actionEntries: ReadonlyArray<CatalogEntry> = [
     ],
     code: (p) =>
       `<SegmentedControl\n  aria-label="Range"\n  value="${p.selected}"\n  options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]}\n  onValueChange={setValue}\n/>`,
-    tokens: [
-      { token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "Border & active fill" },
-    ],
+    tokens: [{ token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "Border & active fill" }],
   },
   {
     id: "Toolbar",
@@ -200,6 +198,6 @@ export const actionEntries: ReadonlyArray<CatalogEntry> = [
     ],
     code: (p) =>
       `<Toolbar bordered={${p.bordered}} position="${p.position}">\n  <ToolbarItem label="Share" />\n  <ToolbarItem label="Bookmark" />\n  <ToolbarItem label="Delete" destructive />\n</Toolbar>`,
-    tokens: [{ token: "size.toolbar", cssVar: "--ios-size-toolbar", defaultValue: "44px", role: "Bar height" }],
+    tokens: [{ token: "size.toolbar", cssVar: "--ui-size-toolbar", defaultValue: "44px", role: "Bar height" }],
   },
 ]

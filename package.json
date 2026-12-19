@@ -1,12 +1,11 @@
 {
   "name": "@sandeep-jaiswar/ui",
   "version": "1.0.0",
-  "description": "Zero-dependency iOS 8 (iPhone 6 era) design system for React and Next.js. Themeable through CSS variables, tree-shakeable, accessible.",
+  "description": "Zero-dependency responsive design system for React and Next.js. Themeable through CSS variables, tree-shakeable, accessible.",
   "keywords": [
     "react",
     "nextjs",
     "design-system",
-    "ios",
     "ui-kit",
     "components",
     "themeable",

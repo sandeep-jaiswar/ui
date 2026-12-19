@@ -9,16 +9,16 @@ export interface TextFieldProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "value" | "defaultValue" | "onChange"
 > {
-  /** Field label. Rendered inline on the left (`inline`) or above (`stacked`). */
+  /** * Field label. Rendered inline on the left (`inline`) or above (`stacked`). */
   label?: ReactNode
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** Validation error message. Sets `aria-invalid` and error styling when truthy. */
+  /** * Validation error message. Sets `aria-invalid` and error styling when truthy. */
   error?: ReactNode
-  /** Supporting helper message shown below the control when no `error` is present. */
+  /** * Supporting helper message shown below the control when no `error` is present. */
   helperText?: ReactNode
-  /** Shows a clear button when the field has text. Defaults to true. */
+  /** * Shows a clear button when the field has text. Defaults to true. */
   clearable?: boolean
   onClear?: () => void
   layout?: TextFieldLayout
@@ -26,7 +26,7 @@ export interface TextFieldProps extends Omit<
   trailing?: ReactNode
 }
 
-/** Form input matching grouped hairlines, with inline/stacked labels, clear button and validation state. */
+/** * Form input matching grouped hairlines, with inline/stacked labels, clear button and validation state. */
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
   {
     label,
@@ -74,22 +74,22 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   return (
     <div
       className={cx(
-        "ios-text-field",
-        `ios-text-field--${layout}`,
-        hasError && "ios-text-field--error",
-        disabled && "ios-text-field--disabled",
+        "text-field",
+        `text-field-${layout}`,
+        hasError && "text-field-error",
+        disabled && "text-field-disabled",
         className,
       )}
       style={style}
     >
-      <div className="ios-text-field__control">
+      <div className="text-field-control">
         {label ? (
-          <label htmlFor={inputId} className="ios-text-field__label">
+          <label htmlFor={inputId} className="text-field-label">
             {label}
           </label>
         ) : null}
-        <div className="ios-text-field__input-wrap">
-          {leading ? <span className="ios-text-field__affix">{leading}</span> : null}
+        <div className="text-field-input-wrap">
+          {leading ? <span className="text-field-affix">{leading}</span> : null}
           <input
             {...rest}
             ref={setRef}
@@ -98,26 +98,26 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             readOnly={readOnly}
             aria-invalid={hasError || undefined}
             aria-describedby={message ? messageId : rest["aria-describedby"]}
-            className="ios-text-field__input"
+            className="text-field-input"
             value={text}
             onChange={(event) => setText(event.currentTarget.value)}
           />
           {showClear ? (
             <button
               type="button"
-              className="ios-text-field__clear"
+              className="text-field-clear"
               aria-label="Clear input"
               onMouseDown={(event) => event.preventDefault()}
               onClick={handleClear}
             >
-              <CloseGlyph className="ios-text-field__clear-icon" />
+              <CloseGlyph className="text-field-clear-icon" />
             </button>
           ) : null}
-          {trailing ? <span className="ios-text-field__affix">{trailing}</span> : null}
+          {trailing ? <span className="text-field-affix">{trailing}</span> : null}
         </div>
       </div>
       {message ? (
-        <div id={messageId} className={cx("ios-text-field__message", hasError && "ios-text-field__message--error")}>
+        <div id={messageId} className={cx("text-field-message", hasError && "text-field-message-error")}>
           {message}
         </div>
       ) : null}

@@ -1,22 +1,22 @@
-.ios-accordion {
+.accordion {
   width: 100%;
-  background-color: var(--ios-color-surface);
-  border: 1px solid var(--ios-color-separator);
-  border-radius: var(--ios-radius-lg);
+  background-color: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-lg);
   overflow: hidden;
-  font-family: var(--ios-font-family);
-  color: var(--ios-color-text);
+  font-family: var(--ui-font-family);
+  color: var(--ui-color-text);
 }
 
-.ios-accordion__trigger {
+.accordion-trigger {
   appearance: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ios-space-md);
+  gap: var(--ui-space-md);
   width: 100%;
-  min-height: var(--ios-size-cell-min-height);
-  padding: var(--ios-space-sm) var(--ios-space-lg);
+  min-height: var(--ui-size-cell-min-height);
+  padding: var(--ui-space-sm) var(--ui-space-lg);
   border: 0;
   background: transparent;
   color: inherit;
@@ -25,59 +25,59 @@
   cursor: pointer;
 }
 
-.ios-accordion__trigger:hover:not(:disabled) {
-  background-color: var(--ios-color-surface-muted);
+.accordion-trigger:hover:not(:disabled) {
+  background-color: var(--ui-color-surface-muted);
 }
 
-.ios-accordion__trigger:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.accordion-trigger:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-.ios-accordion__trigger:disabled {
+.accordion-trigger:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-.ios-accordion__heading {
+.accordion-heading {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 
-.ios-accordion__title {
-  font-size: var(--ios-font-size-md);
-  font-weight: var(--ios-font-weight-medium);
+.accordion-title {
+  font-size: var(--ui-font-size-md);
+  font-weight: var(--ui-font-weight-medium);
 }
 
-.ios-accordion__subtitle {
-  font-size: var(--ios-font-size-sm);
-  color: var(--ios-color-text-secondary);
+.accordion-subtitle {
+  font-size: var(--ui-font-size-sm);
+  color: var(--ui-color-text-secondary);
 }
 
-.ios-accordion__chevron {
+.accordion-chevron {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  color: var(--ios-color-text-secondary);
-  transition: transform var(--ios-motion-duration-fast) var(--ios-motion-easing);
+  color: var(--ui-color-text-secondary);
+  transition: transform var(--ui-motion-duration-fast) var(--ui-motion-easing);
 }
 
-.ios-accordion__chevron--open {
+.accordion-chevron-open {
   transform: rotate(180deg);
 }
 
-.ios-accordion__panel {
-  padding: var(--ios-space-md) var(--ios-space-lg);
-  border-top: 1px solid var(--ios-color-separator);
-  font-size: var(--ios-font-size-sm);
-  color: var(--ios-color-text-secondary);
+.accordion-panel {
+  padding: var(--ui-space-md) var(--ui-space-lg);
+  border-top: 1px solid var(--ui-color-separator);
+  font-size: var(--ui-font-size-sm);
+  color: var(--ui-color-text-secondary);
   line-height: 1.5;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ios-accordion__chevron {
+  .accordion-chevron {
     transition: none;
   }
 }

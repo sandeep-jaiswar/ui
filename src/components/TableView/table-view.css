@@ -1,72 +1,72 @@
-.ios-table {
+.table {
   box-sizing: border-box;
   width: 100%;
-  font-family: var(--ios-font-family);
-  color: var(--ios-color-text);
-  background-color: var(--ios-color-background);
+  font-family: var(--ui-font-family);
+  color: var(--ui-color-text);
+  background-color: var(--ui-color-background);
 }
 
-.ios-table--plain {
+.table-plain {
   background-color: transparent;
 }
 
-.ios-table--inset {
-  padding: 0 var(--ios-space-lg);
+.table-inset {
+  padding: 0 var(--ui-space-lg);
 }
 
-.ios-table__section {
-  margin: 0 0 var(--ios-space-xl);
+.table-section {
+  margin: 0 0 var(--ui-space-xl);
 }
 
-.ios-table--plain .ios-table__section {
+.table-plain .table-section {
   margin: 0;
 }
 
-.ios-table__section-header {
+.table-section-header {
   margin: 0;
-  padding: var(--ios-space-sm) var(--ios-space-lg);
-  color: var(--ios-color-text-secondary);
-  font-size: var(--ios-font-size-sm);
-  font-weight: var(--ios-font-weight-regular);
+  padding: var(--ui-space-sm) var(--ui-space-lg);
+  color: var(--ui-color-text-secondary);
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-regular);
   text-transform: uppercase;
 }
 
-.ios-table__section-footer {
-  margin: var(--ios-space-sm) 0 0;
-  padding: 0 var(--ios-space-lg);
-  color: var(--ios-color-text-secondary);
-  font-size: var(--ios-font-size-sm);
+.table-section-footer {
+  margin: var(--ui-space-sm) 0 0;
+  padding: 0 var(--ui-space-lg);
+  color: var(--ui-color-text-secondary);
+  font-size: var(--ui-font-size-sm);
 }
 
-.ios-table__rows {
+.table-rows {
   margin: 0;
   padding: 0;
   list-style: none;
-  background-color: var(--ios-color-surface);
-  border-top: 1px solid var(--ios-color-separator);
-  border-bottom: 1px solid var(--ios-color-separator);
+  background-color: var(--ui-color-surface);
+  border-top: 1px solid var(--ui-color-separator);
+  border-bottom: 1px solid var(--ui-color-separator);
 }
 
-.ios-table--inset .ios-table__rows {
-  border: 1px solid var(--ios-color-separator);
-  border-radius: var(--ios-radius-lg);
+.table-inset .table-rows {
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-lg);
   overflow: hidden;
 }
 
-.ios-table__row + .ios-table__row {
-  margin-left: var(--ios-space-lg);
-  border-top: 1px solid var(--ios-color-separator);
+.table-row + .table-row {
+  margin-left: var(--ui-space-lg);
+  border-top: 1px solid var(--ui-color-separator);
 }
 
-.ios-table__cell {
+.table-cell {
   display: flex;
   align-items: center;
-  gap: var(--ios-space-md);
+  gap: var(--ui-space-md);
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--ios-size-cell-min-height);
+  min-height: var(--ui-size-cell-min-height);
   margin: 0;
-  padding: var(--ios-space-sm) var(--ios-space-lg);
+  padding: var(--ui-space-sm) var(--ui-space-lg);
   border: 0;
   background: transparent;
   color: inherit;
@@ -74,45 +74,45 @@
   text-align: left;
 }
 
-.ios-table__cell--button {
+.table-cell-button {
   cursor: pointer;
 }
 
-.ios-table__cell--button:hover:not(:disabled) {
-  background-color: var(--ios-color-fill);
+.table-cell-button:hover:not(:disabled) {
+  background-color: var(--ui-color-fill);
 }
 
-.ios-table__cell--button:active:not(:disabled) {
-  background-color: var(--ios-color-fill-strong);
+.table-cell-button:active:not(:disabled) {
+  background-color: var(--ui-color-fill-strong);
 }
 
-.ios-table__cell--button:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.table-cell-button:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-.ios-table__cell--button:disabled {
+.table-cell-button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.ios-table__icon {
+.table-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
 }
 
-.ios-table__icon--badge {
-  width: var(--ios-size-icon-badge);
-  height: var(--ios-size-icon-badge);
-  border-radius: var(--ios-radius-md);
-  color: var(--ios-color-on-tint);
-  font-size: var(--ios-font-size-sm);
-  font-weight: var(--ios-font-weight-semibold);
+.table-icon-badge {
+  width: var(--ui-size-icon-badge);
+  height: var(--ui-size-icon-badge);
+  border-radius: var(--ui-radius-md);
+  color: var(--ui-color-on-tint);
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-semibold);
 }
 
-.ios-table__text {
+.table-text {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -120,52 +120,52 @@
   gap: 2px;
 }
 
-.ios-table__title {
-  font-size: var(--ios-font-size-md);
+.table-title {
+  font-size: var(--ui-font-size-md);
   line-height: 1.25;
 }
 
-.ios-table__subtitle {
-  font-size: var(--ios-font-size-sm);
-  color: var(--ios-color-text-secondary);
+.table-subtitle {
+  font-size: var(--ui-font-size-sm);
+  color: var(--ui-color-text-secondary);
   line-height: 1.25;
 }
 
-.ios-table__trailing {
+.table-trailing {
   display: inline-flex;
   align-items: center;
-  gap: var(--ios-space-sm);
-  color: var(--ios-color-text-secondary);
-  font-size: var(--ios-font-size-md);
+  gap: var(--ui-space-sm);
+  color: var(--ui-color-text-secondary);
+  font-size: var(--ui-font-size-md);
 }
 
-.ios-table__badge {
+.table-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border-radius: var(--ios-radius-pill);
-  background-color: var(--ios-color-destructive);
-  color: var(--ios-color-on-tint);
-  font-size: var(--ios-font-size-xs);
-  font-weight: var(--ios-font-weight-semibold);
+  border-radius: var(--ui-radius-pill);
+  background-color: var(--ui-color-destructive);
+  color: var(--ui-color-on-tint);
+  font-size: var(--ui-font-size-xs);
+  font-weight: var(--ui-font-weight-semibold);
   line-height: 1;
 }
 
-.ios-table__detail {
+.table-detail {
   white-space: nowrap;
 }
 
-.ios-table__accessory {
+.table-accessory {
   width: 14px;
   height: 14px;
-  color: var(--ios-color-fill-strong);
+  color: var(--ui-color-fill-strong);
 }
 
-.ios-table__accessory--check {
+.table-accessory-check {
   width: 20px;
   height: 20px;
-  color: var(--ios-color-tint);
+  color: var(--ui-color-tint);
 }

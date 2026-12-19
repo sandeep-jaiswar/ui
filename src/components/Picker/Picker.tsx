@@ -19,7 +19,7 @@ export interface PickerProps<T extends string = string> extends Omit<
   defaultValue?: T
   onValueChange?: (value: T) => void
   disabled?: boolean
-  /** Accessible name for the picker listbox. */
+  /** * Accessible name for the picker listbox. */
   "aria-label": string
 }
 
@@ -27,7 +27,7 @@ function normalizeOption<T extends string>(opt: PickerOption<T>): PickerOptionOb
   return typeof opt === "string" ? { value: opt, label: opt } : opt
 }
 
-/** Wheel-style vertical selector with a hairline selection band and keyboard navigation. */
+/** * Wheel-style vertical selector with a hairline selection band and keyboard navigation. */
 export function Picker<T extends string = string>({
   options,
   value,
@@ -75,7 +75,7 @@ export function Picker<T extends string = string>({
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled || undefined}
       aria-activedescendant={activeIndex >= 0 ? `${baseId}-opt-${activeIndex}` : undefined}
-      className={cx("ios-picker", disabled && "ios-picker--disabled", className)}
+      className={cx("picker", disabled && "picker-disabled", className)}
       onKeyDown={handleKeyDown}
       {...rest}
     >
@@ -92,9 +92,9 @@ export function Picker<T extends string = string>({
             disabled={isOptionDisabled}
             aria-selected={isSelected}
             className={cx(
-              "ios-picker__option",
-              isSelected && "ios-picker__option--selected",
-              isOptionDisabled && "ios-picker__option--disabled",
+              "picker-option",
+              isSelected && "picker-option-selected",
+              isOptionDisabled && "picker-option-disabled",
             )}
             onClick={() => {
               if (!isOptionDisabled) setSelected(opt.value)

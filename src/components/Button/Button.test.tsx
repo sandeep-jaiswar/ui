@@ -17,10 +17,10 @@ describe("Button", () => {
       </Button>,
     )
     const button = screen.getByRole("button", { name: "Save" })
-    expect(button.className).toContain("ios-button--filled")
-    expect(button.className).toContain("ios-button--lg")
-    expect(button.className).toContain("ios-button--pill")
-    expect(button.className).toContain("ios-button--full")
+    expect(button.className).toContain("button-filled")
+    expect(button.className).toContain("button-lg")
+    expect(button.className).toContain("button-pill")
+    expect(button.className).toContain("button-full")
   })
 
   it("disables and marks aria-busy when loading", () => {

@@ -1,4 +1,4 @@
-/**
+/** *
  * Post-build steps, run after tsup:
  *   0. prepend "use client" to the JS entries. tsup drops module directives when
  *      bundling, and the Next.js App Router needs it for hooks and portals.
@@ -21,7 +21,7 @@ const outDir = path.join(root, "dist")
 const outFile = path.join(outDir, "styles.css")
 
 async function loadThemeModule() {
-  const tempDir = await mkdtemp(path.join(tmpdir(), "ios-theme-"))
+  const tempDir = await mkdtemp(path.join(tmpdir(), "theme-provider-"))
   const outfile = path.join(tempDir, "theme.mjs")
   try {
     await build({
@@ -38,7 +38,7 @@ async function loadThemeModule() {
   }
 }
 
-/** Walks a directory and returns every .css file path, sorted for deterministic output. */
+/** * Walks a directory and returns every .css file path, sorted for deterministic output. */
 async function collectCss(dir) {
   const entries = await readdir(dir, { withFileTypes: true })
   const files = []
@@ -50,7 +50,7 @@ async function collectCss(dir) {
   return files.sort()
 }
 
-function renderTokens(variables, selector = ":root,\n.ios-theme") {
+function renderTokens(variables, selector = ":root,\n.theme-provider") {
   const lines = Object.entries(variables).map(([name, value]) => `  ${name}: ${value};`)
   return `${selector} {\n${lines.join("\n")}\n}\n`
 }
@@ -67,17 +67,20 @@ async function main() {
 
   const { defaultTheme, darkTheme, themeToCssVariables } = await loadThemeModule()
   const tokens = [
-    renderTokens(themeToCssVariables(defaultTheme), ":root,\n.ios-theme"),
-    renderTokens(themeToCssVariables(darkTheme), '[data-color-scheme="dark"],\n.ios-theme[data-color-scheme="dark"]'),
+    renderTokens(themeToCssVariables(defaultTheme), ":root,\n.theme-provider"),
+    renderTokens(
+      themeToCssVariables(darkTheme),
+      '[data-color-scheme="dark"],\n.theme-provider[data-color-scheme="dark"]',
+    ),
   ].join("\n")
 
   const base = await readFile(path.join(srcDir, "styles/base.css"), "utf8")
   const componentFiles = await collectCss(path.join(srcDir, "components"))
   const components = await Promise.all(
-    componentFiles.map(async (file) => `/* ${path.relative(srcDir, file)} */\n${await readFile(file, "utf8")}`),
+    componentFiles.map(async (file) => `/* * ${path.relative(srcDir, file)} */\n${await readFile(file, "utf8")}`),
   )
 
-  const banner = "/* @sandeep-jaiswar/ui styles. Override tokens with CSS variables or the ThemeProvider. */\n"
+  const banner = "/* * @sandeep-jaiswar/ui styles. Override tokens with CSS variables or the ThemeProvider. */\n"
   await writeFile(outFile, [banner, tokens, base, ...components].join("\n"))
   process.stdout.write(`Wrote ${path.relative(root, outFile)} (${componentFiles.length} component stylesheets)\n`)
 }

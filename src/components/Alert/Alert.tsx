@@ -17,14 +17,14 @@ export interface AlertProps {
   title: string
   message?: ReactNode
   actions: ReadonlyArray<AlertAction>
-  /** Called when the alert should close: after an action, on Escape, or on backdrop tap. */
+  /** * Called when the alert should close: after an action, on Escape, or on backdrop tap. */
   onDismiss: () => void
-  /** Allow Escape and backdrop taps to dismiss. Defaults to true. */
+  /** * Allow Escape and backdrop taps to dismiss. Defaults to true. */
   dismissible?: boolean
   className?: string
 }
 
-/**
+/** *
  * Modal alert with a title, message and up to a few actions.
  * Renders into `document.body`, moves focus to the first action, keeps Tab inside the dialog,
  * makes the rest of the page inert and locks body scroll while open, and restores focus on close.
@@ -51,7 +51,7 @@ export function Alert({ open, title, message, actions, onDismiss, dismissible = 
       ref={overlayRef}
       role="presentation"
       data-color-scheme={colorScheme}
-      className="ios-alert-overlay ios-theme"
+      className="alert-overlay theme-provider"
       style={variables}
       onKeyDown={trapTab}
       onMouseDown={(event) => {
@@ -64,24 +64,24 @@ export function Alert({ open, title, message, actions, onDismiss, dismissible = 
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={message ? messageId : undefined}
-        className={cx("ios-alert", className)}
+        className={cx("alert", className)}
       >
-        <div className="ios-alert__body">
-          <h2 id={titleId} className="ios-alert__title">
+        <div className="alert-body">
+          <h2 id={titleId} className="alert-title">
             {title}
           </h2>
           {message ? (
-            <div id={messageId} className="ios-alert__message">
+            <div id={messageId} className="alert-message">
               {message}
             </div>
           ) : null}
         </div>
-        <div className={cx("ios-alert__actions", actions.length > 2 && "ios-alert__actions--stacked")}>
+        <div className={cx("alert-actions", actions.length > 2 && "alert-actions-stacked")}>
           {actions.map((action) => (
             <button
               key={action.label}
               type="button"
-              className={cx("ios-alert__action", `ios-alert__action--${action.style ?? "default"}`)}
+              className={cx("alert-action", `alert-action-${action.style ?? "default"}`)}
               onClick={() => handlePress(action)}
             >
               {action.label}

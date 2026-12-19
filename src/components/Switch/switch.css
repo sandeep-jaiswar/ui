@@ -1,45 +1,45 @@
-.ios-switch {
+.switch {
   position: relative;
   display: inline-block;
   flex: 0 0 auto;
   box-sizing: border-box;
-  width: var(--ios-size-switch-width);
-  height: var(--ios-size-switch-height);
+  width: var(--ui-size-switch-width);
+  height: var(--ui-size-switch-height);
   padding: 0;
   border: 0;
-  border-radius: var(--ios-radius-pill);
-  background-color: var(--ios-color-fill-strong);
+  border-radius: var(--ui-radius-pill);
+  background-color: var(--ui-color-fill-strong);
   cursor: pointer;
-  transition: background-color var(--ios-motion-duration-base) var(--ios-motion-easing);
+  transition: background-color var(--ui-motion-duration-base) var(--ui-motion-easing);
   -webkit-tap-highlight-color: transparent;
 }
 
-.ios-switch[data-state="on"] {
-  background-color: var(--ios-color-success);
+.switch[data-state="on"] {
+  background-color: var(--ui-color-success);
 }
 
-.ios-switch:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.switch:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: 2px;
 }
 
-.ios-switch:disabled {
+.switch:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.ios-switch__thumb {
+.switch-thumb {
   position: absolute;
   top: 2px;
   left: 2px;
   width: 27px;
   height: 27px;
   border-radius: 50%;
-  background-color: var(--ios-color-surface);
-  box-shadow: var(--ios-shadow-sm);
-  transition: transform var(--ios-motion-duration-base) var(--ios-motion-easing);
+  background-color: var(--ui-color-surface);
+  box-shadow: var(--ui-shadow-sm);
+  transition: transform var(--ui-motion-duration-base) var(--ui-motion-easing);
 }
 
-.ios-switch[data-state="on"] .ios-switch__thumb {
+.switch[data-state="on"] .switch-thumb {
   transform: translateX(20px);
 }

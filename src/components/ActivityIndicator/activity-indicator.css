@@ -1,42 +1,42 @@
-.ios-spinner {
-  --ios-spinner-size: 20px;
-  --ios-spinner-color: var(--ios-color-text-secondary);
+.spinner {
+  --ui-spinner-size: 20px;
+  --ui-spinner-color: var(--ui-color-text-secondary);
   position: relative;
   display: inline-block;
-  width: var(--ios-spinner-size);
-  height: var(--ios-spinner-size);
-  color: var(--ios-spinner-color);
+  width: var(--ui-spinner-size);
+  height: var(--ui-spinner-size);
+  color: var(--ui-spinner-color);
 }
 
-.ios-spinner--sm {
-  --ios-spinner-size: 14px;
+.spinner-sm {
+  --ui-spinner-size: 14px;
 }
 
-.ios-spinner--lg {
-  --ios-spinner-size: 32px;
+.spinner-lg {
+  --ui-spinner-size: 32px;
 }
 
-.ios-spinner--tint {
-  --ios-spinner-color: var(--ios-color-tint);
+.spinner-tint {
+  --ui-spinner-color: var(--ui-color-tint);
 }
 
-.ios-spinner--white {
-  --ios-spinner-color: var(--ios-color-on-tint);
+.spinner-white {
+  --ui-spinner-color: var(--ui-color-on-tint);
 }
 
-.ios-spinner__bar {
+.spinner-bar {
   position: absolute;
   top: 0;
   left: calc(50% - 1.5px);
   width: 3px;
   height: 28%;
-  border-radius: var(--ios-radius-pill);
+  border-radius: var(--ui-radius-pill);
   background-color: currentColor;
-  transform-origin: 50% calc(var(--ios-spinner-size) / 2);
-  animation: ios-spinner-fade 1s linear infinite;
+  transform-origin: 50% calc(var(--ui-spinner-size) / 2);
+  animation: spinner-fade 1s linear infinite;
 }
 
-@keyframes ios-spinner-fade {
+@keyframes spinner-fade {
   0% {
     opacity: 1;
   }
@@ -46,7 +46,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ios-spinner__bar {
+  .spinner-bar {
     animation-duration: 3s;
   }
 }

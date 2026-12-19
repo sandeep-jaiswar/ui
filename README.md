@@ -1,6 +1,6 @@
 # @sandeep-jaiswar/ui
 
-A zero-runtime-dependency React design system that reproduces the **iOS 8 / iPhone 6 UIKit look** for the web. It is themeable through CSS custom properties, works with any React app and with Next.js, and ships as plain ES modules plus one stylesheet.
+A zero-runtime-dependency React design system for building polished, responsive interfaces on the web. It is themeable through CSS custom properties, works with any React app and with Next.js, and ships as plain ES modules plus one stylesheet.
 
 - **Zero runtime dependencies.** React and React DOM are peers. No icon packs, no CSS-in-JS runtime, no Tailwind.
 - **Configurable.** Every visual value is a design token. Override them globally, per subtree, or with a stylesheet.
@@ -8,7 +8,7 @@ A zero-runtime-dependency React design system that reproduces the **iOS 8 / iPho
 - **Accessible.** Native elements, ARIA roles where needed, keyboard support, focus management, reduced-motion support.
 - **Next.js ready.** The bundle is marked `"use client"` for the App Router.
 
-> **Scope note.** The default tokens follow the publicly documented iOS 8 system palette (tint `#007aff`, grouped background `#efeff4`, system font stack, 44 pt touch targets, and so on). This library is not affiliated with Apple, and it does not copy any Apple or Sketch asset. Pixel-level measurements are approximations; adjust the tokens to match a specific reference kit.
+> **Scope note.** The default tokens provide a compact mobile-oriented palette (tint `#007aff`, grouped background `#efeff4`, system font stack, 44 px touch targets, and so on). Pixel-level measurements are approximations; adjust the tokens to match a specific reference kit.
 
 ## Installation
 
@@ -48,7 +48,7 @@ export function SettingsScreen() {
 ## Next.js (App Router)
 
 ```tsx
-// app/layout.tsx
+// * app/layout.tsx
 import "@sandeep-jaiswar/ui/styles.css"
 import { ThemeProvider } from "@sandeep-jaiswar/ui"
 
@@ -67,14 +67,14 @@ Components are client components. Import them from a client module, or rely on t
 
 ## Theming
 
-Tokens live in `src/core/theme.ts`. They are emitted as CSS variables with the `--ios-` prefix, flattened and kebab-cased:
+Tokens live in `src/core/theme.ts`. They are emitted as CSS variables with the `--ui-` prefix, flattened and kebab-cased:
 
-| Token path    | CSS variable         |
-| ------------- | -------------------- |
-| `color.tint`  | `--ios-color-tint`   |
-| `font.family` | `--ios-font-family`  |
-| `size.navBar` | `--ios-size-nav-bar` |
-| `radius.md`   | `--ios-radius-md`    |
+| Token path    | CSS variable        |
+| ------------- | ------------------- |
+| `color.tint`  | `--ui-color-tint`   |
+| `font.family` | `--ui-font-family`  |
+| `size.navBar` | `--ui-size-nav-bar` |
+| `radius.md`   | `--ui-radius-md`    |
 
 You can theme the library in three ways.
 
@@ -89,15 +89,15 @@ You can theme the library in three ways.
 </ThemeProvider>
 ```
 
-Providers nest, and accept `colorScheme="dark"` or `preset="iosClassic"` (`"light"` | `"dark"` | `"iosClassic"`).
+Providers nest, and accept `colorScheme="dark"` or `preset="classic"` (`"light"` | `"dark"` | `"classic"`).
 
 **2. CSS variables, with no JavaScript**
 
 ```css
 .dark-section {
-  --ios-color-background: #000000;
-  --ios-color-surface: #1c1c1e;
-  --ios-color-text: #ffffff;
+  --ui-color-background: #000000;
+  --ui-color-surface: #1c1c1e;
+  --ui-color-text: #ffffff;
 }
 ```
 
@@ -107,7 +107,7 @@ Providers nest, and accept `colorScheme="dark"` or `preset="iosClassic"` (`"ligh
 import { createTheme, themeToCssVariables } from "@sandeep-jaiswar/ui"
 
 const brand = createTheme({ color: { tint: "#5856d6" } })
-const cssVariables = themeToCssVariables(brand) // apply to any element, for example with a custom renderer
+const cssVariables = themeToCssVariables(brand) // * apply to any element, for example with a custom renderer
 ```
 
 ## Components
@@ -152,11 +152,11 @@ Each component's props are documented in its TypeScript signature, and the JSDoc
 
 ```bash
 npm install
-npm test            # unit tests (Vitest + Testing Library, jsdom)
+npm test            # * unit tests (Vitest + Testing Library, jsdom)
 npm run typecheck
 npm run lint
 npm run format:check
-npm run build       # dist/index.{js,cjs,d.ts} and dist/styles.css
+npm run build       # * dist/index.{js,cjs,d.ts} and dist/styles.css
 ```
 
 Project layout:

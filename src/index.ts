@@ -1,4 +1,4 @@
-/**
+/** *
  * @sandeep-jaiswar/ui
  *
  * Import the stylesheet once in your app root, then use the components:

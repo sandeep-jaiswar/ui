@@ -1,90 +1,90 @@
-.ios-alert-overlay {
+.alert-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--ios-space-xl);
-  background-color: var(--ios-color-overlay);
-  font-family: var(--ios-font-family);
-  animation: ios-fade-in var(--ios-motion-duration-base) var(--ios-motion-easing);
+  padding: var(--ui-space-xl);
+  background-color: var(--ui-color-overlay);
+  font-family: var(--ui-font-family);
+  animation: fade-in var(--ui-motion-duration-base) var(--ui-motion-easing);
 }
 
-.ios-alert {
+.alert {
   box-sizing: border-box;
   width: 270px;
   max-width: 100%;
   overflow: hidden;
-  border-radius: var(--ios-radius-xl);
-  border: 1px solid var(--ios-color-separator);
-  background-color: var(--ios-color-surface);
-  box-shadow: var(--ios-shadow-md);
+  border-radius: var(--ui-radius-xl);
+  border: 1px solid var(--ui-color-separator);
+  background-color: var(--ui-color-surface);
+  box-shadow: var(--ui-shadow-md);
   text-align: center;
-  color: var(--ios-color-text);
-  animation: ios-alert-in var(--ios-motion-duration-base) var(--ios-motion-easing);
+  color: var(--ui-color-text);
+  animation: alert-in var(--ui-motion-duration-base) var(--ui-motion-easing);
 }
 
-.ios-alert__body {
-  padding: var(--ios-space-lg) var(--ios-space-lg) var(--ios-space-xl);
+.alert-body {
+  padding: var(--ui-space-lg) var(--ui-space-lg) var(--ui-space-xl);
 }
 
-.ios-alert__title {
-  margin: 0 0 var(--ios-space-xs);
-  font-size: var(--ios-font-size-lg);
-  font-weight: var(--ios-font-weight-semibold);
+.alert-title {
+  margin: 0 0 var(--ui-space-xs);
+  font-size: var(--ui-font-size-lg);
+  font-weight: var(--ui-font-weight-semibold);
   line-height: 1.25;
 }
 
-.ios-alert__message {
-  font-size: var(--ios-font-size-sm);
+.alert-message {
+  font-size: var(--ui-font-size-sm);
   line-height: 1.35;
 }
 
-.ios-alert__actions {
+.alert-actions {
   display: flex;
-  border-top: 1px solid var(--ios-color-separator);
+  border-top: 1px solid var(--ui-color-separator);
 }
 
-.ios-alert__actions--stacked {
+.alert-actions-stacked {
   flex-direction: column;
 }
 
-.ios-alert__action {
+.alert-action {
   appearance: none;
   flex: 1 1 0;
   min-height: 44px;
-  padding: 0 var(--ios-space-sm);
+  padding: 0 var(--ui-space-sm);
   border: 0;
   background: transparent;
-  color: var(--ios-color-tint);
+  color: var(--ui-color-tint);
   font: inherit;
-  font-size: var(--ios-font-size-md);
+  font-size: var(--ui-font-size-md);
   cursor: pointer;
 }
 
-.ios-alert__actions:not(.ios-alert__actions--stacked) .ios-alert__action + .ios-alert__action {
-  border-left: 1px solid var(--ios-color-separator);
+.alert-actions:not(.alert-actions-stacked) .alert-action + .alert-action {
+  border-left: 1px solid var(--ui-color-separator);
 }
 
-.ios-alert__actions--stacked .ios-alert__action + .ios-alert__action {
-  border-top: 1px solid var(--ios-color-separator);
+.alert-actions-stacked .alert-action + .alert-action {
+  border-top: 1px solid var(--ui-color-separator);
 }
 
-.ios-alert__action--cancel {
-  font-weight: var(--ios-font-weight-semibold);
+.alert-action-cancel {
+  font-weight: var(--ui-font-weight-semibold);
 }
 
-.ios-alert__action--destructive {
-  color: var(--ios-color-destructive);
+.alert-action-destructive {
+  color: var(--ui-color-destructive);
 }
 
-.ios-alert__action:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.alert-action:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-@keyframes ios-fade-in {
+@keyframes fade-in {
   from {
     opacity: 0;
   }
@@ -93,7 +93,7 @@
   }
 }
 
-@keyframes ios-alert-in {
+@keyframes alert-in {
   from {
     transform: scale(1.15);
     opacity: 0;
@@ -105,8 +105,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ios-alert-overlay,
-  .ios-alert {
+  .alert-overlay,
+  .alert {
     animation: none;
   }
 }

@@ -21,6 +21,6 @@ describe("Slider", () => {
   it("writes the progress percentage as a CSS variable", () => {
     render(<Slider aria-label="Progress" min={0} max={200} value={50} onValueChange={() => {}} />)
     const input = screen.getByRole("slider", { name: "Progress" })
-    expect(input.getAttribute("style")).toContain("--ios-slider-progress: 25%")
+    expect(input.getAttribute("style")).toContain("--ui-slider-progress: 25%")
   })
 })

@@ -13,6 +13,6 @@ describe("ProgressView", () => {
     render(<ProgressView aria-label="Loading" />)
     const bar = screen.getByRole("progressbar", { name: "Loading" })
     expect(bar.getAttribute("aria-valuenow")).toBeNull()
-    expect(bar.className).toContain("ios-progress--indeterminate")
+    expect(bar.className).toContain("progress-indeterminate")
   })
 })

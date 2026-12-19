@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping build this library. The goal is a faithful, lightweight, accessible iOS 8-style design system with no runtime dependencies. Please keep that goal in mind when proposing changes.
+Thanks for helping build this library. The goal is a faithful, lightweight, accessible responsive design system with no runtime dependencies. Please keep that goal in mind when proposing changes.
 
 ## Ground rules
 
@@ -28,7 +28,7 @@ Each component lives in its own folder under `src/components/`:
 ```
 src/components/Chip/
   Chip.tsx         component, typed props, forwardRef when it renders a DOM element
-  chip.css         styles, using only --ios-* variables
+  chip.css         styles, using only --ui-* variables
   Chip.test.tsx    behaviour tests (roles, state, callbacks, keyboard)
 ```
 

@@ -10,6 +10,6 @@ describe("ActivityIndicator", () => {
 
   it("accepts a custom label", () => {
     render(<ActivityIndicator label="Syncing contacts" size="lg" />)
-    expect(screen.getByRole("status", { name: "Syncing contacts" }).className).toContain("ios-spinner--lg")
+    expect(screen.getByRole("status", { name: "Syncing contacts" }).className).toContain("spinner-lg")
   })
 })

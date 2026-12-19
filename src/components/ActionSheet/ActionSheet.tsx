@@ -18,18 +18,18 @@ export interface ActionSheetProps {
   title?: ReactNode
   message?: ReactNode
   actions: ReadonlyArray<ActionSheetAction>
-  /** Label for the separated bottom cancel button. Defaults to `"Cancel"`. */
+  /** * Label for the separated bottom cancel button. Defaults to `"Cancel"`. */
   cancelLabel?: string
-  /** Called when the sheet closes via action, Cancel, Escape or backdrop tap. */
+  /** * Called when the sheet closes via action, Cancel, Escape or backdrop tap. */
   onDismiss: () => void
-  /** Allow Escape and backdrop taps to dismiss. Defaults to true. */
+  /** * Allow Escape and backdrop taps to dismiss. Defaults to true. */
   dismissible?: boolean
-  /** Render via portal into `document.body`. Defaults to true. */
+  /** * Render via portal into `document.body`. Defaults to true. */
   portal?: boolean
   className?: string
 }
 
-/** Bottom action sheet with grouped choices and a separated cancel button. */
+/** * Bottom action sheet with grouped choices and a separated cancel button. */
 export function ActionSheet({
   open,
   title,
@@ -66,18 +66,18 @@ export function ActionSheet({
       aria-labelledby={title ? titleId : undefined}
       aria-label={!title ? "Action Sheet" : undefined}
       aria-describedby={message ? messageId : undefined}
-      className={cx("ios-action-sheet", className)}
+      className={cx("action-sheet", className)}
     >
-      <div className="ios-action-sheet__group">
+      <div className="action-sheet-group">
         {title || message ? (
-          <div className="ios-action-sheet__header">
+          <div className="action-sheet-header">
             {title ? (
-              <div id={titleId} className="ios-action-sheet__title">
+              <div id={titleId} className="action-sheet-title">
                 {title}
               </div>
             ) : null}
             {message ? (
-              <div id={messageId} className="ios-action-sheet__message">
+              <div id={messageId} className="action-sheet-message">
                 {message}
               </div>
             ) : null}
@@ -88,15 +88,15 @@ export function ActionSheet({
             key={action.label}
             type="button"
             disabled={action.disabled}
-            className={cx("ios-action-sheet__btn", `ios-action-sheet__btn--${action.style ?? "default"}`)}
+            className={cx("action-sheet-btn", `action-sheet-btn-${action.style ?? "default"}`)}
             onClick={() => handleAction(action)}
           >
             {action.label}
           </button>
         ))}
       </div>
-      <div className="ios-action-sheet__group">
-        <button type="button" className="ios-action-sheet__btn ios-action-sheet__btn--cancel" onClick={onDismiss}>
+      <div className="action-sheet-group">
+        <button type="button" className="action-sheet-btn action-sheet-btn-cancel" onClick={onDismiss}>
           {cancelLabel}
         </button>
       </div>
@@ -111,7 +111,7 @@ export function ActionSheet({
       ref={overlayRef}
       role="presentation"
       data-color-scheme={colorScheme}
-      className="ios-action-sheet-overlay ios-theme"
+      className="action-sheet-overlay theme-provider"
       style={variables}
       onKeyDown={trapTab}
       onMouseDown={(event) => {

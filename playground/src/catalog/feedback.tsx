@@ -21,19 +21,19 @@ function AlertInteractiveDemo({ title, message }: { title: string; message: stri
       <div
         style={{
           width: 270,
-          background: "var(--ios-color-surface)",
-          border: "1px solid var(--ios-color-separator)",
-          borderRadius: "var(--ios-radius-xl)",
+          background: "var(--ui-color-surface)",
+          border: "1px solid var(--ui-color-separator)",
+          borderRadius: "var(--ui-radius-xl)",
           overflow: "hidden",
           textAlign: "center",
-          boxShadow: "var(--ios-shadow-md)",
+          boxShadow: "var(--ui-shadow-md)",
         }}
       >
         <div style={{ padding: "18px 16px 14px" }}>
           <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 4 }}>{title}</div>
-          <div style={{ fontSize: 13, color: "var(--ios-color-text-secondary)" }}>{message}</div>
+          <div style={{ fontSize: 13, color: "var(--ui-color-text-secondary)" }}>{message}</div>
         </div>
-        <div style={{ display: "flex", borderTop: "1px solid var(--ios-color-separator)" }}>
+        <div style={{ display: "flex", borderTop: "1px solid var(--ui-color-separator)" }}>
           <button
             type="button"
             style={{
@@ -41,7 +41,7 @@ function AlertInteractiveDemo({ title, message }: { title: string; message: stri
               height: 42,
               border: 0,
               background: "transparent",
-              color: "var(--ios-color-tint)",
+              color: "var(--ui-color-tint)",
               fontWeight: 600,
               cursor: "pointer",
             }}
@@ -55,9 +55,9 @@ function AlertInteractiveDemo({ title, message }: { title: string; message: stri
               flex: 1,
               height: 42,
               border: 0,
-              borderLeft: "1px solid var(--ios-color-separator)",
+              borderLeft: "1px solid var(--ui-color-separator)",
               background: "transparent",
-              color: "var(--ios-color-destructive)",
+              color: "var(--ui-color-destructive)",
               cursor: "pointer",
             }}
             onClick={() => setOpen(true)}
@@ -101,7 +101,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     renderOverview: () => (
       <div
         style={{
-          border: "1px solid var(--ios-color-separator)",
+          border: "1px solid var(--ui-color-separator)",
           borderRadius: 10,
           padding: 10,
           textAlign: "center",
@@ -109,8 +109,8 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
         }}
       >
         <strong>Delete Photo?</strong>
-        <div style={{ color: "var(--ios-color-tint)", marginTop: 6 }}>
-          Cancel · <span style={{ color: "var(--ios-color-destructive)" }}>Delete</span>
+        <div style={{ color: "var(--ui-color-tint)", marginTop: 6 }}>
+          Cancel · <span style={{ color: "var(--ui-color-destructive)" }}>Delete</span>
         </div>
       </div>
     ),
@@ -118,7 +118,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
       {
         label: "2-Action Modal",
         render: () => (
-          <span style={{ fontSize: 13, color: "var(--ios-color-text-secondary)" }}>
+          <span style={{ fontSize: 13, color: "var(--ui-color-text-secondary)" }}>
             Cancel + Destructive (portal + focus trap)
           </span>
         ),
@@ -129,7 +129,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "shadow.md",
-        cssVar: "--ios-shadow-md",
+        cssVar: "--ui-shadow-md",
         defaultValue: "0 8px 24px rgba(16,19,27,0.18)",
         role: "Modal elevation",
       },
@@ -161,7 +161,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
       p.indeterminate
         ? `<ProgressView aria-label="Progress" />`
         : `<ProgressView value={${(Number(p.value) / 100).toFixed(2)}} aria-label="Progress" />`,
-    tokens: [{ token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "Progress bar fill" }],
+    tokens: [{ token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "Progress bar fill" }],
   },
   {
     id: "ActivityIndicator",
@@ -183,13 +183,13 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
           color={p.color as "gray" | "tint" | "white"}
           label={String(p.label)}
         />
-        <span style={{ fontSize: 14, color: "var(--ios-color-text-secondary)" }}>{String(p.label)}</span>
+        <span style={{ fontSize: 14, color: "var(--ui-color-text-secondary)" }}>{String(p.label)}</span>
       </div>
     ),
     renderOverview: () => (
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <ActivityIndicator color="tint" />
-        <span style={{ fontSize: 13, color: "var(--ios-color-text-secondary)" }}>Loading…</span>
+        <span style={{ fontSize: 13, color: "var(--ui-color-text-secondary)" }}>Loading…</span>
       </div>
     ),
     variants: [
@@ -200,7 +200,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.textSecondary",
-        cssVar: "--ios-color-text-secondary",
+        cssVar: "--ui-color-text-secondary",
         defaultValue: "#414755",
         role: "Default spinner",
       },
@@ -231,7 +231,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.textSecondary",
-        cssVar: "--ios-color-text-secondary",
+        cssVar: "--ui-color-text-secondary",
         defaultValue: "#414755",
         role: "Active dot",
       },
@@ -260,7 +260,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
       />
     ),
     renderOverview: () => (
-      <span style={{ fontSize: 12.5, color: "var(--ios-color-text-secondary)" }}>Take Photo · Choose · Cancel</span>
+      <span style={{ fontSize: 12.5, color: "var(--ui-color-text-secondary)" }}>Take Photo · Choose · Cancel</span>
     ),
     variants: [
       {
@@ -281,7 +281,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.overlay",
-        cssVar: "--ios-color-overlay",
+        cssVar: "--ui-color-overlay",
         defaultValue: "rgba(16,19,27,0.45)",
         role: "Backdrop scrim",
       },
@@ -301,26 +301,26 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     ],
     renderPreview: (p) => (
       <ModalSheet open portal={false} title={String(p.title)} size={p.size as "sm" | "md" | "lg"} onDismiss={() => {}}>
-        <div style={{ fontSize: 13, color: "var(--ios-color-text-secondary)" }}>
+        <div style={{ fontSize: 13, color: "var(--ui-color-text-secondary)" }}>
           Modal sheet body content with configurable header and footer slots.
         </div>
       </ModalSheet>
     ),
     renderOverview: () => (
-      <span style={{ fontSize: 12.5, color: "var(--ios-color-text-secondary)" }}>Cancel · New Event · Done</span>
+      <span style={{ fontSize: 12.5, color: "var(--ui-color-text-secondary)" }}>Cancel · New Event · Done</span>
     ),
     variants: [
       {
         label: "Page Sheet",
         render: () => (
           <ModalSheet open portal={false} title="Edit Profile" size="sm" onDismiss={() => {}}>
-            <span style={{ fontSize: 13, color: "var(--ios-color-text-secondary)" }}>Sheet body</span>
+            <span style={{ fontSize: 13, color: "var(--ui-color-text-secondary)" }}>Sheet body</span>
           </ModalSheet>
         ),
       },
     ],
     code: (p) => `<ModalSheet open={open} title="${p.title}" size="${p.size}" onDismiss={close}>\n  ...\n</ModalSheet>`,
-    tokens: [{ token: "radius.lg", cssVar: "--ios-radius-lg", defaultValue: "10px", role: "Sheet corner radius" }],
+    tokens: [{ token: "radius.lg", cssVar: "--ui-radius-lg", defaultValue: "10px", role: "Sheet corner radius" }],
   },
   {
     id: "NotificationBanner",
@@ -362,7 +362,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.bannerBackground",
-        cssVar: "--ios-color-banner-background",
+        cssVar: "--ui-color-banner-background",
         defaultValue: "#181C23",
         role: "Dark banner fill",
       },
@@ -390,7 +390,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.hudBackground",
-        cssVar: "--ios-color-hud-background",
+        cssVar: "--ui-color-hud-background",
         defaultValue: "rgba(24,28,35,0.9)",
         role: "HUD fill",
       },
@@ -416,7 +416,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
       />
     ),
     renderOverview: () => (
-      <span style={{ fontSize: 12.5, color: "var(--ios-color-text-secondary)" }}>Duplicate ⌘D · Delete ⌫</span>
+      <span style={{ fontSize: 12.5, color: "var(--ui-color-text-secondary)" }}>Duplicate ⌘D · Delete ⌫</span>
     ),
     variants: [
       {
@@ -437,7 +437,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "shadow.md",
-        cssVar: "--ios-shadow-md",
+        cssVar: "--ui-shadow-md",
         defaultValue: "0 8px 24px rgba(16,19,27,0.18)",
         role: "Popover shadow",
       },
@@ -503,6 +503,6 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
     ],
     code: (p) =>
       `<EmptyState\n  title="${p.title}"\n  description="${p.description}"${p.compact ? "\n  compact" : ""}\n  action={<Button variant="filled">Create Preset</Button>}\n/>`,
-    tokens: [{ token: "space.lg", cssVar: "--ios-space-lg", defaultValue: "16px", role: "Content spacing" }],
+    tokens: [{ token: "space.lg", cssVar: "--ui-space-lg", defaultValue: "16px", role: "Content spacing" }],
   },
 ]

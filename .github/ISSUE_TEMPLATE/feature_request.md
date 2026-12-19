@@ -11,11 +11,11 @@ What are you trying to build, and what gets in the way?
 **Proposed API**
 
 ```tsx
-// example usage
+// * example usage
 ```
 
-**iOS reference**
+**Visual reference**
 
-Which iOS 8 pattern or screen does this match? Screenshots help.
+Which existing pattern or screen does this match? Screenshots help.
 
 **Alternatives considered**

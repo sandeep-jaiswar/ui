@@ -1,48 +1,48 @@
-.ios-stepper {
+.stepper {
   display: inline-flex;
   align-items: stretch;
   height: 29px;
-  border: 1px solid var(--ios-color-fill-strong);
-  border-radius: var(--ios-radius-md);
+  border: 1px solid var(--ui-color-fill-strong);
+  border-radius: var(--ui-radius-md);
   overflow: hidden;
-  background-color: var(--ios-color-surface);
-  font-family: var(--ios-font-family);
+  background-color: var(--ui-color-surface);
+  font-family: var(--ui-font-family);
 }
 
-.ios-stepper__button {
+.stepper-button {
   appearance: none;
   min-width: 48px;
   padding: 0;
   border: 0;
-  background-color: var(--ios-color-fill);
-  color: var(--ios-color-tint);
+  background-color: var(--ui-color-fill);
+  color: var(--ui-color-tint);
   font: inherit;
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
 }
 
-.ios-stepper__button + .ios-stepper__button,
-.ios-stepper__value + .ios-stepper__button {
-  border-left: 1px solid var(--ios-color-fill-strong);
+.stepper-button + .stepper-button,
+.stepper-value + .stepper-button {
+  border-left: 1px solid var(--ui-color-fill-strong);
 }
 
-.ios-stepper__button:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.stepper-button:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-.ios-stepper__button:disabled {
-  color: var(--ios-color-text-placeholder);
+.stepper-button:disabled {
+  color: var(--ui-color-text-placeholder);
   cursor: default;
 }
 
-.ios-stepper__value {
+.stepper-value {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
-  padding: 0 var(--ios-space-sm);
-  font-size: var(--ios-font-size-md);
+  padding: 0 var(--ui-space-sm);
+  font-size: var(--ui-font-size-md);
   font-variant-numeric: tabular-nums;
 }

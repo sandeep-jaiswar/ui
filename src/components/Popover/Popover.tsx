@@ -24,14 +24,14 @@ export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, "onCh
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Trigger element; clicking toggles the popover. Omit when rendering the menu statically. */
+  /** * Trigger element; clicking toggles the popover. Omit when rendering the menu statically. */
   trigger?: ReactNode
   items?: ReadonlyArray<PopoverItem>
   placement?: PopoverPlacement
   children?: ReactNode
 }
 
-/** Floating context menu with hairline dividers, keyboard navigation and optional shortcuts. */
+/** * Floating context menu with hairline dividers, keyboard navigation and optional shortcuts. */
 export function Popover({
   open,
   defaultOpen = false,
@@ -79,10 +79,10 @@ export function Popover({
   }
 
   return (
-    <div ref={containerRef} className={cx("ios-popover-anchor", className)} {...rest}>
+    <div ref={containerRef} className={cx("popover-anchor", className)} {...rest}>
       {trigger ? (
         <span
-          className="ios-popover-trigger"
+          className="popover-trigger"
           role="button"
           tabIndex={0}
           aria-expanded={isOpen}
@@ -106,12 +106,12 @@ export function Popover({
           role={items ? "menu" : "dialog"}
           tabIndex={-1}
           onKeyDown={handleMenuKeyDown}
-          className={cx("ios-popover", Boolean(trigger) && `ios-popover--floating ios-popover--${placement}`)}
+          className={cx("popover", Boolean(trigger) && `popover-floating popover-${placement}`)}
         >
           {items ? (
-            <ul className="ios-popover__list">
+            <ul className="popover-list">
               {items.map((item, index) => (
-                <li key={item.label} className="ios-popover__row" role="none">
+                <li key={item.label} className="popover-row" role="none">
                   <button
                     ref={(node) => {
                       itemRefs.current[index] = node
@@ -119,23 +119,23 @@ export function Popover({
                     type="button"
                     role="menuitem"
                     disabled={item.disabled}
-                    className={cx("ios-popover__item", item.destructive && "ios-popover__item--destructive")}
+                    className={cx("popover-item", item.destructive && "popover-item-destructive")}
                     onClick={() => {
                       item.onSelect?.()
                       if (trigger) setIsOpen(false)
                     }}
                   >
-                    <span className="ios-popover__item-main">
-                      {item.icon ? <span className="ios-popover__icon">{item.icon}</span> : null}
+                    <span className="popover-item-main">
+                      {item.icon ? <span className="popover-icon">{item.icon}</span> : null}
                       <span>{item.label}</span>
                     </span>
-                    {item.shortcut ? <span className="ios-popover__shortcut">{item.shortcut}</span> : null}
+                    {item.shortcut ? <span className="popover-shortcut">{item.shortcut}</span> : null}
                   </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="ios-popover__content">{children}</div>
+            <div className="popover-content">{children}</div>
           )}
         </div>
       ) : null}

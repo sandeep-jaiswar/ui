@@ -12,11 +12,11 @@ export interface SliderProps extends Omit<
   max?: number
   step?: number
   onValueChange?: (value: number) => void
-  /** Required: a slider needs an accessible name. */
+  /** * Required: a slider needs an accessible name. */
   "aria-label": string
 }
 
-/** Continuous value picker with the iOS blue track. Uses a native range input for keyboard and AT support. */
+/** * Continuous value picker with the mobile blue track. Uses a native range input for keyboard and AT support. */
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   { value, defaultValue = 0, min = 0, max = 100, step = 1, onValueChange, className, style, ...rest },
   ref,
@@ -24,13 +24,13 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   const [current, setCurrent] = useControllableState(value, defaultValue, onValueChange)
   const range = max - min || 1
   const percent = ((current - min) / range) * 100
-  const cssVars = { "--ios-slider-progress": `${percent}%` } as CSSProperties
+  const cssVars = { "--ui-slider-progress": `${percent}%` } as CSSProperties
 
   return (
     <input
       ref={ref}
       type="range"
-      className={cx("ios-slider", className)}
+      className={cx("slider", className)}
       style={{ ...cssVars, ...style }}
       min={min}
       max={max}

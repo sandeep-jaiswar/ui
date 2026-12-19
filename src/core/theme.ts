@@ -1,8 +1,8 @@
-/**
+/** *
  * Design tokens for the @sandeep-jaiswar/ui design system.
  *
  * This file is the single source of truth. `scripts/postbuild.mjs` bundles it
- * and emits every value as a CSS custom property (`--ios-color-tint`, ...),
+ * and emits every value as a CSS custom property (`--ui-color-tint`, ...),
  * so the stylesheet and the React theme can never drift apart.
  */
 
@@ -83,7 +83,7 @@ export const defaultTheme = {
   },
 } as const
 
-/** Widens literal token values to `string` so consumers can override them. */
+/** * Widens literal token values to `string` so consumers can override them. */
 export type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> }
 
 export type Theme = Widen<typeof defaultTheme>
@@ -98,7 +98,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }
 
-/**
+/** *
  * Returns a new theme with `overrides` deep-merged over `base` (defaults to `defaultTheme`).
  * Inputs are never mutated.
  */
@@ -106,7 +106,7 @@ export function createTheme(overrides: DeepPartial<Theme> = {}, base: Theme = de
   return mergeDeep(base, overrides) as Theme
 }
 
-/** Built-in dark color scheme preset. */
+/** * Built-in dark color scheme preset. */
 export const darkTheme: Theme = createTheme({
   color: {
     tint: "#4D9BFF",
@@ -143,8 +143,8 @@ export const darkTheme: Theme = createTheme({
   },
 })
 
-/** Classic iOS 8 (iPhone 6 era) palette preset for consumers who prefer the original colors. */
-export const iosClassicTheme: Theme = createTheme({
+/** * Classic mobile palette preset for consumers who prefer the original colors. */
+export const classicTheme: Theme = createTheme({
   color: {
     tint: "#007aff",
     tintPressed: "#0062cc",
@@ -177,7 +177,7 @@ export const iosClassicTheme: Theme = createTheme({
 export const themePresets = {
   light: defaultTheme,
   dark: darkTheme,
-  iosClassic: iosClassicTheme,
+  classic: classicTheme,
 } as const
 
 export type ThemePresetName = keyof typeof themePresets
@@ -195,11 +195,11 @@ function mergeDeep(base: unknown, override: unknown): unknown {
 
 const toKebab = (value: string) => value.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()
 
-/**
+/** *
  * Flattens a theme into CSS custom properties.
- * `{ color: { tint: "#0058BC" } }` becomes `{ "--ios-color-tint": "#0058BC" }`.
+ * `{ color: { tint: "#0058BC" } }` becomes `{ "--ui-color-tint": "#0058BC" }`.
  */
-export function themeToCssVariables(theme: Theme | DeepPartial<Theme>, prefix = "ios"): Record<string, string> {
+export function themeToCssVariables(theme: Theme | DeepPartial<Theme>, prefix = "ui"): Record<string, string> {
   const vars: Record<string, string> = {}
   const walk = (node: unknown, path: string[]) => {
     if (isPlainObject(node)) {

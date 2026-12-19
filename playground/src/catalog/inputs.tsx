@@ -34,7 +34,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
     code: (p) =>
       `<Switch checked={${p.checked}}${p.disabled ? " disabled" : ""} onCheckedChange={setChecked} aria-label="Toggle" />`,
     tokens: [
-      { token: "color.success", cssVar: "--ios-color-success", defaultValue: "#15803D", role: "Active track fill" },
+      { token: "color.success", cssVar: "--ui-color-success", defaultValue: "#15803D", role: "Active track fill" },
     ],
   },
   {
@@ -67,7 +67,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
     ],
     code: (p) =>
       `<Slider value={${p.value}}${p.disabled ? " disabled" : ""} onValueChange={setValue} min={0} max={100} aria-label="Volume" />`,
-    tokens: [{ token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "Active track fill" }],
+    tokens: [{ token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "Active track fill" }],
   },
   {
     id: "Stepper",
@@ -98,7 +98,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
     ],
     code: (p) =>
       `<Stepper value={${p.value}} min={0} max={10}${p.disabled ? " disabled" : ""} onValueChange={setValue} aria-label="Quantity" />`,
-    tokens: [{ token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "+/- symbol color" }],
+    tokens: [{ token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "+/- symbol color" }],
   },
   {
     id: "SearchBar",
@@ -130,7 +130,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
     code: (p) =>
       `<SearchBar placeholder="${p.placeholder}" cancelable={${p.cancelable}} value={query} onValueChange={setQuery} />`,
     tokens: [
-      { token: "color.fill", cssVar: "--ios-color-fill", defaultValue: "#E6E8F3", role: "Search field background" },
+      { token: "color.fill", cssVar: "--ui-color-fill", defaultValue: "#E6E8F3", role: "Search field background" },
     ],
   },
   {
@@ -183,7 +183,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.destructive",
-        cssVar: "--ios-color-destructive",
+        cssVar: "--ui-color-destructive",
         defaultValue: "#BA1A1A",
         role: "Validation error border & text",
       },
@@ -228,7 +228,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
     tokens: [
       {
         token: "color.separator",
-        cssVar: "--ios-color-separator",
+        cssVar: "--ui-color-separator",
         defaultValue: "#C1C6D7",
         role: "Selection band hairlines",
       },
