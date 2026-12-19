@@ -16,11 +16,11 @@ export interface SegmentedControlProps<T extends string = string> extends Omit<
   value?: T
   defaultValue?: T
   onValueChange?: (value: T) => void
-  /** Required: describes what the segments choose between. */
+  /** * Required: describes what the segments choose between. */
   "aria-label": string
 }
 
-/** Mutually exclusive segments with arrow-key navigation, as on iOS. */
+/** * Mutually exclusive segments with arrow-key navigation, as on mobile. */
 export function SegmentedControl<T extends string = string>({
   options,
   value,
@@ -51,7 +51,7 @@ export function SegmentedControl<T extends string = string>({
   }
 
   return (
-    <div role="radiogroup" className={cx("ios-segmented", className)} {...rest}>
+    <div role="radiogroup" className={cx("segmented", className)} {...rest}>
       {options.map((option, index) => {
         const isSelected = option.value === selected
         return (
@@ -65,7 +65,7 @@ export function SegmentedControl<T extends string = string>({
             aria-checked={isSelected}
             tabIndex={isSelected ? 0 : -1}
             disabled={option.disabled}
-            className={cx("ios-segmented__item", isSelected && "ios-segmented__item--selected")}
+            className={cx("segmented-item", isSelected && "segmented-item-selected")}
             onClick={() => select(option.value)}
             onKeyDown={onKeyDown}
           >

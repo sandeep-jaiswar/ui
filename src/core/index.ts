@@ -2,7 +2,7 @@ export { ThemeProvider, useTheme, useColorScheme, useThemeVariables, type ThemeP
 export {
   defaultTheme,
   darkTheme,
-  iosClassicTheme,
+  classicTheme,
   themePresets,
   createTheme,
   themeToCssVariables,

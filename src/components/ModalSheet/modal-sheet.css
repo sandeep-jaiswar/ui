@@ -1,88 +1,88 @@
-.ios-modal-sheet-overlay {
+.modal-sheet-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--ios-space-lg);
-  background-color: var(--ios-color-overlay);
-  font-family: var(--ios-font-family);
+  padding: var(--ui-space-lg);
+  background-color: var(--ui-color-overlay);
+  font-family: var(--ui-font-family);
 }
 
-.ios-modal-sheet {
+.modal-sheet {
   display: flex;
   flex-direction: column;
   width: 100%;
   max-height: calc(100vh - 48px);
-  background-color: var(--ios-color-surface);
-  border: 1px solid var(--ios-color-separator);
-  border-radius: var(--ios-radius-lg);
+  background-color: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-lg);
   overflow: hidden;
-  box-shadow: var(--ios-shadow-md);
-  color: var(--ios-color-text);
-  font-family: var(--ios-font-family);
+  box-shadow: var(--ui-shadow-md);
+  color: var(--ui-color-text);
+  font-family: var(--ui-font-family);
 }
 
-.ios-modal-sheet--sm {
+.modal-sheet-sm {
   max-width: 360px;
 }
 
-.ios-modal-sheet--md {
+.modal-sheet-md {
   max-width: 520px;
 }
 
-.ios-modal-sheet--lg {
+.modal-sheet-lg {
   max-width: 680px;
 }
 
-.ios-modal-sheet__header {
+.modal-sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: var(--ios-size-nav-bar);
-  padding: 0 var(--ios-space-sm);
-  background-color: var(--ios-color-nav-bar);
-  border-bottom: 1px solid var(--ios-color-separator);
+  min-height: var(--ui-size-nav-bar);
+  padding: 0 var(--ui-space-sm);
+  background-color: var(--ui-color-nav-bar);
+  border-bottom: 1px solid var(--ui-color-separator);
 }
 
-.ios-modal-sheet__side {
+.modal-sheet-side {
   display: flex;
   flex: 1 1 0;
   min-width: 0;
 }
 
-.ios-modal-sheet__side--leading {
+.modal-sheet-side-leading {
   justify-content: flex-start;
 }
 
-.ios-modal-sheet__side--trailing {
+.modal-sheet-side-trailing {
   justify-content: flex-end;
 }
 
-.ios-modal-sheet__title {
+.modal-sheet-title {
   margin: 0;
   flex: 2 1 auto;
   text-align: center;
-  font-size: var(--ios-font-size-md);
-  font-weight: var(--ios-font-weight-semibold);
+  font-size: var(--ui-font-size-md);
+  font-weight: var(--ui-font-weight-semibold);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ios-modal-sheet__done {
-  font-weight: var(--ios-font-weight-semibold);
+.modal-sheet-done {
+  font-weight: var(--ui-font-weight-semibold);
 }
 
-.ios-modal-sheet__body {
+.modal-sheet-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: var(--ios-space-lg);
+  padding: var(--ui-space-lg);
 }
 
-.ios-modal-sheet__footer {
-  padding: var(--ios-space-md) var(--ios-space-lg);
-  border-top: 1px solid var(--ios-color-separator);
-  background-color: var(--ios-color-surface-muted);
+.modal-sheet-footer {
+  padding: var(--ui-space-md) var(--ui-space-lg);
+  border-top: 1px solid var(--ui-color-separator);
+  background-color: var(--ui-color-surface-muted);
 }

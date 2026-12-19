@@ -9,18 +9,18 @@ function Heading({ level, className, children }: { level: number; className: str
 
 export interface NavigationBarProps extends HTMLAttributes<HTMLElement> {
   title: string
-  /** Heading level for the title, so it fits the page outline. Defaults to 1. */
+  /** * Heading level for the title, so it fits the page outline. Defaults to 1. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
-  /** Shows a back button with chevron on the left. Pair with `onBack`. */
+  /** * Shows a back button with chevron on the left. Pair with `onBack`. */
   backLabel?: string
   onBack?: () => void
-  /** Custom content on the left, used when no back button is shown. */
+  /** * Custom content on the left, used when no back button is shown. */
   leftAction?: ReactNode
-  /** Custom content on the right, for example a `Button variant="plain"`. */
+  /** * Custom content on the right, for example a `Button variant="plain"`. */
   rightAction?: ReactNode
 }
 
-/** Top bar with a centred title and optional leading and trailing actions. */
+/** * Top bar with a centred title and optional leading and trailing actions. */
 export function NavigationBar({
   title,
   headingLevel = 1,
@@ -32,8 +32,8 @@ export function NavigationBar({
   ...rest
 }: NavigationBarProps) {
   const leading = onBack ? (
-    <button type="button" className="ios-nav-bar__back" onClick={onBack} aria-label={backLabel}>
-      <BackChevron className="ios-nav-bar__chevron" />
+    <button type="button" className="nav-bar-back" onClick={onBack} aria-label={backLabel}>
+      <BackChevron className="nav-bar-chevron" />
       <span>{backLabel}</span>
     </button>
   ) : (
@@ -41,12 +41,12 @@ export function NavigationBar({
   )
 
   return (
-    <header className={cx("ios-nav-bar", className)} {...rest}>
-      <div className="ios-nav-bar__side ios-nav-bar__side--leading">{leading}</div>
-      <Heading level={headingLevel} className="ios-nav-bar__title">
+    <header className={cx("nav-bar", className)} {...rest}>
+      <div className="nav-bar-side nav-bar-side-leading">{leading}</div>
+      <Heading level={headingLevel} className="nav-bar-title">
         {title}
       </Heading>
-      <div className="ios-nav-bar__side ios-nav-bar__side--trailing">{rightAction}</div>
+      <div className="nav-bar-side nav-bar-side-trailing">{rightAction}</div>
     </header>
   )
 }

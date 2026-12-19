@@ -8,7 +8,7 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
     category: "Foundations",
     status: "core",
     description:
-      "Single source of truth from src/core/theme.ts. Every token emits a --ios-* CSS custom property consumed by components.",
+      "Single source of truth from src/core/theme.ts. Every token emits a --ui-* CSS custom property consumed by components.",
     importStatement: 'import { defaultTheme, darkTheme, themeToCssVariables } from "@sandeep-jaiswar/ui"',
     defaultProps: { group: "color" },
     controls: [
@@ -33,8 +33,8 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
               <div
                 key={name}
                 style={{
-                  background: "var(--ios-color-surface)",
-                  border: "1px solid var(--ios-color-separator)",
+                  background: "var(--ui-color-surface)",
+                  border: "1px solid var(--ui-color-separator)",
                   borderRadius: 8,
                   padding: "8px 10px",
                   minWidth: 108,
@@ -50,7 +50,7 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
                   }}
                 />
                 <div style={{ fontSize: 12, fontWeight: 600 }}>{name}</div>
-                <div style={{ fontSize: 11, color: "var(--ios-color-text-secondary)" }}>{hex}</div>
+                <div style={{ fontSize: 11, color: "var(--ui-color-text-secondary)" }}>{hex}</div>
               </div>
             ))}
           </div>
@@ -66,11 +66,11 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
                   style={{
                     height: 14,
                     width: parseInt(v, 10) * 5,
-                    background: "var(--ios-color-tint)",
+                    background: "var(--ui-color-tint)",
                     borderRadius: 3,
                   }}
                 />
-                <span style={{ fontSize: 12, color: "var(--ios-color-text-secondary)" }}>{v}</span>
+                <span style={{ fontSize: 12, color: "var(--ui-color-text-secondary)" }}>{v}</span>
               </div>
             ))}
           </div>
@@ -85,8 +85,8 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
                 style={{
                   width: 68,
                   height: 68,
-                  background: "var(--ios-color-surface)",
-                  border: "2px solid var(--ios-color-tint)",
+                  background: "var(--ui-color-surface)",
+                  border: "2px solid var(--ui-color-tint)",
                   borderRadius: v,
                   display: "flex",
                   flexDirection: "column",
@@ -96,7 +96,7 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
                 }}
               >
                 <strong>{k}</strong>
-                <span style={{ fontSize: 11, color: "var(--ios-color-text-secondary)" }}>{v}</span>
+                <span style={{ fontSize: 11, color: "var(--ui-color-text-secondary)" }}>{v}</span>
               </div>
             ))}
           </div>
@@ -148,8 +148,8 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
         label: "Color Tokens",
         render: () => (
           <div>
-            <span className="pg-tok-swatch" style={{ background: "var(--ios-color-tint)" }} />
-            <code>--ios-color-tint</code>
+            <span className="pg-tok-swatch" style={{ background: "var(--ui-color-tint)" }} />
+            <code>--ui-color-tint</code>
           </div>
         ),
       },
@@ -163,25 +163,25 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
       },
     ],
     code: (p) =>
-      `import { defaultTheme, themeToCssVariables } from "@sandeep-jaiswar/ui"\n\nconst vars = themeToCssVariables(defaultTheme)\n// Inspecting category: "${p.group}"`,
+      `import { defaultTheme, themeToCssVariables } from "@sandeep-jaiswar/ui"\n\nconst vars = themeToCssVariables(defaultTheme)\n// * Inspecting category: "${p.group}"`,
     tokens: [
-      { token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "Primary interactive tint" },
+      { token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "Primary interactive tint" },
       {
         token: "color.destructive",
-        cssVar: "--ios-color-destructive",
+        cssVar: "--ui-color-destructive",
         defaultValue: "#BA1A1A",
         role: "Destructive actions & badges",
       },
       {
         token: "color.success",
-        cssVar: "--ios-color-success",
+        cssVar: "--ui-color-success",
         defaultValue: "#15803D",
         role: "Switch active & positive state",
       },
-      { token: "space.md / lg", cssVar: "--ios-space-md / lg", defaultValue: "12px / 16px", role: "Padding & gutters" },
+      { token: "space.md / lg", cssVar: "--ui-space-md / lg", defaultValue: "12px / 16px", role: "Padding & gutters" },
       {
         token: "radius.md / lg",
-        cssVar: "--ios-radius-md / lg",
+        cssVar: "--ui-radius-md / lg",
         defaultValue: "6px / 10px",
         role: "Controls & card containers",
       },
@@ -201,7 +201,7 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
         key: "preset",
         label: "Subtree Accent",
         type: "select",
-        options: ["Default Cobalt", "iOS Blue", "Brand Indigo", "Emerald", "Crimson"],
+        options: ["Default Cobalt", "Cobalt Blue", "Brand Indigo", "Emerald", "Crimson"],
       },
       { key: "radius", label: "Control Radius", type: "select", options: ["4px", "6px", "10px", "999px"] },
       { key: "scheme", label: "Color Scheme", type: "select", options: ["inherit", "light", "dark"] },
@@ -209,7 +209,7 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
     renderPreview(p, _update, themeConfig) {
       const map: Record<string, string> = {
         "Default Cobalt": "#0058BC",
-        "iOS Blue": "#007AFF",
+        "Cobalt Blue": "#007AFF",
         "Brand Indigo": "#5856D6",
         Emerald: "#15803D",
         Crimson: "#BA1A1A",
@@ -223,7 +223,7 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
           style={{
             padding: 18,
             borderRadius: 12,
-            border: "1px solid var(--ios-color-separator)",
+            border: "1px solid var(--ui-color-separator)",
             display: "flex",
             flexDirection: "column",
             gap: 12,
@@ -254,7 +254,7 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
     code: (p) => {
       const map: Record<string, string> = {
         "Default Cobalt": "#0058BC",
-        "iOS Blue": "#007AFF",
+        "Cobalt Blue": "#007AFF",
         "Brand Indigo": "#5856D6",
         Emerald: "#15803D",
         Crimson: "#BA1A1A",
@@ -263,8 +263,8 @@ export const foundationEntries: ReadonlyArray<CatalogEntry> = [
       return `<ThemeProvider${schemeProp}\n  theme={{\n    color: { tint: "${map[String(p.preset)] ?? "#0058BC"}" },\n    radius: { md: "${p.radius}" },\n  }}\n>\n  <App />\n</ThemeProvider>`
     },
     tokens: [
-      { token: "color.tint", cssVar: "--ios-color-tint", defaultValue: "#0058BC", role: "Overridable per subtree" },
-      { token: "radius.md", cssVar: "--ios-radius-md", defaultValue: "6px", role: "Overridable control radius" },
+      { token: "color.tint", cssVar: "--ui-color-tint", defaultValue: "#0058BC", role: "Overridable per subtree" },
+      { token: "radius.md", cssVar: "--ui-radius-md", defaultValue: "6px", role: "Overridable control radius" },
     ],
   },
 ]

@@ -12,16 +12,16 @@ export interface HUDProps extends HTMLAttributes<HTMLDivElement> {
   open: boolean
   icon?: HUDIcon
   label?: ReactNode
-  /** Optional auto-dismiss timeout in milliseconds. */
+  /** * Optional auto-dismiss timeout in milliseconds. */
   duration?: number
   onDismiss?: () => void
-  /** Render centered over the viewport via portal. Defaults to false for inline/container placement. */
+  /** * Render centered over the viewport via portal. Defaults to false for inline/container placement. */
   portal?: boolean
-  /** Dim/block interaction behind the HUD when `portal` is true. */
+  /** * Dim/block interaction behind the HUD when `portal` is true. */
   blocking?: boolean
 }
 
-/** Translucent rounded-square status overlay for brief confirmations or loading states. */
+/** * Translucent rounded-square status overlay for brief confirmations or loading states. */
 export function HUD({
   open,
   icon = "check",
@@ -42,9 +42,9 @@ export function HUD({
 
   const renderedIcon =
     icon === "check" ? (
-      <CheckMark className="ios-hud__glyph" />
+      <CheckMark className="hud-glyph" />
     ) : icon === "error" ? (
-      <AlertCircleGlyph className="ios-hud__glyph" />
+      <AlertCircleGlyph className="hud-glyph" />
     ) : icon === "spinner" ? (
       <ActivityIndicator size="lg" color="white" label={typeof label === "string" ? label : "Loading"} />
     ) : (
@@ -55,13 +55,13 @@ export function HUD({
     <div
       role="status"
       aria-live="polite"
-      className={cx("ios-hud", className)}
+      className={cx("hud", className)}
       style={portal ? { ...variables, ...style } : style}
       data-color-scheme={portal ? colorScheme : undefined}
       {...rest}
     >
-      {renderedIcon ? <div className="ios-hud__icon">{renderedIcon}</div> : null}
-      {label ? <span className="ios-hud__label">{label}</span> : null}
+      {renderedIcon ? <div className="hud-icon">{renderedIcon}</div> : null}
+      {label ? <span className="hud-label">{label}</span> : null}
     </div>
   )
 
@@ -69,7 +69,7 @@ export function HUD({
   if (typeof document === "undefined") return null
 
   return createPortal(
-    <div className={cx("ios-hud-portal ios-theme", blocking && "ios-hud-portal--blocking")}>{hud}</div>,
+    <div className={cx("hud-portal theme-provider", blocking && "hud-portal-blocking")}>{hud}</div>,
     document.body,
   )
 }

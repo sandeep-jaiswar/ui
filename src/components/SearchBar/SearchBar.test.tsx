@@ -12,8 +12,8 @@ describe("SearchBar", () => {
   it("reports typed text", () => {
     const onValueChange = vi.fn()
     render(<SearchBar onValueChange={onValueChange} />)
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "iphone" } })
-    expect(onValueChange).toHaveBeenCalledWith("iphone")
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "query" } })
+    expect(onValueChange).toHaveBeenCalledWith("query")
   })
 
   it("clears the text with the clear button", () => {
@@ -35,7 +35,7 @@ describe("SearchBar", () => {
     const input = screen.getByRole("searchbox")
     input.focus()
     const mouseDown = fireEvent.mouseDown(screen.getByRole("button", { name: "Clear search" }))
-    expect(mouseDown).toBe(false) // default prevented, so the input never blurs
+    expect(mouseDown).toBe(false) // * default prevented, so the input never blurs
     fireEvent.click(screen.getByRole("button", { name: "Clear search" }))
     expect(document.activeElement).toBe(input)
   })

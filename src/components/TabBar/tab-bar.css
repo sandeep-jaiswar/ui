@@ -1,15 +1,15 @@
-.ios-tab-bar {
+.tab-bar {
   display: flex;
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--ios-size-tab-bar);
+  min-height: var(--ui-size-tab-bar);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background-color: var(--ios-color-tab-bar);
-  border-top: 1px solid var(--ios-color-separator);
-  font-family: var(--ios-font-family);
+  background-color: var(--ui-color-tab-bar);
+  border-top: 1px solid var(--ui-color-separator);
+  font-family: var(--ui-font-family);
 }
 
-.ios-tab-bar__item {
+.tab-bar-item {
   appearance: none;
   display: flex;
   flex: 1 1 0;
@@ -21,21 +21,21 @@
   padding: 4px 0;
   border: 0;
   background: transparent;
-  color: var(--ios-color-tab-bar-inactive);
+  color: var(--ui-color-tab-bar-inactive);
   font: inherit;
   cursor: pointer;
 }
 
-.ios-tab-bar__item--active {
-  color: var(--ios-color-tint);
+.tab-bar-item-active {
+  color: var(--ui-color-tint);
 }
 
-.ios-tab-bar__item:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.tab-bar-item:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-.ios-tab-bar__icon {
+.tab-bar-icon {
   position: relative;
   display: inline-flex;
   width: 28px;
@@ -44,17 +44,17 @@
   justify-content: center;
 }
 
-.ios-tab-bar__icon svg {
+.tab-bar-icon svg {
   width: 26px;
   height: 26px;
 }
 
-.ios-tab-bar__label {
-  font-size: var(--ios-font-size-xs);
+.tab-bar-label {
+  font-size: var(--ui-font-size-xs);
   line-height: 1;
 }
 
-.ios-tab-bar__badge {
+.tab-bar-badge {
   position: absolute;
   top: -4px;
   right: -12px;
@@ -62,11 +62,11 @@
   height: 18px;
   padding: 0 5px;
   box-sizing: border-box;
-  border-radius: var(--ios-radius-pill);
-  background-color: var(--ios-color-destructive);
-  color: var(--ios-color-on-tint);
+  border-radius: var(--ui-radius-pill);
+  background-color: var(--ui-color-destructive);
+  color: var(--ui-color-on-tint);
   font-size: 12px;
-  font-weight: var(--ios-font-weight-semibold);
+  font-weight: var(--ui-font-weight-semibold);
   line-height: 18px;
   text-align: center;
 }

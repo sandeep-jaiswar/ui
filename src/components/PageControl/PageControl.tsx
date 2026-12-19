@@ -6,12 +6,12 @@ export interface PageControlProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   numberOfPages: number
   currentPage?: number
   defaultCurrentPage?: number
-  /** When provided, dots become buttons so the user can jump to a page. */
+  /** * When provided, dots become buttons so the user can jump to a page. */
   onPageChange?: (page: number) => void
   "aria-label"?: string
 }
 
-/** Row of dots showing position within a paged set of content. */
+/** * Row of dots showing position within a paged set of content. */
 export function PageControl({
   numberOfPages,
   currentPage,
@@ -25,7 +25,7 @@ export function PageControl({
   const interactive = Boolean(onPageChange)
 
   return (
-    <div role="group" aria-label={ariaLabel} className={cx("ios-page-control", className)} {...rest}>
+    <div role="group" aria-label={ariaLabel} className={cx("page-control", className)} {...rest}>
       {Array.from({ length: numberOfPages }, (_, index) => {
         const isCurrent = index === current
         const label = `Page ${index + 1} of ${numberOfPages}`
@@ -35,7 +35,7 @@ export function PageControl({
             type="button"
             aria-label={label}
             aria-current={isCurrent ? "true" : undefined}
-            className={cx("ios-page-control__dot", isCurrent && "ios-page-control__dot--current")}
+            className={cx("page-control-dot", isCurrent && "page-control-dot-current")}
             onClick={() => setCurrent(index)}
           />
         ) : (
@@ -43,7 +43,7 @@ export function PageControl({
             key={index}
             role="img"
             aria-label={isCurrent ? `${label}, current` : label}
-            className={cx("ios-page-control__dot", isCurrent && "ios-page-control__dot--current")}
+            className={cx("page-control-dot", isCurrent && "page-control-dot-current")}
           />
         )
       })}

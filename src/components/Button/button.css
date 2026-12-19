@@ -1,131 +1,131 @@
-.ios-button {
+.button {
   appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ios-space-sm);
-  font-family: var(--ios-font-family);
-  font-weight: var(--ios-font-weight-medium);
+  gap: var(--ui-space-sm);
+  font-family: var(--ui-font-family);
+  font-weight: var(--ui-font-weight-medium);
   line-height: 1;
   cursor: pointer;
   user-select: none;
   border: 1px solid transparent;
-  border-radius: var(--ios-radius-md);
+  border-radius: var(--ui-radius-md);
   transition:
-    background-color var(--ios-motion-duration-fast) var(--ios-motion-easing),
-    opacity var(--ios-motion-duration-fast) var(--ios-motion-easing);
+    background-color var(--ui-motion-duration-fast) var(--ui-motion-easing),
+    opacity var(--ui-motion-duration-fast) var(--ui-motion-easing);
   -webkit-tap-highlight-color: transparent;
 }
 
-.ios-button:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.button:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: 2px;
 }
 
-.ios-button:disabled {
+.button:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-.ios-button--loading:disabled {
+.button-loading:disabled {
   opacity: 0.8;
   cursor: progress;
 }
 
-.ios-button--sm {
+.button-sm {
   min-height: 28px;
-  padding: 0 var(--ios-space-md);
-  font-size: var(--ios-font-size-sm);
+  padding: 0 var(--ui-space-md);
+  font-size: var(--ui-font-size-sm);
 }
 
-.ios-button--md {
-  min-height: var(--ios-size-touch-target);
-  padding: 0 var(--ios-space-lg);
-  font-size: var(--ios-font-size-md);
+.button-md {
+  min-height: var(--ui-size-touch-target);
+  padding: 0 var(--ui-space-lg);
+  font-size: var(--ui-font-size-md);
 }
 
-.ios-button--lg {
+.button-lg {
   min-height: 50px;
-  padding: 0 var(--ios-space-xl);
-  font-size: var(--ios-font-size-lg);
-  border-radius: var(--ios-radius-lg);
+  padding: 0 var(--ui-space-xl);
+  font-size: var(--ui-font-size-lg);
+  border-radius: var(--ui-radius-lg);
 }
 
-.ios-button--pill {
-  border-radius: var(--ios-radius-pill);
+.button-pill {
+  border-radius: var(--ui-radius-pill);
 }
 
-.ios-button--filled {
-  color: var(--ios-color-on-tint);
-  background-color: var(--ios-color-tint);
+.button-filled {
+  color: var(--ui-color-on-tint);
+  background-color: var(--ui-color-tint);
 }
 
-.ios-button--filled:hover:not(:disabled),
-.ios-button--filled:active:not(:disabled) {
-  background-color: var(--ios-color-tint-pressed);
+.button-filled:hover:not(:disabled),
+.button-filled:active:not(:disabled) {
+  background-color: var(--ui-color-tint-pressed);
 }
 
-.ios-button--bordered {
-  color: var(--ios-color-tint);
+.button-bordered {
+  color: var(--ui-color-tint);
   background-color: transparent;
-  border-color: var(--ios-color-tint);
+  border-color: var(--ui-color-tint);
 }
 
-.ios-button--bordered:hover:not(:disabled),
-.ios-button--bordered:active:not(:disabled) {
-  background-color: color-mix(in srgb, var(--ios-color-tint) 10%, transparent);
+.button-bordered:hover:not(:disabled),
+.button-bordered:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ui-color-tint) 10%, transparent);
 }
 
-.ios-button--plain {
-  color: var(--ios-color-tint);
+.button-plain {
+  color: var(--ui-color-tint);
   background-color: transparent;
-  padding-inline: var(--ios-space-sm);
+  padding-inline: var(--ui-space-sm);
 }
 
-.ios-button--plain:hover:not(:disabled),
-.ios-button--plain:active:not(:disabled) {
+.button-plain:hover:not(:disabled),
+.button-plain:active:not(:disabled) {
   opacity: 0.7;
 }
 
-.ios-button--destructive {
-  color: var(--ios-color-on-tint);
-  background-color: var(--ios-color-destructive);
+.button-destructive {
+  color: var(--ui-color-on-tint);
+  background-color: var(--ui-color-destructive);
 }
 
-.ios-button--destructive:hover:not(:disabled),
-.ios-button--destructive:active:not(:disabled) {
-  background-color: color-mix(in srgb, var(--ios-color-destructive) 80%, black);
+.button-destructive:hover:not(:disabled),
+.button-destructive:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ui-color-destructive) 80%, black);
 }
 
-.ios-button--full {
+.button-full {
   width: 100%;
 }
 
-.ios-button__icon {
+.button-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.ios-button__spinner {
+.button-spinner {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
   border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
   border-top-color: currentColor;
   border-radius: 50%;
-  animation: ios-button-spin 0.75s linear infinite;
+  animation: button-spin 0.75s linear infinite;
 }
 
-@keyframes ios-button-spin {
+@keyframes button-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ios-button__spinner {
+  .button-spinner {
     animation-duration: 2s;
   }
 }

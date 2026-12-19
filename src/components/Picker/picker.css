@@ -1,57 +1,57 @@
-.ios-picker {
+.picker {
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding: var(--ios-space-sm) 0;
-  background-color: var(--ios-color-surface);
-  border: 1px solid var(--ios-color-separator);
-  border-radius: var(--ios-radius-lg);
-  font-family: var(--ios-font-family);
+  padding: var(--ui-space-sm) 0;
+  background-color: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-lg);
+  font-family: var(--ui-font-family);
   text-align: center;
   user-select: none;
 }
 
-.ios-picker:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.picker:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: 2px;
 }
 
-.ios-picker--disabled {
+.picker-disabled {
   opacity: 0.5;
   pointer-events: none;
 }
 
-.ios-picker__option {
+.picker-option {
   appearance: none;
   display: block;
   width: 100%;
   border: 0;
   background: transparent;
-  padding: var(--ios-space-sm) var(--ios-space-md);
+  padding: var(--ui-space-sm) var(--ui-space-md);
   font: inherit;
-  font-size: var(--ios-font-size-sm);
-  color: var(--ios-color-text-secondary);
+  font-size: var(--ui-font-size-sm);
+  color: var(--ui-color-text-secondary);
   text-align: center;
   cursor: pointer;
   transition:
-    color var(--ios-motion-duration-fast) var(--ios-motion-easing),
-    background-color var(--ios-motion-duration-fast) var(--ios-motion-easing);
+    color var(--ui-motion-duration-fast) var(--ui-motion-easing),
+    background-color var(--ui-motion-duration-fast) var(--ui-motion-easing);
 }
 
-.ios-picker__option:hover:not(.ios-picker__option--disabled) {
-  color: var(--ios-color-text);
+.picker-option:hover:not(.picker-option-disabled) {
+  color: var(--ui-color-text);
 }
 
-.ios-picker__option--selected {
-  border-top: 1px solid var(--ios-color-separator);
-  border-bottom: 1px solid var(--ios-color-separator);
-  background-color: var(--ios-color-surface-muted);
-  color: var(--ios-color-text);
-  font-size: var(--ios-font-size-md);
-  font-weight: var(--ios-font-weight-semibold);
+.picker-option-selected {
+  border-top: 1px solid var(--ui-color-separator);
+  border-bottom: 1px solid var(--ui-color-separator);
+  background-color: var(--ui-color-surface-muted);
+  color: var(--ui-color-text);
+  font-size: var(--ui-font-size-md);
+  font-weight: var(--ui-font-weight-semibold);
 }
 
-.ios-picker__option--disabled {
+.picker-option-disabled {
   opacity: 0.4;
   cursor: default;
 }

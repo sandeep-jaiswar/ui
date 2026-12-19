@@ -13,7 +13,7 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, "ti
   children: ReactNode
 }
 
-/** Expandable disclosure section for progressive settings and FAQs. */
+/** * Expandable disclosure section for progressive settings and FAQs. */
 export function Accordion({
   title,
   subtitle,
@@ -30,27 +30,24 @@ export function Accordion({
   const panelId = useId()
 
   return (
-    <div
-      className={cx("ios-accordion", isOpen && "ios-accordion--open", disabled && "ios-accordion--disabled", className)}
-      {...rest}
-    >
+    <div className={cx("accordion", isOpen && "accordion-open", disabled && "accordion-disabled", className)} {...rest}>
       <button
         id={triggerId}
         type="button"
         disabled={disabled}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="ios-accordion__trigger"
+        className="accordion-trigger"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className="ios-accordion__heading">
-          <span className="ios-accordion__title">{title}</span>
-          {subtitle ? <span className="ios-accordion__subtitle">{subtitle}</span> : null}
+        <span className="accordion-heading">
+          <span className="accordion-title">{title}</span>
+          {subtitle ? <span className="accordion-subtitle">{subtitle}</span> : null}
         </span>
-        <DownChevron className={cx("ios-accordion__chevron", isOpen && "ios-accordion__chevron--open")} />
+        <DownChevron className={cx("accordion-chevron", isOpen && "accordion-chevron-open")} />
       </button>
       {isOpen ? (
-        <div id={panelId} role="region" aria-labelledby={triggerId} className="ios-accordion__panel">
+        <div id={panelId} role="region" aria-labelledby={triggerId} className="accordion-panel">
           {children}
         </div>
       ) : null}

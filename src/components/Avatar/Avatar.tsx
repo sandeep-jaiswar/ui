@@ -8,14 +8,14 @@ export type AvatarShape = "circle" | "rounded"
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   src?: string
   alt?: string
-  /** Explicit initials fallback (e.g. "SJ"). Derived from `name` when omitted. */
+  /** * Explicit initials fallback (e.g. "SJ"). Derived from `name` when omitted. */
   initials?: string
-  /** Full name used for `aria-label` and automatic initials derivation. */
+  /** * Full name used for `aria-label` and automatic initials derivation. */
   name?: string
   size?: AvatarSize
   shape?: AvatarShape
   status?: AvatarStatus
-  /** Custom background color when showing initials. */
+  /** * Custom background color when showing initials. */
   color?: string
 }
 
@@ -27,7 +27,7 @@ function deriveInitials(name?: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
 }
 
-/** Circular or rounded user avatar with image, initials fallback, and optional status indicator. */
+/** * Circular or rounded user avatar with image, initials fallback, and optional status indicator. */
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   { src, alt, initials, name, size = "md", shape = "circle", status, color, className, style, ...rest },
   ref,
@@ -40,13 +40,13 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
       ref={ref}
       role={src ? undefined : "img"}
       aria-label={src ? undefined : label}
-      className={cx("ios-avatar", `ios-avatar--${size}`, `ios-avatar--${shape}`, className)}
+      className={cx("avatar", `avatar-${size}`, `avatar-${shape}`, className)}
       style={{ ...(color ? { backgroundColor: color } : undefined), ...style }}
       {...rest}
     >
-      {src ? <img src={src} alt={label} className="ios-avatar__img" /> : <span>{displayInitials}</span>}
+      {src ? <img src={src} alt={label} className="avatar-img" /> : <span>{displayInitials}</span>}
       {status ? (
-        <span className={cx("ios-avatar__status", `ios-avatar__status--${status}`)} aria-label={`Status: ${status}`} />
+        <span className={cx("avatar-status", `avatar-status-${status}`)} aria-label={`Status: ${status}`} />
       ) : null}
     </span>
   )

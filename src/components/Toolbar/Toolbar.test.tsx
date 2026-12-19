@@ -14,6 +14,6 @@ describe("Toolbar", () => {
     expect(screen.getByRole("toolbar", { name: "Document actions" })).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Share" }))
     expect(onShare).toHaveBeenCalledTimes(1)
-    expect(screen.getByRole("button", { name: "Delete" }).className).toContain("ios-toolbar__item--destructive")
+    expect(screen.getByRole("button", { name: "Delete" }).className).toContain("toolbar-item-destructive")
   })
 })

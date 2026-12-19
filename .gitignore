@@ -1,23 +1,23 @@
-# dependencies
+# * dependencies
 node_modules/
 
-# build output
+# * build output
 dist/
 coverage/
 
-# logs and local env
+# * logs and local env
 *.log
 npm-debug.log*
 .env
 .env.*
 !.env.example
 
-# editors and OS
+# * editors and OS
 .vscode/
 .idea/
 .DS_Store
 *.swp
 
-# playground
+# * playground
 playground/node_modules/
 playground/dist/

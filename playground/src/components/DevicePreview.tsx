@@ -112,7 +112,7 @@ export function DevicePreview({ themeConfig }: { themeConfig: PlaygroundThemeCon
                   title="Wi-Fi"
                   subtitle={wifi ? "Studio_5GHz" : "Disconnected"}
                   icon="W"
-                  iconBackground="var(--ios-color-tint)"
+                  iconBackground="var(--ui-color-tint)"
                   accessory="disclosure"
                   detail={wifi ? "On" : "Off"}
                   onPress={() => {}}
@@ -120,7 +120,7 @@ export function DevicePreview({ themeConfig }: { themeConfig: PlaygroundThemeCon
                 <TableCell
                   title="Notifications"
                   icon="N"
-                  iconBackground="var(--ios-color-success)"
+                  iconBackground="var(--ui-color-success)"
                   badge={3}
                   accessory="disclosure"
                   onPress={() => {}}
@@ -198,7 +198,7 @@ export function DevicePreview({ themeConfig }: { themeConfig: PlaygroundThemeCon
             <nav className="pg-web-side" aria-label="Sidebar">
               <TableView variant="inset">
                 <TableSection header="Workspace">
-                  <TableCell title="Overview" accessory="checkmark" />
+                  <TableCell title="Summary" accessory="checkmark" />
                   <TableCell title="Reports" badge={4} accessory="disclosure" onPress={() => {}} />
                   <TableCell title="Settings" accessory="disclosure" onPress={() => {}} />
                 </TableSection>

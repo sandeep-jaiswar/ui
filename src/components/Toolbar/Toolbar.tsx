@@ -2,15 +2,15 @@ import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactN
 import { cx } from "../../core/cx"
 
 export interface ToolbarProps extends HTMLAttributes<HTMLDivElement> {
-  /** Renders a hairline border separating the toolbar from adjacent content. Defaults to true. */
+  /** * Renders a hairline border separating the toolbar from adjacent content. Defaults to true. */
   bordered?: boolean
-  /** Semantic position hint (`"bottom"` adds top border, `"top"` adds bottom border). */
+  /** * Semantic position hint (`"bottom"` adds top border, `"top"` adds bottom border). */
   position?: "bottom" | "top"
   "aria-label"?: string
   children: ReactNode
 }
 
-/** 44px action bar with evenly spaced tinted actions. */
+/** * 44px action bar with evenly spaced tinted actions. */
 export function Toolbar({
   bordered = true,
   position = "bottom",
@@ -23,7 +23,7 @@ export function Toolbar({
     <div
       role="toolbar"
       aria-label={ariaLabel}
-      className={cx("ios-toolbar", `ios-toolbar--${position}`, bordered && "ios-toolbar--bordered", className)}
+      className={cx("toolbar", `toolbar-${position}`, bordered && "toolbar-bordered", className)}
       {...rest}
     >
       {children}
@@ -37,7 +37,7 @@ export interface ToolbarItemProps extends ButtonHTMLAttributes<HTMLButtonElement
   destructive?: boolean
 }
 
-/** Individual action button placed inside a `Toolbar`. */
+/** * Individual action button placed inside a `Toolbar`. */
 export const ToolbarItem = forwardRef<HTMLButtonElement, ToolbarItemProps>(function ToolbarItem(
   { icon, label, destructive = false, className, type = "button", children, ...rest },
   ref,
@@ -46,15 +46,15 @@ export const ToolbarItem = forwardRef<HTMLButtonElement, ToolbarItemProps>(funct
     <button
       ref={ref}
       type={type}
-      className={cx("ios-toolbar__item", destructive && "ios-toolbar__item--destructive", className)}
+      className={cx("toolbar-item", destructive && "toolbar-item-destructive", className)}
       {...rest}
     >
       {icon ? (
-        <span className="ios-toolbar__icon" aria-hidden="true">
+        <span className="toolbar-icon" aria-hidden="true">
           {icon}
         </span>
       ) : null}
-      {(label ?? children) ? <span className="ios-toolbar__label">{label ?? children}</span> : null}
+      {(label ?? children) ? <span className="toolbar-label">{label ?? children}</span> : null}
     </button>
   )
 })

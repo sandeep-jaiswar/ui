@@ -1,116 +1,116 @@
-.ios-popover-anchor {
+.popover-anchor {
   position: relative;
   display: inline-block;
-  font-family: var(--ios-font-family);
+  font-family: var(--ui-font-family);
 }
 
-.ios-popover-trigger {
+.popover-trigger {
   display: inline-flex;
   cursor: pointer;
 }
 
-.ios-popover-trigger:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.popover-trigger:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--ios-radius-sm);
+  border-radius: var(--ui-radius-sm);
 }
 
-.ios-popover {
+.popover {
   min-width: 210px;
-  background-color: var(--ios-color-surface);
-  border: 1px solid var(--ios-color-separator);
-  border-radius: var(--ios-radius-lg);
-  box-shadow: var(--ios-shadow-md);
+  background-color: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-separator);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-md);
   overflow: hidden;
-  color: var(--ios-color-text);
+  color: var(--ui-color-text);
 }
 
-.ios-popover--floating {
+.popover-floating {
   position: absolute;
   z-index: 900;
 }
 
-.ios-popover--bottom-start {
+.popover-bottom-start {
   top: calc(100% + 6px);
   left: 0;
 }
 
-.ios-popover--bottom-end {
+.popover-bottom-end {
   top: calc(100% + 6px);
   right: 0;
 }
 
-.ios-popover--top-start {
+.popover-top-start {
   bottom: calc(100% + 6px);
   left: 0;
 }
 
-.ios-popover--top-end {
+.popover-top-end {
   bottom: calc(100% + 6px);
   right: 0;
 }
 
-.ios-popover__list {
+.popover-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.ios-popover__row + .ios-popover__row {
-  border-top: 1px solid var(--ios-color-separator);
+.popover-row + .popover-row {
+  border-top: 1px solid var(--ui-color-separator);
 }
 
-.ios-popover__item {
+.popover-item {
   appearance: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ios-space-md);
+  gap: var(--ui-space-md);
   width: 100%;
-  min-height: var(--ios-size-cell-min-height);
-  padding: 0 var(--ios-space-lg);
+  min-height: var(--ui-size-cell-min-height);
+  padding: 0 var(--ui-space-lg);
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: var(--ios-font-size-md);
+  font-size: var(--ui-font-size-md);
   text-align: left;
   cursor: pointer;
 }
 
-.ios-popover__item:hover:not(:disabled) {
-  background-color: var(--ios-color-fill);
+.popover-item:hover:not(:disabled) {
+  background-color: var(--ui-color-fill);
 }
 
-.ios-popover__item:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.popover-item:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-.ios-popover__item:disabled {
+.popover-item:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.ios-popover__item--destructive {
-  color: var(--ios-color-destructive);
+.popover-item-destructive {
+  color: var(--ui-color-destructive);
 }
 
-.ios-popover__item-main {
+.popover-item-main {
   display: inline-flex;
   align-items: center;
-  gap: var(--ios-space-sm);
+  gap: var(--ui-space-sm);
 }
 
-.ios-popover__icon {
+.popover-icon {
   display: inline-flex;
 }
 
-.ios-popover__shortcut {
-  font-size: var(--ios-font-size-sm);
-  color: var(--ios-color-text-secondary);
+.popover-shortcut {
+  font-size: var(--ui-font-size-sm);
+  color: var(--ui-color-text-secondary);
 }
 
-.ios-popover__content {
-  padding: var(--ios-space-md) var(--ios-space-lg);
+.popover-content {
+  padding: var(--ui-space-md) var(--ui-space-lg);
 }

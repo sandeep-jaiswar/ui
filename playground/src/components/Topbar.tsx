@@ -15,8 +15,8 @@ interface TopbarProps {
 export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeConfig, onThemeChange }: TopbarProps) {
   return (
     <header className="cat-topbar">
-      <div className="cat-topbar__left">
-        <span>Catalogue</span>
+      <div className="cat-topbar-left">
+        <span>Components</span>
         {crumbCategory ? (
           <>
             <span>/</span>
@@ -27,7 +27,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
         <strong style={{ color: "var(--cat-text)" }}>{crumbTitle}</strong>
       </div>
 
-      <div className="cat-topbar__controls">
+      <div className="cat-topbar-controls">
         <div className="cat-seg-toggle" role="tablist" aria-label="Playground View">
           <button
             type="button"
@@ -36,7 +36,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             className={view === "catalogue" ? "is-active" : ""}
             onClick={() => onViewChange("catalogue")}
           >
-            Catalogue
+            Components
           </button>
           <button
             type="button"
@@ -45,7 +45,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             className={view === "overview" ? "is-active" : ""}
             onClick={() => onViewChange("overview")}
           >
-            Overview
+            All
           </button>
           <button
             type="button"
@@ -54,7 +54,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             className={view === "preview" ? "is-active" : ""}
             onClick={() => onViewChange("preview")}
           >
-            Device Preview
+            Preview
           </button>
         </div>
 
@@ -86,7 +86,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
         >
           {RADIUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
-              Radius: {opt.label}
+              {opt.label}
             </option>
           ))}
         </select>
@@ -96,15 +96,15 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
           className="cat-select-compact"
           value={themeConfig.preset}
           onChange={(e) => {
-            const preset = e.target.value as "light" | "iosClassic"
+            const preset = e.target.value as "light" | "classic"
             onThemeChange({
               preset,
-              tint: preset === "iosClassic" ? "#007AFF" : "#0058BC",
+              tint: preset === "classic" ? "#007AFF" : "#0058BC",
             })
           }}
         >
-          <option value="light">Preset: Modern</option>
-          <option value="iosClassic">Preset: iOS Classic</option>
+          <option value="light">Modern</option>
+          <option value="classic">Classic</option>
         </select>
 
         <div className="cat-seg-toggle" role="group" aria-label="Color Scheme">

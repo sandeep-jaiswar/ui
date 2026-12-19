@@ -22,10 +22,10 @@ describe("ThemeProvider", () => {
       </ThemeProvider>,
     )
     const wrapper = container.firstElementChild as HTMLElement
-    expect(wrapper.className).toContain("ios-theme")
+    expect(wrapper.className).toContain("theme-provider")
     expect(wrapper.getAttribute("data-color-scheme")).toBe("light")
-    expect(wrapper.style.getPropertyValue("--ios-color-tint")).toBe("#34c759")
-    expect(wrapper.style.getPropertyValue("--ios-color-destructive")).toBe("#BA1A1A")
+    expect(wrapper.style.getPropertyValue("--ui-color-tint")).toBe("#34c759")
+    expect(wrapper.style.getPropertyValue("--ui-color-destructive")).toBe("#BA1A1A")
   })
 
   it("exposes the merged theme to descendants", () => {

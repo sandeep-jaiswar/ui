@@ -9,11 +9,11 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone
   variant?: BadgeVariant
   size?: BadgeSize
-  /** Renders a compact status dot instead of text content. */
+  /** * Renders a compact status dot instead of text content. */
   dot?: boolean
 }
 
-/** Semantic status and count pill badge. */
+/** * Semantic status and count pill badge. */
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { tone = "tint", variant = "solid", size = "md", dot = false, className, children, ...rest },
   ref,
@@ -21,14 +21,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   return (
     <span
       ref={ref}
-      className={cx(
-        "ios-badge",
-        `ios-badge--${tone}`,
-        `ios-badge--${variant}`,
-        `ios-badge--${size}`,
-        dot && "ios-badge--dot",
-        className,
-      )}
+      className={cx("badge", `badge-${tone}`, `badge-${variant}`, `badge-${size}`, dot && "badge-dot", className)}
       {...rest}
     >
       {dot ? null : children}

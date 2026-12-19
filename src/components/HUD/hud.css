@@ -1,4 +1,4 @@
-.ios-hud-portal {
+.hud-portal {
   position: fixed;
   inset: 0;
   z-index: 1100;
@@ -8,41 +8,41 @@
   pointer-events: none;
 }
 
-.ios-hud-portal--blocking {
+.hud-portal-blocking {
   pointer-events: auto;
-  background-color: var(--ios-color-overlay);
+  background-color: var(--ui-color-overlay);
 }
 
-.ios-hud {
+.hud {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--ios-space-sm);
+  gap: var(--ui-space-sm);
   min-width: 112px;
   min-height: 98px;
-  padding: var(--ios-space-lg);
-  border-radius: var(--ios-radius-xl);
-  background-color: var(--ios-color-hud-background);
-  color: var(--ios-color-hud-text);
-  box-shadow: var(--ios-shadow-md);
-  font-family: var(--ios-font-family);
+  padding: var(--ui-space-lg);
+  border-radius: var(--ui-radius-xl);
+  background-color: var(--ui-color-hud-background);
+  color: var(--ui-color-hud-text);
+  box-shadow: var(--ui-shadow-md);
+  font-family: var(--ui-font-family);
   text-align: center;
   pointer-events: auto;
 }
 
-.ios-hud__icon {
+.hud-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.ios-hud__glyph {
+.hud-glyph {
   width: 28px;
   height: 28px;
 }
 
-.ios-hud__label {
-  font-size: var(--ios-font-size-sm);
-  font-weight: var(--ios-font-weight-semibold);
+.hud-label {
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-semibold);
 }

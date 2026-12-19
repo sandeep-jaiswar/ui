@@ -23,7 +23,7 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
       <div className="cat-sidebar__head">
         <div className="cat-brand-row">
           <h1 className="cat-brand-name">@sandeep-jaiswar/ui</h1>
-          <span className="cat-brand-badge">Catalogue</span>
+          <span className="cat-brand-badge">Components</span>
         </div>
         <div className="cat-sidebar__search">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -40,7 +40,7 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
         </div>
       </div>
 
-      <nav className="cat-sidebar__nav" aria-label="Component Catalogue">
+      <nav className="cat-sidebar__nav" aria-label="Components">
         {CATALOG_CATEGORIES.map((category) => {
           const items = CATALOG_ENTRIES.filter(
             (entry) =>

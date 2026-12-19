@@ -10,8 +10,8 @@ describe("Badge", () => {
       </Badge>,
     )
     const badge = screen.getByText("9+")
-    expect(badge.className).toContain("ios-badge--destructive")
-    expect(badge.className).toContain("ios-badge--subtle")
-    expect(badge.className).toContain("ios-badge--sm")
+    expect(badge.className).toContain("badge-destructive")
+    expect(badge.className).toContain("badge-subtle")
+    expect(badge.className).toContain("badge-sm")
   })
 })

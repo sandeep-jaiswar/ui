@@ -1,73 +1,73 @@
-.ios-nav-bar {
+.nav-bar {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--ios-size-nav-bar);
-  padding: 0 var(--ios-space-sm);
-  background-color: var(--ios-color-nav-bar);
-  border-bottom: 1px solid var(--ios-color-separator);
-  font-family: var(--ios-font-family);
-  color: var(--ios-color-text);
+  min-height: var(--ui-size-nav-bar);
+  padding: 0 var(--ui-space-sm);
+  background-color: var(--ui-color-nav-bar);
+  border-bottom: 1px solid var(--ui-color-separator);
+  font-family: var(--ui-font-family);
+  color: var(--ui-color-text);
 }
 
-.ios-nav-bar__side {
+.nav-bar-side {
   display: flex;
   align-items: center;
   flex: 1 1 0;
   min-width: 0;
-  color: var(--ios-color-nav-bar-text);
+  color: var(--ui-color-nav-bar-text);
 }
 
-.ios-nav-bar__side--leading {
+.nav-bar-side-leading {
   justify-content: flex-start;
 }
 
-.ios-nav-bar__side--trailing {
+.nav-bar-side-trailing {
   justify-content: flex-end;
 }
 
-.ios-nav-bar__title {
+.nav-bar-title {
   flex: 2 1 auto;
   margin: 0;
   overflow: hidden;
-  font-size: var(--ios-font-size-md);
-  font-weight: var(--ios-font-weight-semibold);
+  font-size: var(--ui-font-size-md);
+  font-weight: var(--ui-font-weight-semibold);
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ios-nav-bar__back {
+.nav-bar-back {
   appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  min-height: var(--ios-size-touch-target);
-  padding: 0 var(--ios-space-xs);
+  min-height: var(--ui-size-touch-target);
+  padding: 0 var(--ui-space-xs);
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: var(--ios-font-size-md);
+  font-size: var(--ui-font-size-md);
   cursor: pointer;
   max-width: 100%;
 }
 
-.ios-nav-bar__back:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.nav-bar-back:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: -2px;
 }
 
-.ios-nav-bar__back span {
+.nav-bar-back span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ios-nav-bar__chevron {
+.nav-bar-chevron {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;

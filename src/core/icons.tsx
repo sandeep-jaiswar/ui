@@ -1,6 +1,6 @@
 import type { SVGProps } from "react"
 
-/**
+/** *
  * Inline glyphs. Kept in the library so consumers need no icon package.
  * All are decorative (`aria-hidden`); pair them with a text label.
  */

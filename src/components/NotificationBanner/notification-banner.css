@@ -1,92 +1,92 @@
-.ios-banner-portal {
+.banner-portal {
   position: fixed;
-  top: var(--ios-space-md);
+  top: var(--ui-space-md);
   left: 50%;
   transform: translateX(-50%);
   z-index: 1100;
   width: min(420px, calc(100vw - 24px));
 }
 
-.ios-banner {
+.banner {
   display: flex;
   align-items: center;
-  gap: var(--ios-space-md);
+  gap: var(--ui-space-md);
   width: 100%;
-  padding: var(--ios-space-sm) var(--ios-space-md);
-  border-radius: var(--ios-radius-lg);
-  background-color: var(--ios-color-banner-background);
-  color: var(--ios-color-banner-text);
-  box-shadow: var(--ios-shadow-md);
-  font-family: var(--ios-font-family);
-  animation: ios-banner-in var(--ios-motion-duration-base) var(--ios-motion-easing);
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-banner-background);
+  color: var(--ui-color-banner-text);
+  box-shadow: var(--ui-shadow-md);
+  font-family: var(--ui-font-family);
+  animation: banner-in var(--ui-motion-duration-base) var(--ui-motion-easing);
 }
 
-.ios-banner--tint {
-  background-color: var(--ios-color-tint);
-  color: var(--ios-color-on-tint);
+.banner-tint {
+  background-color: var(--ui-color-tint);
+  color: var(--ui-color-on-tint);
 }
 
-.ios-banner--success {
-  background-color: var(--ios-color-success);
-  color: var(--ios-color-on-tint);
+.banner-success {
+  background-color: var(--ui-color-success);
+  color: var(--ui-color-on-tint);
 }
 
-.ios-banner--warning {
-  background-color: var(--ios-color-warning);
-  color: var(--ios-color-on-tint);
+.banner-warning {
+  background-color: var(--ui-color-warning);
+  color: var(--ui-color-on-tint);
 }
 
-.ios-banner--destructive {
-  background-color: var(--ios-color-destructive);
-  color: var(--ios-color-on-tint);
+.banner-destructive {
+  background-color: var(--ui-color-destructive);
+  color: var(--ui-color-on-tint);
 }
 
-.ios-banner__icon {
+.banner-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.ios-banner__content {
+.banner-content {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.ios-banner__title {
-  font-size: var(--ios-font-size-sm);
-  font-weight: var(--ios-font-weight-semibold);
+.banner-title {
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-semibold);
   line-height: 1.3;
 }
 
-.ios-banner__message {
+.banner-message {
   margin-top: 2px;
   font-size: 12px;
-  color: var(--ios-color-banner-subtext);
+  color: var(--ui-color-banner-subtext);
   line-height: 1.3;
 }
 
-.ios-banner--tint .ios-banner__message,
-.ios-banner--success .ios-banner__message,
-.ios-banner--warning .ios-banner__message,
-.ios-banner--destructive .ios-banner__message {
+.banner-tint .banner-message,
+.banner-success .banner-message,
+.banner-warning .banner-message,
+.banner-destructive .banner-message {
   color: color-mix(in srgb, currentColor 82%, transparent);
 }
 
-.ios-banner__action {
+.banner-action {
   appearance: none;
   border: 0;
   background: color-mix(in srgb, currentColor 16%, transparent);
   color: inherit;
-  border-radius: var(--ios-radius-sm);
+  border-radius: var(--ui-radius-sm);
   padding: 4px 10px;
   font: inherit;
   font-size: 12px;
-  font-weight: var(--ios-font-weight-semibold);
+  font-weight: var(--ui-font-weight-semibold);
   cursor: pointer;
 }
 
-.ios-banner__close {
+.banner-close {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -102,22 +102,22 @@
   cursor: pointer;
 }
 
-.ios-banner__close:hover {
+.banner-close:hover {
   opacity: 1;
 }
 
-.ios-banner__close:focus-visible,
-.ios-banner__action:focus-visible {
-  outline: 2px solid var(--ios-color-focus-ring);
+.banner-close:focus-visible,
+.banner-action:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring);
   outline-offset: 2px;
 }
 
-.ios-banner__close-icon {
+.banner-close-icon {
   width: 14px;
   height: 14px;
 }
 
-@keyframes ios-banner-in {
+@keyframes banner-in {
   from {
     transform: translateY(-10px);
     opacity: 0;
@@ -129,7 +129,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ios-banner {
+  .banner {
     animation: none;
   }
 }

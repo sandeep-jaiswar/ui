@@ -17,16 +17,16 @@ export interface ModalSheetProps {
   onDismiss: () => void
   dismissible?: boolean
   size?: ModalSheetSize
-  /** Optional custom header replacing the default Cancel / Title / Done bar. */
+  /** * Optional custom header replacing the default Cancel / Title / Done bar. */
   header?: ReactNode
   footer?: ReactNode
-  /** Render via portal into `document.body`. Defaults to true. */
+  /** * Render via portal into `document.body`. Defaults to true. */
   portal?: boolean
   children: ReactNode
   className?: string
 }
 
-/** Page-sheet modal container with a built-in NavigationBar-style header. */
+/** * Page-sheet modal container with a built-in NavigationBar-style header. */
 export function ModalSheet({
   open,
   title,
@@ -69,31 +69,31 @@ export function ModalSheet({
       role="dialog"
       aria-modal={portal || undefined}
       aria-labelledby={titleId}
-      className={cx("ios-modal-sheet", `ios-modal-sheet--${size}`, className)}
+      className={cx("modal-sheet", `modal-sheet-${size}`, className)}
     >
       {header ?? (
-        <header className="ios-modal-sheet__header">
-          <div className="ios-modal-sheet__side ios-modal-sheet__side--leading">
+        <header className="modal-sheet-header">
+          <div className="modal-sheet-side modal-sheet-side-leading">
             {cancelLabel ? (
               <Button variant="plain" size="sm" onClick={handleCancel}>
                 {cancelLabel}
               </Button>
             ) : null}
           </div>
-          <h2 id={titleId} className="ios-modal-sheet__title">
+          <h2 id={titleId} className="modal-sheet-title">
             {title}
           </h2>
-          <div className="ios-modal-sheet__side ios-modal-sheet__side--trailing">
+          <div className="modal-sheet-side modal-sheet-side-trailing">
             {doneLabel ? (
-              <Button variant="plain" size="sm" className="ios-modal-sheet__done" onClick={handleDone}>
+              <Button variant="plain" size="sm" className="modal-sheet-done" onClick={handleDone}>
                 {doneLabel}
               </Button>
             ) : null}
           </div>
         </header>
       )}
-      <div className="ios-modal-sheet__body">{children}</div>
-      {footer ? <footer className="ios-modal-sheet__footer">{footer}</footer> : null}
+      <div className="modal-sheet-body">{children}</div>
+      {footer ? <footer className="modal-sheet-footer">{footer}</footer> : null}
     </div>
   )
 
@@ -105,7 +105,7 @@ export function ModalSheet({
       ref={overlayRef}
       role="presentation"
       data-color-scheme={colorScheme}
-      className="ios-modal-sheet-overlay ios-theme"
+      className="modal-sheet-overlay theme-provider"
       style={variables}
       onKeyDown={trapTab}
       onMouseDown={(event) => {

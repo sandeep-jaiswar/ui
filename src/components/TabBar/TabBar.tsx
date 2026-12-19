@@ -5,9 +5,9 @@ import { useControllableState } from "../../core/hooks"
 export interface TabBarItem {
   id: string
   label: string
-  /** Any node, typically an inline SVG. Decorative; the label is the accessible name. */
+  /** * Any node, typically an inline SVG. Decorative; the label is the accessible name. */
   icon?: ReactNode
-  /** Small count shown on the item. Hidden when 0 or undefined. */
+  /** * Small count shown on the item. Hidden when 0 or undefined. */
   badge?: number
 }
 
@@ -19,7 +19,7 @@ export interface TabBarProps extends Omit<HTMLAttributes<HTMLElement>, "onChange
   "aria-label"?: string
 }
 
-/** Bottom tab bar. Items are buttons with `aria-current` on the active one. */
+/** * Bottom tab bar. Items are buttons with `aria-current` on the active one. */
 export function TabBar({
   items,
   value,
@@ -32,26 +32,26 @@ export function TabBar({
   const [active, setActive] = useControllableState(value, defaultValue ?? items[0]?.id ?? "", onValueChange)
 
   return (
-    <nav className={cx("ios-tab-bar", className)} aria-label={ariaLabel} {...rest}>
+    <nav className={cx("tab-bar", className)} aria-label={ariaLabel} {...rest}>
       {items.map((item) => {
         const isActive = item.id === active
         return (
           <button
             key={item.id}
             type="button"
-            className={cx("ios-tab-bar__item", isActive && "ios-tab-bar__item--active")}
+            className={cx("tab-bar-item", isActive && "tab-bar-item-active")}
             aria-current={isActive ? "page" : undefined}
             onClick={() => setActive(item.id)}
           >
-            <span className="ios-tab-bar__icon">
+            <span className="tab-bar-icon">
               {item.icon}
               {item.badge ? (
-                <span className="ios-tab-bar__badge" aria-label={`${item.badge} new`}>
+                <span className="tab-bar-badge" aria-label={`${item.badge} new`}>
                   {item.badge}
                 </span>
               ) : null}
             </span>
-            <span className="ios-tab-bar__label">{item.label}</span>
+            <span className="tab-bar-label">{item.label}</span>
           </button>
         )
       })}
