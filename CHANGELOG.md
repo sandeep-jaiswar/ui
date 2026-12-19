@@ -1,5 +1,11 @@
 # @sandeep-jaiswar/ui
 
+## 1.0.1
+
+### Patch Changes
+
+- 20b2813: Standardize component class names and improve naming consistency.
+
 ## 1.0.0
 
 ### Major Changes

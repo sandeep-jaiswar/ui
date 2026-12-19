@@ -1,6 +1,6 @@
 {
   "name": "@sandeep-jaiswar/ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency responsive design system for React and Next.js. Themeable through CSS variables, tree-shakeable, accessible.",
   "keywords": [
     "react",
