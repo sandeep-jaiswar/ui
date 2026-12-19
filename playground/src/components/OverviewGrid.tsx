@@ -38,7 +38,7 @@ export function OverviewGrid({ themeConfig, onSelectEntry }: OverviewGridProps) 
     <div className="cat-overview">
       <div className="cat-overview__header">
         <div>
-          <h2 className="cat-overview__title">@sandeep-jaiswar/ui — Complete Library Overview</h2>
+          <h2 className="cat-overview__title">@sandeep-jaiswar/ui — Complete Library</h2>
           <p className="cat-overview__sub">
             Design tokens, ThemeProvider, {counts.built} core &amp; improved components, and {counts.new} new
             components. Click any card to inspect props and tokens.

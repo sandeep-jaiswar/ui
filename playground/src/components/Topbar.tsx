@@ -16,7 +16,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
   return (
     <header className="cat-topbar">
       <div className="cat-topbar-left">
-        <span>Catalogue</span>
+        <span>Components</span>
         {crumbCategory ? (
           <>
             <span>/</span>
@@ -36,7 +36,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             className={view === "catalogue" ? "is-active" : ""}
             onClick={() => onViewChange("catalogue")}
           >
-            Catalogue
+            Components
           </button>
           <button
             type="button"
@@ -45,7 +45,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             className={view === "overview" ? "is-active" : ""}
             onClick={() => onViewChange("overview")}
           >
-            Overview
+            All
           </button>
           <button
             type="button"
@@ -54,7 +54,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             className={view === "preview" ? "is-active" : ""}
             onClick={() => onViewChange("preview")}
           >
-            Device Preview
+            Preview
           </button>
         </div>
 
@@ -86,7 +86,7 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
         >
           {RADIUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
-              Radius: {opt.label}
+              {opt.label}
             </option>
           ))}
         </select>
@@ -103,8 +103,8 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             })
           }}
         >
-          <option value="light">Preset: Modern</option>
-          <option value="classic">Preset: Classic</option>
+          <option value="light">Modern</option>
+          <option value="classic">Classic</option>
         </select>
 
         <div className="cat-seg-toggle" role="group" aria-label="Color Scheme">

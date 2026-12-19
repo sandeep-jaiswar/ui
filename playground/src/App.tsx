@@ -51,7 +51,7 @@ export function App() {
     setView("catalogue")
   }
 
-  const crumbTitle = view === "overview" ? "All Components" : view === "preview" ? "Device Preview" : activeEntry.name
+  const crumbTitle = view === "overview" ? "All" : view === "preview" ? "Preview" : activeEntry.name
 
   return (
     <div className="cat-app">

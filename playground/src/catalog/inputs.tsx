@@ -60,7 +60,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
         <span style={{ fontSize: 13, minWidth: 36 }}>{p.value}%</span>
       </div>
     ),
-    renderOverview: () => <Slider aria-label="Overview slider" defaultValue={60} />,
+    renderOverview: () => <Slider aria-label="Sample slider" defaultValue={60} />,
     variants: [
       { label: "Default", render: () => <Slider aria-label="Default slider" defaultValue={50} /> },
       { label: "Disabled", render: () => <Slider aria-label="Disabled slider" defaultValue={40} disabled /> },
@@ -91,7 +91,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
         onValueChange={(v) => updateProp("value", v)}
       />
     ),
-    renderOverview: () => <Stepper aria-label="Overview stepper" defaultValue={2} min={0} max={10} />,
+    renderOverview: () => <Stepper aria-label="Sample stepper" defaultValue={2} min={0} max={10} />,
     variants: [
       { label: "Default", render: () => <Stepper aria-label="Qty" defaultValue={2} min={0} max={10} /> },
       { label: "At Minimum", render: () => <Stepper aria-label="Min" defaultValue={0} min={0} max={10} /> },
@@ -213,7 +213,7 @@ export const inputEntries: ReadonlyArray<CatalogEntry> = [
       </div>
     ),
     renderOverview: () => (
-      <Picker aria-label="Overview picker" options={["Small", "Medium", "Large"]} defaultValue="Medium" />
+      <Picker aria-label="Sample picker" options={["Small", "Medium", "Large"]} defaultValue="Medium" />
     ),
     variants: [
       {

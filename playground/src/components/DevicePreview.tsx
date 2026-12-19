@@ -198,7 +198,7 @@ export function DevicePreview({ themeConfig }: { themeConfig: PlaygroundThemeCon
             <nav className="pg-web-side" aria-label="Sidebar">
               <TableView variant="inset">
                 <TableSection header="Workspace">
-                  <TableCell title="Overview" accessory="checkmark" />
+                  <TableCell title="Summary" accessory="checkmark" />
                   <TableCell title="Reports" badge={4} accessory="disclosure" onPress={() => {}} />
                   <TableCell title="Settings" accessory="disclosure" onPress={() => {}} />
                 </TableSection>

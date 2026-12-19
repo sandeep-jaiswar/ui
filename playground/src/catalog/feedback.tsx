@@ -152,7 +152,7 @@ export const feedbackEntries: ReadonlyArray<CatalogEntry> = [
         <ProgressView aria-label="Progress" value={p.indeterminate ? undefined : Number(p.value) / 100} />
       </div>
     ),
-    renderOverview: () => <ProgressView aria-label="Overview progress" value={0.65} />,
+    renderOverview: () => <ProgressView aria-label="Sample progress" value={0.65} />,
     variants: [
       { label: "Determinate (65%)", render: () => <ProgressView aria-label="Determinate" value={0.65} /> },
       { label: "Indeterminate", render: () => <ProgressView aria-label="Indeterminate" /> },

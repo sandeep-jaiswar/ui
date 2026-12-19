@@ -112,7 +112,7 @@ export const actionEntries: ReadonlyArray<CatalogEntry> = [
     ),
     renderOverview: () => (
       <SegmentedControl
-        aria-label="Overview range"
+        aria-label="Sample range"
         defaultValue="day"
         options={[
           { value: "day", label: "Day" },
