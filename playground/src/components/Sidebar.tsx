@@ -32,6 +32,7 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
           value={search}
           onValueChange={onSearchChange}
           className="cat-sidebar-search"
+          cancelable={false}
         />
       </div>
 

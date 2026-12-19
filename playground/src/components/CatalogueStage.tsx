@@ -103,9 +103,13 @@ export function CatalogueStage({ entry, propsState, onPropChange, onResetProps, 
             ) : null}
             <SegmentedControl
               aria-label="Documentation view"
+              className="cat-seg-control"
               value={docTab}
               onValueChange={(value) => setDocTab(value as "code" | "tokens")}
-              options={[{ value: "code", label: "JSX Code" }, { value: "tokens", label: "Design Tokens" }]}
+              options={[
+                { value: "code", label: "JSX Code" },
+                { value: "tokens", label: "Design Tokens" },
+              ]}
             />
           </div>
         </div>

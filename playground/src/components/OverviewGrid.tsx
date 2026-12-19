@@ -47,6 +47,7 @@ export function OverviewGrid({ themeConfig, onSelectEntry }: OverviewGridProps) 
 
         <SegmentedControl
           aria-label="Filter components by status"
+          className="cat-seg-control"
           value={filter}
           onValueChange={(value) => setFilter(value as OverviewFilter)}
           options={[
@@ -82,7 +83,12 @@ export function OverviewGrid({ themeConfig, onSelectEntry }: OverviewGridProps) 
                 <h3 className="cat-overview-card-title">{entry.name}</h3>
                 <div className="cat-overview-card-head-right">
                   <span className={meta.className}>{meta.label}</span>
-                  <Button variant="plain" size="sm" className="cat-inspect-link" onClick={() => onSelectEntry(entry.id)}>
+                  <Button
+                    variant="plain"
+                    size="sm"
+                    className="cat-inspect-link"
+                    onClick={() => onSelectEntry(entry.id)}
+                  >
                     Inspect →
                   </Button>
                 </div>

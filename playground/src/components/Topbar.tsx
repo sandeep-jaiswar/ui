@@ -5,15 +5,13 @@ import { Button, ColorPicker, SegmentedControl } from "@sandeep-jaiswar/ui"
 export type PlaygroundView = "catalogue" | "overview" | "preview"
 
 interface TopbarProps {
-  view: PlaygroundView
-  onViewChange: (view: PlaygroundView) => void
   crumbCategory?: string
   crumbTitle: string
   themeConfig: PlaygroundThemeConfig
   onThemeChange: (patch: Partial<PlaygroundThemeConfig>) => void
 }
 
-export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeConfig, onThemeChange }: TopbarProps) {
+export function Topbar({ crumbCategory, crumbTitle, themeConfig, onThemeChange }: TopbarProps) {
   return (
     <header className="cat-topbar">
       <div className="cat-topbar-left">
@@ -48,9 +46,13 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
 
         <SegmentedControl
           aria-label="Color Scheme"
+          className="cat-seg-control"
           value={themeConfig.colorScheme}
           onValueChange={(value) => onThemeChange({ colorScheme: value as "light" | "dark" })}
-          options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]}
+          options={[
+            { value: "light", label: "Light" },
+            { value: "dark", label: "Dark" },
+          ]}
         />
       </div>
     </header>

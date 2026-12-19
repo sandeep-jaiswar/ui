@@ -8,7 +8,10 @@ describe("Select", () => {
     render(
       <Select
         aria-label="Size"
-        options={[{ value: "sm", label: "Small" }, { value: "lg", label: "Large" }]}
+        options={[
+          { value: "sm", label: "Small" },
+          { value: "lg", label: "Large" },
+        ]}
         defaultValue="sm"
         onValueChange={onValueChange}
       />,

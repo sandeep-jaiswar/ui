@@ -61,8 +61,6 @@ export function App() {
 
       <main className="cat-workspace">
         <Topbar
-          view={view}
-          onViewChange={setView}
           crumbCategory={view === "catalogue" ? activeEntry.category : undefined}
           crumbTitle={crumbTitle}
           themeConfig={themeConfig}

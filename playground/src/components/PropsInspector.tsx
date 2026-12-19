@@ -48,6 +48,7 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
                 <TextField
                   id={`prop-${control.key}`}
                   label={control.label}
+                  className="cat-inspector-field"
                   value={String(val)}
                   clearable={false}
                   onValueChange={(value) => onChange(control.key, value)}
@@ -75,6 +76,7 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
                   <TextField
                     id={`prop-${control.key}`}
                     label={control.label}
+                    className="cat-inspector-field"
                     type="number"
                     clearable={false}
                     min={control.min}
@@ -94,6 +96,7 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
                 <ColorPicker
                   id={`prop-${control.key}`}
                   label={control.label}
+                  className="cat-inspector-color"
                   value={String(val)}
                   onValueChange={(value) => onChange(control.key, value)}
                 />
@@ -104,7 +107,11 @@ export function PropsInspector({ controls, values, onChange, onReset }: PropsIns
           return (
             <div key={control.key} className="cat-prop-check">
               <span>{control.label}</span>
-              <Switch aria-label={control.label} checked={Boolean(val)} onCheckedChange={(checked) => onChange(control.key, checked)} />
+              <Switch
+                aria-label={control.label}
+                checked={Boolean(val)}
+                onCheckedChange={(checked) => onChange(control.key, checked)}
+              />
             </div>
           )
         })
