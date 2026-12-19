@@ -83,16 +83,34 @@ body {
 
 .cat-sidebar-search.search {
   width: auto;
-  padding: 6px 10px;
+  padding: 5px 8px;
   background: var(--cat-bg);
   border: 1px solid var(--cat-border);
   border-radius: 8px;
 }
 
 .cat-sidebar-search .search-field {
-  height: 24px;
+  height: 26px;
   padding: 0;
   background: transparent;
+}
+
+.cat-sidebar-search .search-field:focus-within {
+  outline: 0;
+}
+
+.cat-sidebar-search.search:focus-within {
+  border-color: var(--ui-color-focus-ring, #0058bc);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-color-focus-ring, #0058bc) 18%, transparent);
+}
+
+.cat-sidebar-search .search-input {
+  font-size: 13px;
+}
+
+.cat-sidebar-search .search-cancel {
+  font-size: 12px;
+  color: var(--cat-text-muted);
 }
 
 .cat-sidebar-search input {
