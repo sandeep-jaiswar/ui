@@ -9,9 +9,9 @@ interface SidebarProps {
 }
 
 const STATUS_BADGE: Record<ComponentStatus, { text: string; className: string } | null> = {
-  core: { text: "Core", className: "cat-pill cat-pill--core" },
-  improved: { text: "Improved", className: "cat-pill cat-pill--imp" },
-  new: { text: "New", className: "cat-pill cat-pill--new" },
+  core: { text: "Core", className: "cat-pill cat-pill-core" },
+  improved: { text: "Improved", className: "cat-pill cat-pill-imp" },
+  new: { text: "New", className: "cat-pill cat-pill-new" },
   built: null,
 }
 
@@ -20,12 +20,12 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
 
   return (
     <aside className="cat-sidebar">
-      <div className="cat-sidebar__head">
+      <div className="cat-sidebar-head">
         <div className="cat-brand-row">
           <h1 className="cat-brand-name">@sandeep-jaiswar/ui</h1>
           <span className="cat-brand-badge">Components</span>
         </div>
-        <div className="cat-sidebar__search">
+        <div className="cat-sidebar-search">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -40,7 +40,7 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
         </div>
       </div>
 
-      <nav className="cat-sidebar__nav" aria-label="Components">
+      <nav className="cat-sidebar-nav" aria-label="Components">
         {CATALOG_CATEGORIES.map((category) => {
           const items = CATALOG_ENTRIES.filter(
             (entry) =>
@@ -54,7 +54,7 @@ export function Sidebar({ activeId, search, onSearchChange, onSelect }: SidebarP
 
           return (
             <div key={category} className="cat-nav-group">
-              <div className="cat-nav-group__label">{category}</div>
+              <div className="cat-nav-group-label">{category}</div>
               {items.map((item) => {
                 const badge = STATUS_BADGE[item.status]
                 const isActive = item.id === activeId

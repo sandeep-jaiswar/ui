@@ -1,4 +1,4 @@
-import { ACCENT_SWATCHES, RADIUS_OPTIONS } from "../catalog/registry"
+import { ACCENT_SWATCHES } from "../catalog/registry"
 import type { PlaygroundThemeConfig } from "../catalog/types"
 
 export type PlaygroundView = "catalogue" | "overview" | "preview"
@@ -28,36 +28,6 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
       </div>
 
       <div className="cat-topbar-controls">
-        <div className="cat-seg-toggle" role="tablist" aria-label="Playground View">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === "catalogue"}
-            className={view === "catalogue" ? "is-active" : ""}
-            onClick={() => onViewChange("catalogue")}
-          >
-            Components
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === "overview"}
-            className={view === "overview" ? "is-active" : ""}
-            onClick={() => onViewChange("overview")}
-          >
-            All
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === "preview"}
-            className={view === "preview" ? "is-active" : ""}
-            onClick={() => onViewChange("preview")}
-          >
-            Preview
-          </button>
-        </div>
-
         <div className="cat-swatch-group" title="Accent Tint Token">
           {ACCENT_SWATCHES.map((swatch) => (
             <button
@@ -77,35 +47,6 @@ export function Topbar({ view, onViewChange, crumbCategory, crumbTitle, themeCon
             onChange={(e) => onThemeChange({ tint: e.target.value })}
           />
         </div>
-
-        <select
-          aria-label="Control Radius"
-          className="cat-select-compact"
-          value={themeConfig.radiusMd}
-          onChange={(e) => onThemeChange({ radiusMd: e.target.value })}
-        >
-          {RADIUS_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-
-        <select
-          aria-label="Theme Preset"
-          className="cat-select-compact"
-          value={themeConfig.preset}
-          onChange={(e) => {
-            const preset = e.target.value as "light" | "classic"
-            onThemeChange({
-              preset,
-              tint: preset === "classic" ? "#007AFF" : "#0058BC",
-            })
-          }}
-        >
-          <option value="light">Modern</option>
-          <option value="classic">Classic</option>
-        </select>
 
         <div className="cat-seg-toggle" role="group" aria-label="Color Scheme">
           <button
